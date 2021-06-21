@@ -20,6 +20,6 @@ Anyone who wants to create a marketing website or a blog. There are plenty of to
 
 The idea behind these tutorials is to create a website as quickly and as cheaply as we can. However, I will also make sure we do not end up using thousands of different tools. Sometimes, I will pick a tool out of convenience rather than cost or recommendations. As a developer, I am lazy. So the less tools I need to learn, the faster I can get going, and the more time I have to work on what really matters: the website as such.
 
-At the time I am writing this page, the idea is to use the following stack: AWS, lambda, typescript, Angular, Auth0, Bitbucket pipeline.
+At the time I am writing this page, the idea is to use the following stack: AWS, lambda, typescript, Angular, Github actions.
 
 I will try to make sure I explain my choices and I offer alternatives when I know about them, but please, feel free to reach out if you think my suggestions are completely wrong.
