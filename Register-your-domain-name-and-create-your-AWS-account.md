@@ -30,6 +30,7 @@ In this tutorial, I am showing how the account for petitgouter.org has been crea
 
 ## Play time now!
 ### Open Google workspace account and buy domain
+#### Create account and buy domain
 
 The very first step is to open your Google account and create your email address. In the process, Google workspace will offer you to buy your domain. This is the easy approach we are going to take. 
 
@@ -45,7 +46,8 @@ Once all this is checked, fill up your card details and continue.
 7. Congrats! your google account has been created! 
 8. Now, if you want to move to a "Business Starter" plan, you will have to [[Continue to the admin console](https://admin.google.com/)]. In the **Billing** section, **Manage your subscription**. Open your **Google Workspace Business Standard** and click the **Upgrade or downgrade** button. You can now switch to a **Google Workspace Business Starter**.
 
-Before finishing this step, please [activate the MFA](https://support.google.com/accounts/answer/185839?co=GENIE.Platform%3DDesktop&hl=en)! This email address will be you main one for your AWS account. It is just **super** sensitive. 
+#### Activate 2FA
+Before finishing this step, please [activate the 2FA](https://support.google.com/accounts/answer/185839?co=GENIE.Platform%3DDesktop&hl=en)! This email address will be you main one for your AWS account. It is just **super** sensitive. 
 1. Go to your [your google account](https://myaccount.google.com/)
 2. Click **Security**
 3. In the **Signing in to Google** section, open **2-Step Verification** and Get started.
@@ -56,10 +58,21 @@ You will now need your password AND your phone to login. This is a bit annoying,
 As an admin, I would recommend you actually enforce every team member of your company to activate the 2FA. But this is on you.
 
 ### Open AWS account
+#### Create account
 
 Now you have an email address, let's create your AWS account. 
 
-First, go to to the [AWS console](). There select
+First, go to to the [AWS console](https://aws.amazon.com/) and click [Create an AWS account](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html).
+1. Enter your email address (admin@petitgouter.org), the AWS account name (petitgouter) and a password (I let you be imaginative here).
+2. Fill up contact details
+3. Fill up payment details
+4. Check your phone number
+5. Take the support that suits you (The free one for me!)
+
+Welcome to your AWS account! Now, let's activate the 2FA!
+
+#### Activate 2FA for root user
+#### Create user for rfrad
 
 
 ### Set up AWS to manage the domain
