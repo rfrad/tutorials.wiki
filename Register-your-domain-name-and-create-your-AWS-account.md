@@ -81,6 +81,9 @@ Yep! As per your email address, the 2FA is just **SUPER** important. So now you 
 5. On the left side, select **Users**
 
 
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html
+
+
 #### Create user for rfrad
 
 
