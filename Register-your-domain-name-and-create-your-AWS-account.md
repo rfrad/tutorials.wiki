@@ -44,7 +44,7 @@ The very first step is to open your Google account and create your email address
 
 3. It is now time to **buy your domain**. To the question "Does your business have a domain?", answer "No, I need one". Then pick your domain - that is available!
 
-4. **Define your email address**. The first email address I recommand you create is admin@petitgouter.org. This will be the email address with the most previleges. This is for example the one you are going to use to create the AWS accounts. If for whatever reason you leave your company, this will be the email address that stays here. Later on, you will be ble to create a second email address for you and for any members of your team.
+4. **Define your email address**. The first email address I recommand you create is admin@petitgouter.org. This will be the email address with the most previleges. This is for example the one you are going to use to create the AWS accounts. If for whatever reason you leave your company, this will be the email address that stays here. Later on, you will be able to create a second email address for you and for any members of your team.
 
 5. At this stage you have to "Review your payment plan" with a Business Standard plan. The idea for this tutorial is to spend as little as possible. Just press "next". If you want to save costs, you will be able to revert to a "Business Starter" plan before the end of this step.
 
