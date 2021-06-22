@@ -59,3 +59,7 @@ You will now need your password AND your phone to login. This is a bit annoying,
 As you are the admin of this Google account, I would recommend you actually enforce every team member of your company to activate the 2FA on their email address when you create it for them. 
 
 So here it is. You now have bought your domain and have set up your admin email address.
+
+# What is next?
+
+If you want to create an AWS account, your next step might be to [Open your AWS account](/rfrad/project_setup/wiki/Create-your-AWS-account).
