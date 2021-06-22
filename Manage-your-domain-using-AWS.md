@@ -1,3 +1,5 @@
+IN PROGRESS
+
 # Who is this tutorial for?
 
 For anyone who has their domain registered with an external provider but wants to manage it using AWS.
@@ -30,7 +32,25 @@ Most of this tutorial has actually be written following [this article](https://w
 This step is provided for someone who registered their domain using Google. The steps should be very similar for any competitors though.
 
 1. Go to your domain manager ([here it is for Google](https://domains.google.com/registrar/))
-2. If you are not 
+2. Click on the **Manage** link next to petitgouter.org
+3. From the menu, click **DNS** and scroll down to the **Name servers** section. Copy the 4 servers that look like _xxxxx.googledomains.com_.
+
+## Create the hosted zone in AWS
+
+1. Login to your [AWS Console](https://aws.amazon.com] and in the main menu, look for the service **Route 53**.
+2. In the Route 53 dashboard, under **DNS management**, click [Create hosted zone].
+3. In **Domain name**, write your domain (petitgouter.org), and select **Public hosted zone**. 
+4. Then [Create hosted zone].
+
+You now have an NS record and a SOA record created.
+
+5. Select the NS record and click the **Edit record** button
+6. Scroll down to the value of the record (4 servers that look like _xxx.awsdns-yy.z_)
+7. Replace the value by the 4 records extracted from Google domains. Note you need to suffix each record with a ".":
+`xxxxx1.googledomains.com.
+xxxxx2.googledomains.com.
+xxxxx3.googledomains.com.
+xxxxx4.googledomains.com.`
 
 ----------
 # TODO
