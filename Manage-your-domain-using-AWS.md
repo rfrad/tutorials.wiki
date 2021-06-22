@@ -1,16 +1,12 @@
-# Registering your domain name and creating your AWS account
+# Who is this tutorial for?
 
-## Who is this tutorial for?
+For anyone who has their domain registered with an external provider but wants to manage it using AWS.
 
-For anyone who wants to register their domain name, create an email address for this domain and activate their AWS account. Basically: the founder of a SaaS business on minute 2 of day 1.
+# What technologies are we going to use?
 
-## What technologies are we going to use?
+For this tutorial, we are going to are going to use [AWS console](https://aws.amazon.com), and in particular the amazon service Route 53.
 
-For this tutorial, we are going to use [Google workspace](https://workspace.google.com/) to buy the domain and create an email address. 
-
-Quite a few companies/DevOps will recommend to use an external 3rd-party tool to register the domain name. That allows to manage your domain independently of your cloud provider and usually, the user interface is much simpler. A very common tool to use is [GoDaddy](https://uk.godaddy.com/) for example. As mentioned in the [preamble](https://github.com/rfrad/project_setup/wiki) however, I want to limit the number of tools I use. This helps me keep all my costs at the same place. 
-
-## What are the costs?
+# What are the costs?
 
 - Google workspace charges per email address. It is approximately [£5 per month per email address](https://workspace.google.com/pricing.html) for the cheapest option. In this tutorial, we need only one email address.
 - Opening an AWS account is free.
