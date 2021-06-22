@@ -1,13 +1,11 @@
-IN PROGRESS
-
-
 # Who is this tutorial for?
 
 For anyone who has an AWS account and needs to create an admin role for their users.
 
 # Prerequisite
 
-You need to have created an AWS account. 
+- You need to have created an AWS account. 
+- The user you will create needs to have registered to a MFA application. This type of applications allows them to secure an account using 2FA. This is typically a third-party application giving a temporary password to log in to a system. It helps making sure that if your password gets stolen, your account stays secured. An application you could use for example is [Authy](https://authy.com).
 
 # What technologies are we going to use?
 
@@ -45,10 +43,37 @@ If you open the created group and go to the permissions section, both **Billing*
 6. You can add tags if you want. But to b honest, my AWS knowledge is not deep enough to explain the value of them.
 7. Review and [Create user]
 
+## Share details with you user
+
+Now, you need to share the following details with your user:
+1. Their user name
+2. Their temporary password
+3. The account ID. You can find it by clicking on the top right of your AWS console **petitgouter** > It is the 12-digit number located right of **My Account**.
+
 ## Login using your new user
 
 You can now either log out or open a new browser and login with your new user.
 
 1. Go to [AWS console](https://aws.amazon.com/), **My Account** > **AWS Management Console**
 2. Select **IAM user**
-3. Enter your account ID. This is the account name you used when you created it (if you followed [this tutorial](/rfrad/project_setup/wiki/Create-your-AWS-account#create-account), it is the domain name you used instead of "petitgouter")
+3. Enter your account ID. This is the 12-digit number you just extracted)
+
+Welcome to your own account!
+
+## Activate 2FA for user
+
+Now obviously, you know what we have to do. Setup to 2FA for this user! We are going to follow the sane steps as per when we did set up the main account: 
+
+1. On the top right of the page, click on your account name **<YOUR_USER_NAME> @ <12-DIGIT_ACCOUNT_ID>** > **My Security Credentials**. 
+
+2. Scoll down to the **Multi-factor authentication (MFA)** section. 
+
+3. Click **Assign MFA device**.
+
+4. Considering you have an MFA application (mentioned in the [prerequisite](#prerequisite)), select **Virtual MFA device** and **Continue**.
+
+5. If you are using Authy, open the application on your phone, on the top right menu select **Add Account** and **Scan QR Code**. Go back to AWS and click **Show QR code**. Authy will ask you to give a name to this connection. I personally put "AWS <YOUR_USER_NAME>:<12-DIGIT_ACCOUNT_ID>".
+
+6. Authy is then going to show a 6 digit code. write it down in the AWS **MFA Code 1** field. Wait for 30 seconds that the code changes, write the new code in the **MFA Code 2** field. Then press **Assign MFA**.
+
+7. Well done! Your AWS is secured :)
