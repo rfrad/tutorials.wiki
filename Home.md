@@ -23,3 +23,7 @@ The idea behind these tutorials is to create a website as quickly and as cheaply
 At the time I am writing this page, the idea is to use the following stack: AWS, lambda, typescript, Angular, Github actions.
 
 I will try to make sure I explain my choices and I offer alternatives when I know about them, but please, feel free to reach out if you think my suggestions are completely wrong.
+
+## The tutorials
+
+- [Register your domain name and create your AWS account](https://github.com/rfrad/project_setup/wiki/Register-your-domain-name-and-create-your-AWS-account)
