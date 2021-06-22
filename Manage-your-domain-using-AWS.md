@@ -4,17 +4,19 @@ For anyone who has their domain registered with an external provider but wants t
 
 # Prerequisite
 
-For this tutorial, you need to own a domain that is not yet registered within AWS and have created an AWS account. 
+For this tutorial, you need to own a domain that is **not** yet registered within AWS and you need to have created an AWS account. 
 
 If you need some help getting there, here is a tutorial to [create a Google workspace account and register a domain](/rfrad/project_setup/wiki/Create-Google-workspace-account-and-register-your-domain), and here is another one to [create an AWS account](/rfrad/project_setup/wiki/Create-your-AWS-account)
 
 # What technologies are we going to use?
 
-For this tutorial, we are going to are going to use [AWS console](https://aws.amazon.com), and in particular the amazon service **Route 53** to setup the configuration. We will then use the amazon service **S3** to make sure our domain is properly managed via AWS.
+We are going to are going to use [AWS console](https://aws.amazon.com), and in particular the amazon service **Route 53** to setup the configuration. Route 53 is the DNS service of AWS. Its name comes from the port 53, which is the port a DNS server listens to. 
+
+We will also use the amazon service **S3** to make sure our domain is properly managed via AWS. S3 is kind of a repository in the cloud where you can store folders and files. It also allows you to store a static website and more.
 
 # What are the costs?
 
-- Maintaining your domain via AWS (Route 53) costs roughly [$0.60/month/domain](https://aws.amazon.com/route53/pricing/).
+- Maintaining your domain via AWS (Route 53) costs [$0.50/month/domain](https://aws.amazon.com/route53/pricing/).
 - S3 costs roughly [$0.03/month/GB stored](https://aws.amazon.com/s3/pricing/)
 
 # Play time now!
@@ -36,7 +38,7 @@ This step is provided for someone who registered their domain using Google. The 
 
 ## Register domain in Route 53
 
-Route 53 is the DNS service of AWS. Its name comes from the port 53, which is the port the DNS server listens to. 
+
 
 ----------
 # TODO
