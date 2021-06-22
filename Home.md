@@ -26,4 +26,4 @@ I will try to make sure I explain my choices and I offer alternatives when I kno
 
 ## The tutorials
 
-- [Register your domain name and create your AWS account](/Register-your-domain-name-and-create-your-AWS-account)
+- [Register your domain name and create your AWS account](/rfrad/project_setup/wiki/Register-your-domain-name-and-create-your-AWS-account)
