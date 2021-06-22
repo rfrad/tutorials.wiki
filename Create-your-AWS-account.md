@@ -52,4 +52,4 @@ Yep! As per your email address, the 2FA is just **super** important. So now you 
 
 # What is next?
 
-Since we are using AWS to manage our domain and application, your next step might be to [Register your domain in AWS](#)
+Since we are using AWS to manage our domain and application, your next step might be to [Register your domain in AWS](/rfrad/project_setup/wiki/Manage-your-domain-using-AWS)
