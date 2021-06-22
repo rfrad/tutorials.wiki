@@ -30,7 +30,7 @@ Let's create our Trello/Jira/any_other_system tickets:
 
 All these steps are of course for someone starting from scratch. You might already have an AWS account, or a work email address. In this case, just cherry-pick the steps you need.
 
-In this tutorial, I am showing how the account for XXX.org has been created. Without stating the obvious here: please replace each occurrence of "XXX.org" by your own domain name!
+In this tutorial, I am showing how the account for petitgouter.org has been created. Without stating the obvious here: please replace each occurrence of "petitgouter.org" by your own domain name!
 
 ## Play time now!
 ### Open Google workspace account and buy domain
@@ -44,11 +44,11 @@ The very first step is to open your Google account and create your email address
 
 3. It is now time to **buy your domain**. To the question "Does your business have a domain?", answer "No, I need one". Then pick your domain - that is available!
 
-4. **Define your email address**. The first email address I recommand you create is admin@XXX.org. This will be the email address with the most previleges. This is for example the one you are going to use to create the AWS accounts. If for whatever reason you leave your company, this will be the email address that stays here. Later on, you will be ble to create a second email address for you and for any members of your team.
+4. **Define your email address**. The first email address I recommand you create is admin@petitgouter.org. This will be the email address with the most previleges. This is for example the one you are going to use to create the AWS accounts. If for whatever reason you leave your company, this will be the email address that stays here. Later on, you will be ble to create a second email address for you and for any members of your team.
 
 5. At this stage you have to "Review your payment plan" with a Business Standard plan. The idea for this tutorial is to spend as little as possible. Just press "next". If you want to save costs, you will be able to revert to a "Business Starter" plan before the end of this step.
 
-6. **Review and check out.** You should have a "Business Standard" plan (charged monthly) and a "Domain XXX.org" (charged yearly). At the bottom of the page, make sure the option "Automatically renew my domain registration every year" is selected. Buying expired domains and reselling then for ridiculous amounts of money to their original owner is a very famous sport and you do not want to end up in this displeasing situation. I personally also check the option "Make my domain registration info private". A small info popup explains what selecting this option implies. 
+6. **Review and check out.** You should have a "Business Standard" plan (charged monthly) and a "Domain petitgouter.org" (charged yearly). At the bottom of the page, make sure the option "Automatically renew my domain registration every year" is selected. Buying expired domains and reselling then for ridiculous amounts of money to their original owner is a very famous sport and you do not want to end up in this displeasing situation. I personally also check the option "Make my domain registration info private". A small info popup explains what selecting this option implies. 
 In terms of selecting a domain registerer, I will pick **Google Domains**. Out of laziness again, I want to make sure I deal with as few tools as possible. Google will then be in charged for both my domain and my company email addresses.
 Once all this is checked, fill up your card details and continue.
 
@@ -76,7 +76,7 @@ As an admin, I would recommend you actually enforce every team member of your co
 Now you have an email address, let's create your AWS account. 
 
 First, go to to the [AWS console](https://aws.amazon.com/) and click [Create an AWS account](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html).
-1. Enter your email address (admin@XXX.org), the AWS account name (XXX) and a password (I let you be imaginative here).
+1. Enter your email address (admin@petitgouter.org), the AWS account name (petitgouter) and a password (I let you be imaginative here).
 2. Fill up contact details
 3. Fill up payment details
 4. Check your phone number
@@ -94,13 +94,12 @@ Yep! As per your email address, the 2FA is just **super** important. So now you 
 
 3. Click **Activate MFA**.
 
-4. Considering you have an MFA application (mentioned in the [prerequisite](#prerequisite))
+4. Considering you have an MFA application (mentioned in the [prerequisite](#prerequisite)), select **Virtual MFA device** and **Continue**.
 
+5. If you are using Authy, open the application on your phone, on the top right menu select **Add Account** and **Scan QR Code**. Go back to AWS and click **Show QR code**. Authy will ask you to give a name to this connection. I personally put "AWS root:petitgouter".
 
-https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html
+6. Authy is then going to show a 6 digit code. write it down in the AWS **MFA Code 1** field. Wait for 30 seconds that the code changes, write the new code in the **MFA Code 2** field. Then press **Assign MFA**.
 
-
-#### Create user for rfrad
-
+7. Well done! Your AWS is secured :)
 
 ### Set up AWS to manage the domain
