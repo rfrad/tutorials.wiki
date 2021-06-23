@@ -36,7 +36,7 @@ The first step will be to create a hosted zone in AWS.
 1. Log in to your [AWS Console](https://aws.amazon.com) and in the main menu, look for the service [**Route 53**](https://console.aws.amazon.com/route53).
 2. If you are on the **Route 53 Dashboard** section, under **DNS management**, click [Create hosted zone]. If you are on the **Hosted zones** section, click one of the [Create hosted zone] buttons.
 3. In the **Domain name** field, enter your domain name (_my-domain.org_) and make sure it is a **Public hosted zone**. Please note that the domain name here is the domain as you purchased it. **Do not use a subdomain** (ie ~_www.my-domain.org_~ or ~_app.my-domain.org_~) - we will have plenty of time to do that later. 
-4. Then click [Create hosted zone].
+4. Then click **[Create hosted zone]**.
 
 At this stage, 2 DNS records have been created: 
 - An SOA record (giving general information about your domain).
@@ -47,7 +47,7 @@ Now, we need to add an MX record for the email:
 
 This third record will basically let you use the email address you created earlier after the transfer is done to AWS. 
 
-5. [Create record] 
+5. Create a new record by clicking **[Create record]**
     - Leave Record name empty
     - Set **Record type** to **MX - Specifies mail servers**
     - Set the **Value** with [the values provided by Google](https://support.google.com/a/answer/140034?hl=en):
@@ -84,13 +84,13 @@ You will see that the S3 bucket we are going to create has the same name as per 
 ### Create an S3 bucket
 
 1. Log in to your [AWS Console](https://aws.amazon.com) and in the main menu, look for the service [**S3**](https://s3.console.aws.amazon.com/s3).
-2. A S3 bucket is a bit like a folder in the cloud. We are going to create one by clicking the button **[Create bucket]**.
+2. An S3 bucket is a bit like a folder in the cloud. We are going to create one by clicking the button **[Create bucket]**.
 3. Name your bucket **test._my-domain.org_**. 
 4. Before choosing the **AWS Region** it is interesting to know that an S3 bucket name is **Global**. Hence you cannot reuse a bucket name, even in another account. The region here only defines where the data is going to be stored. I am going to pick Ireland. I want my website to be hosted in Europe, and to be fair, there are multiple services where costs in Ireland are cheaper than in London or Frankfort. 
 5. Then scroll down to **Block all public access** and untick all of them. We do not want any security on this bucket.
-6. You can then click [Create bucket]
+6. You can then click **[Create bucket]**
 7. Once the bucket is created, we are going to make it public to anyone. Open your bucket **test._my-domain.org_** and go to the **Permissions** tab.
-8. Now, edit the **Bucket policy** and paste the following code (do not forget to update your domain name):
+8. Now, edit the **Bucket policy** and paste the following code (do not forget to update your domain name, line 8):
 ```
 {
     "Version": "2012-10-17",
