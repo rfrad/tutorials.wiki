@@ -132,9 +132,17 @@ Your S3 bucket is now created.
     - **Record name**: "test._my-domain.org_".
     - **Record type**: **A** (this is an alias to the S3 bucket).
     - **Value** is an **Alias** (toggle the Alias button). It is an **Alias to S3 website endpoint**, in the region you picked when creating your S3 bucket. Select the S3 bucket we just created: "test._my-domain.org_".
-4. Create the record
+4. Create the record.
 
 ### Make sure everything is setup
 
 - You can now go to your browser and load the page **http://test._my-domain.org_/**. Brilliant! Your domain is managed by AWS!
 - You can still receive emails on admin@_my-domain.org_. Congrats! Google can still have access to the domain for the emails!
+
+### Clean up
+
+Now you know everything is set up properly, you can **delete the test._my-domain.org_ Rute 53 record** and the **test._my-domain.org_ S3 bucket**.
+
+# What is next?
+
+Your AWS account can now manage your domain. The next step for your SaaS project is to create a new environment in AWS. For doing so, we are going to [create an AWS sub account](/rfrad/project_setup/wiki/Create-a-sub-account-in-AWS) for our dev environment.
