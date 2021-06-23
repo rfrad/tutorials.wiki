@@ -10,7 +10,7 @@ None. We are on minute 2 of day 1 of our startup.
 
 For this tutorial, we are going to use [Google workspace](https://workspace.google.com/) to buy the domain and create an email address. 
 
-Quite a few companies/DevOps will recommend to use an external 3rd-party tool to register the domain name. That allows to manage your domain independently of your cloud provider and usually, the user interface is much simpler. A very common tool to use is [GoDaddy](https://uk.godaddy.com/) for example. As mentioned in the [preamble](/rfrad/project_setup/wiki) however, I want to limit the number of tools I use. This helps me keep all my costs at the same place. 
+Quite a few companies/DevOps will recommend using an external 3rd-party tool to register the domain name. That allows you to manage your domain independently of your cloud provider and usually, the user interface is much simpler. A very common tool to use is [GoDaddy](https://uk.godaddy.com/) for example. As mentioned in the [preamble](/rfrad/project_setup/wiki) however, I want to limit the number of tools I use. This helps me keep all my costs at the same place. 
 
 # What are the costs?
 
@@ -19,9 +19,9 @@ Quite a few companies/DevOps will recommend to use an external 3rd-party tool to
 
 # Play time now!
 
-In this tutorial, I am showing how the account for _my-domain.org_ has been created. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" by your own domain name!
+In this tutorial, I am showing how the account for _my-domain.org_ has been created. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" with your own domain name!
 
-## Create account and buy domain
+## Create an account and buy domain
 
 The very first step is to open your Google account and create your email address. In the process, Google workspace will offer you to buy your domain. This is the easy approach we are going to take. 
 
@@ -31,15 +31,15 @@ The very first step is to open your Google account and create your email address
 
 3. It is now time to **buy your domain**. To the question "Does your business have a domain?", answer "No, I need one". Then pick your domain. You might have to give it a few tries before you find a domain that is actually available.
 
-4. **Define your email address**. The first email address I recommand you create is admin@_my-domain.org_. This will be the email address with the most previleges. This is for example the one you are going to use to create the AWS accounts. If for whatever reason you leave your company, this will be the email address that stays here. Later on, you will be able to create a second email address for you and for any members of your team.
+4. **Define your email address**. The first email address I recommend you create is admin@_my-domain.org_. This will be the email address with the most privileges. This is for example the one you are going to use to create the AWS accounts. If for whatever reason you leave your company, this will be the email address that stays here. Later on, you will be able to create a second email address for you and for any members of your team.
 
 5. At this stage you have to "Review your payment plan" with a Business Standard plan. Just press "next". If you want to save costs, you will be able to revert to a "Business Starter" plan before the end of this tutorial.
 
 6. **Review and check out.** You should have a "Business Standard" plan (charged monthly) and a "Domain _my-domain.org_" (charged yearly). At the bottom of the page, make sure the option "Automatically renew my domain registration every year" is selected. Buying expired domains and reselling them for ridiculous amounts of money to their original owner is a very famous sport and you do not want to end up in this displeasing situation. I personally also check the option "Make my domain registration info private". A small info popup explains what selecting this option implies. 
-In terms of selecting a domain registerer, I will pick **Google Domains**. Out of laziness again, I want to make sure I deal with as few tools as possible. Google will then be in charged of both my domain and my company email addresses.
+In terms of selecting a domain registerer, I will pick **Google Domains**. Out of laziness again, I want to make sure I deal with as few tools as possible. Google will then be in charge of both my domain and my company email addresses.
 Once all this is checked, fill up your card details and continue.
 
-7. You now have to validate your second email address (the one you gave on step 2.). Go to your emails (from your secondary email address account) and click the link that has been sent to you.
+7. You now have to validate your second email address (the one you gave in step 2.). Go to your emails (from your secondary email address account) and click the link that has been sent to you.
 
 8. Congrats! your google account has been created! 
 
@@ -54,7 +54,7 @@ Before finishing this tutorial, please [activate the 2FA](https://support.google
 3. In the **Signing in to Google** section, open **2-Step Verification** and Get started.
 4. You will be asked a phone number, and to write down a code sent to you by text. And that's it.
 
-You will now need your password AND your phone to login. This is a bit annoying, but this is much more secure. Please note that you can add multiple phone numbers to the 2FA. That will help you make sure you are not the only person able to access this email address. 
+You will now need your password AND your phone to log in. This is a bit annoying, but this is much more secure. Please note that you can add multiple phone numbers to the 2FA. That will help you make sure you are not the only person able to access this email address. 
 
 As you are the admin of this Google account, I would recommend you actually enforce every team member of your company to activate the 2FA on their email address when you create it for them. 
 
