@@ -58,7 +58,7 @@ This third record will basically let you use the email address you created earli
         10 ALT3.ASPMX.L.GOOGLE.COM
         10 ALT4.ASPMX.L.GOOGLE.COM
     ```
-6. Then save your record by clicking [Create record]
+6. Then save your record by clicking **[Create record]**.
 
 Feel free to check [Cloudfare](https://www.cloudflare.com/en-gb/learning/dns/dns-records/) if you want to learn more about DNS records in general.
 
