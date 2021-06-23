@@ -47,7 +47,7 @@ Now, we need to add an MX record for the email:
 
 This third record will basically let you use the email address you created earlier after the transfer is done to AWS. 
 
-5. Create a new record by clicking **[Create record]**
+5. Create a new record by clicking **[Create record]**:
     - Leave Record name empty
     - Set **Record type** to **MX - Specifies mail servers**
     - Set the **Value** with [the values provided by Google](https://support.google.com/a/answer/140034?hl=en):
