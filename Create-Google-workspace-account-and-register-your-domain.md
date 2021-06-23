@@ -19,7 +19,7 @@ Quite a few companies/DevOps will recommend to use an external 3rd-party tool to
 
 # Play time now!
 
-In this tutorial, I am showing how the account for petitgouter.org has been created. Without stating the obvious here: please replace each occurrence of "petitgouter.org" by your own domain name!
+In this tutorial, I am showing how the account for _my-domain.org_ has been created. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" by your own domain name!
 
 ## Create account and buy domain
 
@@ -31,11 +31,11 @@ The very first step is to open your Google account and create your email address
 
 3. It is now time to **buy your domain**. To the question "Does your business have a domain?", answer "No, I need one". Then pick your domain. You might have to give it a few tries before you find a domain that is actually available.
 
-4. **Define your email address**. The first email address I recommand you create is admin@petitgouter.org. This will be the email address with the most previleges. This is for example the one you are going to use to create the AWS accounts. If for whatever reason you leave your company, this will be the email address that stays here. Later on, you will be able to create a second email address for you and for any members of your team.
+4. **Define your email address**. The first email address I recommand you create is admin@_my-domain.org_. This will be the email address with the most previleges. This is for example the one you are going to use to create the AWS accounts. If for whatever reason you leave your company, this will be the email address that stays here. Later on, you will be able to create a second email address for you and for any members of your team.
 
 5. At this stage you have to "Review your payment plan" with a Business Standard plan. Just press "next". If you want to save costs, you will be able to revert to a "Business Starter" plan before the end of this tutorial.
 
-6. **Review and check out.** You should have a "Business Standard" plan (charged monthly) and a "Domain petitgouter.org" (charged yearly). At the bottom of the page, make sure the option "Automatically renew my domain registration every year" is selected. Buying expired domains and reselling them for ridiculous amounts of money to their original owner is a very famous sport and you do not want to end up in this displeasing situation. I personally also check the option "Make my domain registration info private". A small info popup explains what selecting this option implies. 
+6. **Review and check out.** You should have a "Business Standard" plan (charged monthly) and a "Domain _my-domain.org_" (charged yearly). At the bottom of the page, make sure the option "Automatically renew my domain registration every year" is selected. Buying expired domains and reselling them for ridiculous amounts of money to their original owner is a very famous sport and you do not want to end up in this displeasing situation. I personally also check the option "Make my domain registration info private". A small info popup explains what selecting this option implies. 
 In terms of selecting a domain registerer, I will pick **Google Domains**. Out of laziness again, I want to make sure I deal with as few tools as possible. Google will then be in charged of both my domain and my company email addresses.
 Once all this is checked, fill up your card details and continue.
 
@@ -43,13 +43,13 @@ Once all this is checked, fill up your card details and continue.
 
 8. Congrats! your google account has been created! 
 
-9. Now, if you want to move to a "Business Starter" plan, you will have to [[Continue to the admin console](https://admin.google.com/)] and login as admin@petitgouter.org. In the **Billing** section, **Manage your subscription**. Open your **Google Workspace Business Standard** and click the **Upgrade or downgrade** button. You can now switch to a **Google Workspace Business Starter**.
+9. Now, if you want to move to a "Business Starter" plan, you will have to [[Continue to the admin console](https://admin.google.com/)] and login as admin@_my-domain.org_. In the **Billing** section, **Manage your subscription**. Open your **Google Workspace Business Standard** and click the **Upgrade or downgrade** button. You can now switch to a **Google Workspace Business Starter**.
 
 ## Activate 2FA
 
 Before finishing this tutorial, please [activate the 2FA](https://support.google.com/accounts/answer/185839?co=GENIE.Platform%3DDesktop&hl=en)! This email address will be your main one for your Google account. It is just **super** sensitive. Activating the 2FA will add an extra layer of security when accessing this account.
 
-1. Go to your [your google account](https://myaccount.google.com/) and login as admin@petitgouter.org
+1. Go to your [your google account](https://myaccount.google.com/) and login as admin@_my-domain.org_
 2. Click **Security**
 3. In the **Signing in to Google** section, open **2-Step Verification** and Get started.
 4. You will be asked a phone number, and to write down a code sent to you by text. And that's it.
