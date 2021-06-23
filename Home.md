@@ -26,4 +26,7 @@ I will try to make sure I explain my choices and I offer alternatives when I kno
 
 ## The tutorials
 
-- [Register your domain name and create your AWS account](/rfrad/project_setup/wiki/Register-your-domain-name-and-create-your-AWS-account)
+- [Create Google workspace account and register your domain](/rfrad/project_setup/wiki/Create-Google-workspace-account-and-register-your-domain)
+- [Create your AWS account](/rfrad/project_setup/wiki/Create-your-AWS-account)
+- [Create admin users in AWS](/rfrad/project_setup/wiki/Create-admin-users-in-AWS)
+- [Manage your Google domain using AWS Route 53](/rfrad/project_setup/wiki/Manage-your-Google-domain-using-AWS-Route-53)
