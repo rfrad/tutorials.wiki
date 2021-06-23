@@ -128,9 +128,9 @@ Your S3 bucket is now created.
 
 1. In the AWS main menu, look for the service [**Route 53**](https://console.aws.amazon.com/route53).
 2. Open your [Hosted zones](https://console.aws.amazon.com/route53/v2/hostedzones#) and open _my-domain.org_.
-3. [Create record] with:
-    - **Record name** "test._my-domain.org_".
-    - **Record type** **A** (this is an alias to the S3 bucket).
+3. Create a new record by clicking the button **[Create record]** and configure the record with:
+    - **Record name**: "test._my-domain.org_".
+    - **Record type**: **A** (this is an alias to the S3 bucket).
     - **Value** is an **Alias** (toggle the Alias button). It is an **Alias to S3 website endpoint**, in the region you picked when creating your S3 bucket. Select the S3 bucket we just created: "test._my-domain.org_".
 4. Create the record
 
