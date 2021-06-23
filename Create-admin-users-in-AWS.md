@@ -17,7 +17,7 @@ You are going to are going to use [AWS console](https://aws.amazon.com), and in 
 
 # Play time now!
 
-In this tutorial, I am showing how to create an admin role for the account petitgouter. Without stating the obvious here: please replace each occurrence of "petitgouter" by your own organisation name!
+In this tutorial, I am showing how to create an admin role for the account _my-domain_. Without stating the obvious here: please replace each occurrence of "_my-domain_" by your own organisation name!
 
 ## Create admin role
 
@@ -48,7 +48,7 @@ If you open the created group and go to the permissions section, both **Billing*
 Now, you need to share the following details with your user:
 1. Their user name
 2. Their temporary password
-3. The account ID. You can find it by clicking on the top right of your AWS console **petitgouter** > It is the 12-digit number located right of **My Account**.
+3. The account ID. You can find it by clicking on the top right of your AWS console **_my-domain_** > It is the 12-digit number located right of **My Account**.
 
 ## Login using your new user
 
