@@ -41,16 +41,16 @@ Yep! As per your email address, the 2FA is just **super** important. So now you 
 3. Click **Activate MFA**.
 4. Considering you have an MFA application (mentioned in the [prerequisite](#prerequisite)), select **Virtual MFA device** and **Continue**.
 5. If you are using Authy, open the application on your phone, on the top-right menu select **Add Account** and **Scan QR Code**. Go back to AWS and click **Show QR code**. Authy will ask you to give a name to this connection. I personally put "AWS root:_my-domain_".
-6. Authy is then going to show a 6 digit code. write it down in the AWS **MFA Code 1** field. Wait for 30 seconds that the code changes, write the new code in the **MFA Code 2** field. Then press **Assign MFA**.
-7. Well done! Your AWS is secured :)
+6. Authy is then going to show a 6-digit code. Write it down in the AWS **MFA Code 1** field. Wait for 30 seconds that the code changes, write the new code in the **MFA Code 2** field. Then press **Assign MFA**.
+7. Well done! Your AWS is secured.
 
 ## Create an account alias
 
 This step is not mandatory, but it is very simple to set up and it will help your developers a lot for logging in to the console. So you may as well do it now. We are going to follow the tutorial provided by AWS to [set up an account alias](https://docs.aws.amazon.com/IAM/latest/UserGuide/console_account-alias.html#CreateAccountAlias) (This is a replication of their website):
 
-1. In AWS console, go to the [IAM service](https://console.aws.amazon.com/iam/).
+1. In the AWS console, go to the [IAM service](https://console.aws.amazon.com/iam/).
 2. In the navigation pane, choose **Dashboard**.
-3. Find the Sign-in URL for IAM users in this account, and choose **Customize** to the right of the link. If an alias already exists, then choose **Edit** to the right of the link.
+3. Find the Sign-in URL for IAM users in this account. It looks like "https://123456789012.signin.aws.amazon.com/console" with a different number. Choose **Customize** to the right of the link.
 4. Type the name you want to use for your alias. I recommend you use _my-domain_. 
 5. Then choose **Create alias**.
 
