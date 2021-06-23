@@ -21,7 +21,7 @@ Once everything is set up, we will use the service **S3** to make sure our domai
 # What are the costs?
 
 - Maintaining your domain via AWS (Route 53) costs [$0.50/month/domain](https://aws.amazon.com/route53/pricing/).
-- S3 costs roughly [$0.03/month/GB stored](https://aws.amazon.com/s3/pricing/)
+- S3 costs roughly [$0.03/month/GB stored](https://aws.amazon.com/s3/pricing/).
 
 # Play time now!
 
