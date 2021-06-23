@@ -6,7 +6,9 @@ For anyone who has their domain registered with an external provider but wants t
 
 For this tutorial, you need to own a domain that is **not** yet registered within AWS and you need to have created an AWS account. 
 
-If you need some help getting there, here is a tutorial to [create a Google workspace account and register a domain](/rfrad/project_setup/wiki/Create-Google-workspace-account-and-register-your-domain), and here is another one to [create an AWS account](/rfrad/project_setup/wiki/Create-your-AWS-account)
+If you need some help getting there, here is a tutorial to [create a Google workspace account and register a domain](/rfrad/project_setup/wiki/Create-Google-workspace-account-and-register-your-domain), and here is another one to [create an AWS account](/rfrad/project_setup/wiki/Create-your-AWS-account).
+
+A notion that could be intesting to know is the concept of [region in AWS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html). In a nutshell, it is a geographic region in the world where are located groups of Amazon datacenters. Some services are **Global** (not linked to any region in particular), some others are **region-specific** (running on a specific region).
 
 # What technologies are we going to use?
 
@@ -55,5 +57,16 @@ Now, we need to let Google know that the DNS is not managed on their servers any
 5. Now add the 4 DNS servers, one by one in the **Name server** fields (you will need to add 3 new fields by pressing the **+** button). Please note that the final "." (suffixing each of the 4 domains in Route 53) is not needed in when filling up the records.
 6. You can now press [Save]. You might have a warning message about turning off DNSSEC. In this series of tutorials, we have just created our domains, so this can be ignored. 
 
-## Let's create a small static website to test all this
+## Test Route 53
+
+Let's create a small static website to test all this. 
+
+1. Login to your [AWS Console](https://aws.amazon.com] and in the main menu, look for the service [**S3**](https://s3.console.aws.amazon.com/s3).
+2. A S3 bucket is a bit like a folder in the cloud. We are going to create one by clicking the button **[Create bucket]**.
+3. Name your bucket **test._my-domain.org_**. **REGION**
+4. 
+5. 
+6. 
+
+
 
