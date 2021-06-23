@@ -33,7 +33,7 @@ I'm going to give back the credit to the one it belongs: most of this tutorial h
 
 The first step will be to create a hosted zone in AWS. 
 
-1. Log in to your [AWS Console](https://aws.amazon.com] and in the main menu, look for the service [**Route 53**](https://console.aws.amazon.com/route53).
+1. Log in to your [AWS Console](https://aws.amazon.com) and in the main menu, look for the service [**Route 53**](https://console.aws.amazon.com/route53).
 2. If you are on the **Route 53 Dashboard** section, under **DNS management**, click [Create hosted zone]. If you are on the **Hosted zones** section, click one of the [Create hosted zone] buttons.
 3. In the **Domain name** field, enter your domain name (_my-domain.org_) and make sure it is a **Public hosted zone**. Please note that the domain name here is the domain as you purchased it. **Do not use a subdomain** (ie ~_www.my-domain.org_~ or ~_app.my-domain.org_~) - we will have plenty of time to do that later. 
 4. Then click [Create hosted zone].
@@ -59,17 +59,17 @@ Now, we need to let Google know that the DNS is not managed on their servers any
 
 ## Test Route 53
 
-Let's create a small static website to test all this. 
+Let's create a small static website to test all this. Please note this is not the recommended way to expose a website. This is just a quick test to make sure everything is in place. 
 
 ### Create an S3 bucket
 
-1. Log in to your [AWS Console](https://aws.amazon.com] and in the main menu, look for the service [**S3**](https://s3.console.aws.amazon.com/s3).
+1. Log in to your [AWS Console](https://aws.amazon.com) and in the main menu, look for the service [**S3**](https://s3.console.aws.amazon.com/s3).
 2. A S3 bucket is a bit like a folder in the cloud. We are going to create one by clicking the button **[Create bucket]**.
 3. Name your bucket **test._my-domain.org_**. 
 4. Before choosing the **AWS Region** it is interesting to know that an S3 bucket name is **Global**. Hence you cannot reuse a bucket name, even in another account. The region here only defines where the data is going to be stored. I am going to pick Ireland. I want my website to be hosted in Europe, and to be fair, there are multiple services where costs in Ireland are cheaper than in London or Frankfort. 
 5. Then scroll down to **Block all public access** and untick all of them. We do not want any security on this bucket.
 6. You can then click [Create bucket]
-7. Once the bucket is created, we are going to make it public to anyone. Open your bucket **test._my-domain.org_** and go to the tab **Permissions**.
+7. Once the bucket is created, we are going to make it public to anyone. Open your bucket **test._my-domain.org_** and go to the **Permissions** tab.
 8. Now, edit the **Bucket policy** and paste the following code (do not forget to update your domain name):
 ```
 {
@@ -89,7 +89,7 @@ Your S3 bucket is now created.
 
 ### Define your S3 bucket as a static website
 
-Let's create a file (on your local machine) called `index.html` with the following content:
+1. Create a file on your local machine called `index.html` with the following content:
 
 ```
 <html>
@@ -98,7 +98,10 @@ Let's create a file (on your local machine) called `index.html` with the followi
     </body>
 </html>
 ```
-
-1. We are going to drop the file: Open your bucket **test._my-domain.org_** and go to the tab **Objects**.
+2. Open your bucket **test._my-domain.org_** and go to the **Objects** tab.
+3. Upload the `index.html` file at the root of the bucket. You can drag and drop the file in the console.
+4. Open your bucket **test._my-domain.org_** and go to the **Properties** tab.
+5. Scroll down to the **Static website hosting** section, **Edit** and **enable** Static website hosting. Make sure you **Host a static website** and define **Index document** as `index.html` (that we have just uploaded).
+6. **Save changes**
 
 ### Expose your website using Route 53
