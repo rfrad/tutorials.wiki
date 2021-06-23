@@ -46,6 +46,7 @@ Now, we need to add an MX record for the email:
  - An MX record lists the servers used for the emails of this domain. 
 
 This third record will basically let you use the email address you created earlier after the transfer is done to AWS. 
+
 5. [Create record] 
     - Leave Record name empty
     - Set **Record type** to **MX - Specifies mail servers**
