@@ -61,6 +61,8 @@ Now, we need to let Google know that the DNS is not managed on their servers any
 
 Let's create a small static website to test all this. Please note this is not the recommended way to expose a website. This is just a quick test to make sure everything is in place. 
 
+You will see that the S3 bucket we are going to create has the same name as per the Route 53 record accessing it. This has to be the case to make sure the mapping is successful. 
+
 ### Create an S3 bucket
 
 1. Log in to your [AWS Console](https://aws.amazon.com) and in the main menu, look for the service [**S3**](https://s3.console.aws.amazon.com/s3).
@@ -105,3 +107,5 @@ Your S3 bucket is now created.
 6. **Save changes**
 
 ### Expose your website using Route 53
+
+1. In the AWS main menu, look for the service [**Route 53**](https://console.aws.amazon.com/route53).
