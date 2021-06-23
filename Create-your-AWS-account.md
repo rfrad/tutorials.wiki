@@ -52,4 +52,6 @@ Yep! As per your email address, the 2FA is just **super** important. So now you 
 
 # What is next?
 
-Since we are using AWS to manage our domain and application, your next step might be to [Register your domain in AWS](/rfrad/project_setup/wiki/Manage-your-domain-using-AWS)
+AWS "[strongly recommends that you do not use the root user for your everyday tasks](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html)". So I would recommend you to [create yourself and admin user](https://github.com/rfrad/project_setup/wiki/Create-admin-users-in-AWS).
+
+If you followed the previous tutorials, you currently have your domain registered with Google domain, but still unknown to AWS. To make sure AWS knows about this domain and is able to configure your different applications. Your next step might also be to [Manage your Google domain using AWS Route 53](/rfrad/project_setup/wiki/Manage-your-Google-domain-using-AWS-Route-53)
