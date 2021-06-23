@@ -2,7 +2,7 @@ IN PROGRESS
 
 # Who is this tutorial for?
 
-For anyone who has their domain registered with an external provider but wants to manage it using AWS.
+For anyone who has their domain registered with an external provider but wants to manage it using AWS (Route 53).
 
 # Prerequisite
 
@@ -23,7 +23,7 @@ We will also use the amazon service **S3** to make sure our domain is properly m
 
 # Play time now!
 
-In this tutorial, I am showing how I registered the domain petitgouter.org. Without stating the obvious here: please replace each occurrence of "petitgouter.org" by your own domain name!
+In this tutorial, I am showing how I registered the domain _my-domain.org_. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" by your own domain name!
 
 Most of this tutorial has actually be written following [this article](https://www.entechlog.com/blog/aws/connect-google-domain-to-aws-route-53/).
 
@@ -32,14 +32,14 @@ Most of this tutorial has actually be written following [this article](https://w
 This step is provided for someone who registered their domain using Google. The steps should be very similar for any competitors though.
 
 1. Go to your domain manager ([here it is for Google](https://domains.google.com/registrar/))
-2. Click on the **Manage** link next to petitgouter.org
+2. Click on the **Manage** link next to _my-domain.org_
 3. From the menu, click **DNS** and scroll down to the **Name servers** section. Copy the 4 servers that look like _xxxxx.googledomains.com_.
 
 ## Create the hosted zone in AWS <= Actually, this does not seem quite right
 
 1. Login to your [AWS Console](https://aws.amazon.com] and in the main menu, look for the service **Route 53**.
 2. In the Route 53 dashboard, under **DNS management**, click [Create hosted zone].
-3. In **Domain name**, write your domain (petitgouter.org), and select **Public hosted zone**. 
+3. In **Domain name**, write your domain (_my-domain.org_), and select **Public hosted zone**. 
 4. Then [Create hosted zone].
 
 You now have an NS record and a SOA record created.
