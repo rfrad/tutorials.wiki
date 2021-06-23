@@ -72,7 +72,7 @@ Now, we need to let Google know that the DNS is not managed on their servers any
 2. Click on the **Manage** link next to _my-domain.org_.
 3. From the menu, click **DNS** and scroll down to the **Name servers** section. 
 4. Select the **Use custom name servers** option.
-5. Now add the 4 DNS servers, one by one in the **Name server** fields (you will need to add 3 new fields by pressing the **+** button). Please note that the final "." (suffixing each of the 4 domains in Route 53) is not needed in when filling up the records.
+5. Now add the 4 DNS servers, one by one in the **Name server** fields (you will need to add 3 new fields by pressing the [**+**] button). Please note that the final "." (suffixing each of the 4 domains in Route 53) is not needed in when filling up the records.
 6. You can now press [Save]. You might have a warning message about turning off DNSSEC. In this series of tutorials, we have just created our domains, so this can be ignored. 
 
 ## Test Route 53
