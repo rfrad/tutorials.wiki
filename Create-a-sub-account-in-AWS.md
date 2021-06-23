@@ -1,3 +1,5 @@
+https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html
+
 # Who is this tutorial for?
 
 For anyone who ...
@@ -5,6 +7,8 @@ For anyone who ...
 # Prerequisite
 
 For this tutorial, you need ...
+
+https://github.com/rfrad/project_setup/wiki/Create-admin-users-in-AWS
 
 # What technologies are we going to use?
 
