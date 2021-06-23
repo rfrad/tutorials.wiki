@@ -25,10 +25,10 @@ In this tutorial, I am showing how the account for _my-domain.org_ has been crea
 First, go to the [AWS console](https://aws.amazon.com/) and click [Create an AWS account](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html).
 
 1. Enter your email address (admin@_my-domain.org_), the AWS account name (_my-domain_), and a password (I let you be imaginative here).
-2. Fill up contact details
-3. Fill up payment details
-4. Check your phone number
-5. Take the support that suits you (The free one for me!)
+2. Fill up contact details.
+3. Fill up payment details.
+4. Check your phone number.
+5. Take the support that suits you (The free one for me!).
 
 Welcome to your AWS account! Now, let's activate the 2FA!
 
