@@ -39,11 +39,13 @@ The first step will be to create a hosted zone in AWS.
 4. Then click [Create hosted zone].
 
 At this stage, 2 DNS records have been created: 
-- An SOA record (giving general information about your domain)
-- An NS record (indicating which servers contains the actual records) which value is composed of 4 domain names looking like _ns-XXX.awsdns-YY.zzz_
+- An SOA record (giving general information about your domain).
+- An NS record (indicating which servers contains the actual records) which value is composed of 4 domain names looking like _ns-XXX.awsdns-YY.zzz_.
 
-Now, we need to add an MX record for the email
+Now, we need to add an MX record for the email:
+ - An MX record lists the servers used for the emails of this domain. 
 
+This third record will basically let you use the email address you created earlier after the transfer is done to AWS. 
 5. [Create record] 
     - Leave Record name empty
     - Set **Record type** to **MX - Specifies mail servers**
@@ -118,7 +120,7 @@ Your S3 bucket is now created.
 2. Open your bucket **test._my-domain.org_** and go to the **Objects** tab.
 3. Upload the `index.html` file at the root of the bucket. You can drag and drop the file in the console.
 4. Open your bucket **test._my-domain.org_** and go to the **Properties** tab.
-5. Scroll down to the **Static website hosting** section, **Edit** and **enable** Static website hosting. Make sure you **Host a static website** and define **Index document** as `index.html` (that we have just uploaded).
+5. Scroll down to the **Static website hosting** section, **Edit**, and **enable** Static website hosting. Make sure you **Host a static website** and define **Index document** as `index.html` (this is the name of the file we have just uploaded).
 6. **Save changes**
 
 ### Expose your website using Route 53
