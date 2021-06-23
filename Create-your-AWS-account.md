@@ -37,17 +37,11 @@ Welcome to your AWS account! Now, let's activate the 2FA!
 Yep! As per your email address, the 2FA is just **super** important. So now you have created your account, just log in with your root user. We are going to follow [the tutorial provided by Amazon (section "Enable a virtual MFA device for your AWS account root user (console)")](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html) to activate it: 
 
 1. Go to [AWS console](https://aws.amazon.com/)
-
 2. On the top right of the page, click on your account name **_my-domain_** > **My Security Credentials**. Then expand the **Multi-Factor Authentication (MFA)** accordion. 
-
 3. Click **Activate MFA**.
-
 4. Considering you have an MFA application (mentioned in the [prerequisite](#prerequisite)), select **Virtual MFA device** and **Continue**.
-
 5. If you are using Authy, open the application on your phone, on the top-right menu select **Add Account** and **Scan QR Code**. Go back to AWS and click **Show QR code**. Authy will ask you to give a name to this connection. I personally put "AWS root:_my-domain_".
-
 6. Authy is then going to show a 6 digit code. write it down in the AWS **MFA Code 1** field. Wait for 30 seconds that the code changes, write the new code in the **MFA Code 2** field. Then press **Assign MFA**.
-
 7. Well done! Your AWS is secured :)
 
 ## Create an account alias
