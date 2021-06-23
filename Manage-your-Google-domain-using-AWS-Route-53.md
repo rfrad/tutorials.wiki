@@ -42,6 +42,21 @@ At this stage, 2 DNS records have been created:
 - An SOA record (giving general information about your domain)
 - An NS record (indicating which servers contains the actual records) which value is composed of 4 domain names looking like _ns-XXX.awsdns-YY.zzz_
 
+Now, we need to add an MX record for the email
+
+5. [Create record] 
+    - Leave Record name empty
+    - Set **Record type** to **MX - Specifies mail servers**
+    - Set the **Value** with [the values provided by Google](https://support.google.com/a/answer/140034?hl=en):
+    ```
+        1 ASPMX.L.GOOGLE.COM
+        5 ALT1.ASPMX.L.GOOGLE.COM
+        5 ALT2.ASPMX.L.GOOGLE.COM
+        10 ALT3.ASPMX.L.GOOGLE.COM
+        10 ALT4.ASPMX.L.GOOGLE.COM
+    ```
+6. Then save your record by clicking [Create record]
+
 Feel free to check [Cloudfare](https://www.cloudflare.com/en-gb/learning/dns/dns-records/) if you want to learn more about DNS records in general.
 
 For now, we are interested in the NS record. We will need to copy/paste these 4 domains in Google domains, so make sure you know how to find them back.
@@ -109,3 +124,14 @@ Your S3 bucket is now created.
 ### Expose your website using Route 53
 
 1. In the AWS main menu, look for the service [**Route 53**](https://console.aws.amazon.com/route53).
+2. Open your [Hosted zones](https://console.aws.amazon.com/route53/v2/hostedzones#) and open _my-domain.org_.
+3. [Create record] with:
+    - **Record name** "test._my-domain.org_".
+    - **Record type** **A** (this is an alias to the S3 bucket).
+    - **Value** is an **Alias** (toggle the Alias button). It is an **Alias to S3 website endpoint**, in the region you picked when creating your S3 bucket. Select the S3 bucket we just created: "test._my-domain.org_".
+4. Create the record
+
+### Make sure everything is setup
+
+- You can now go to your browser and load the page **http://test._my-domain.org_/**. Brilliant! Your domain is managed by AWS!
+- You can still receive emails on admin@_my-domain.org_. Congrats! Google can still have access to the domain for the emails!
