@@ -27,7 +27,7 @@ Once everything is set up, we will use the service **S3** to make sure our domai
 
 In this tutorial, I am showing how I registered the domain _my-domain.org_. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" with your own domain name!
 
-I'm going to give back the credit to the one it belongs: most of this tutorial has actually be written following [this article](https://medium.com/@limichelle21/connecting-google-domains-to-amazon-s3-d0d9da467650) (in particular steps 4 and 5). So, thank you Michelle!
+Before starting, I'm going to give back the credit to the one it belongs: most of this tutorial has actually be written following [this article](https://medium.com/@limichelle21/connecting-google-domains-to-amazon-s3-d0d9da467650) (in particular steps 4 and 5). So, thank you Michelle!
 
 ## Create a hosted zone in AWS
 
