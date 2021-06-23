@@ -36,7 +36,7 @@ Welcome to your AWS account! Now, let's activate the 2FA!
 
 Yep! As per your email address, the 2FA is just **super** important. So now you have created your account, just log in with your root user. We are going to follow [the tutorial provided by Amazon (section "Enable a virtual MFA device for your AWS account root user (console)")](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html) to activate it: 
 
-1. Go to [AWS console](https://aws.amazon.com/)
+1. Go to [AWS console](https://aws.amazon.com/), select **My Account** > **AWS Management Console**.
 2. On the top right of the page, click on your account name **_my-domain_** > **My Security Credentials**. Then expand the **Multi-Factor Authentication (MFA)** accordion. 
 3. Click **Activate MFA**.
 4. Considering you have an MFA application (mentioned in the [prerequisite](#prerequisite)), select **Virtual MFA device** and **Continue**.
