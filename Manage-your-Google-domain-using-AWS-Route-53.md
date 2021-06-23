@@ -1,7 +1,3 @@
------------
-# IN PROGRESS
------------
-
 # Who is this tutorial for?
 
 For anyone who has their domain registered with an external provider but wants to manage it using AWS (Route 53).
