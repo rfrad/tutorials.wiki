@@ -62,7 +62,7 @@ This third record will basically let you use the email address you created earli
 
 Feel free to check [Cloudfare](https://www.cloudflare.com/en-gb/learning/dns/dns-records/) if you want to learn more about DNS records in general.
 
-For now, we are interested in the NS record. We will need to copy/paste these 4 domains in Google domains, so make sure you know how to find them back.
+For now, we are interested in the NS record we created on step 4. We will need to copy/paste these 4 domains in Google domains, so make sure you know how to find them back.
 
 ## Let Google domains know about the changes
 
