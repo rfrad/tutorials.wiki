@@ -18,13 +18,13 @@ For this tutorial, we are going to use [AWS console](https://aws.amazon.com/).
 
 # Play time now!
 
-In this tutorial, I am showing how the account for petitgouter.org has been created. Without stating the obvious here: please replace each occurrence of "petitgouter.org" by your own domain name!
+In this tutorial, I am showing how the account for _my-domain.org_ has been created. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" by your own domain name!
 
 ## Create account
 
 First, go to to the [AWS console](https://aws.amazon.com/) and click [Create an AWS account](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html).
 
-1. Enter your email address (admin@petitgouter.org), the AWS account name (petitgouter) and a password (I let you be imaginative here).
+1. Enter your email address (admin@_my-domain.org_), the AWS account name (_my-domain_) and a password (I let you be imaginative here).
 2. Fill up contact details
 3. Fill up payment details
 4. Check your phone number
@@ -38,13 +38,13 @@ Yep! As per your email address, the 2FA is just **super** important. So now you 
 
 1. Go to [AWS console](https://aws.amazon.com/)
 
-2. On the top right of the page, click on your account name **petitgouter** > **My Security Credentials**. Then expand the **Multi-Factor Authentication (MFA)** accordion. 
+2. On the top right of the page, click on your account name **_my-domain_** > **My Security Credentials**. Then expand the **Multi-Factor Authentication (MFA)** accordion. 
 
 3. Click **Activate MFA**.
 
 4. Considering you have an MFA application (mentioned in the [prerequisite](#prerequisite)), select **Virtual MFA device** and **Continue**.
 
-5. If you are using Authy, open the application on your phone, on the top right menu select **Add Account** and **Scan QR Code**. Go back to AWS and click **Show QR code**. Authy will ask you to give a name to this connection. I personally put "AWS root:petitgouter".
+5. If you are using Authy, open the application on your phone, on the top right menu select **Add Account** and **Scan QR Code**. Go back to AWS and click **Show QR code**. Authy will ask you to give a name to this connection. I personally put "AWS root:_my-domain_".
 
 6. Authy is then going to show a 6 digit code. write it down in the AWS **MFA Code 1** field. Wait for 30 seconds that the code changes, write the new code in the **MFA Code 2** field. Then press **Assign MFA**.
 
