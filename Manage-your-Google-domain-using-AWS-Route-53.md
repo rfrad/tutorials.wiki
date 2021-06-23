@@ -141,8 +141,8 @@ Your S3 bucket is now created.
 
 ### Clean up
 
-Now you know everything is set up properly, you can **delete the test._my-domain.org_ Rute 53 record** and the **test._my-domain.org_ S3 bucket**.
+Now you know everything is set up properly, you can **delete the test._my-domain.org_ Route 53 record** and the **test._my-domain.org_ S3 bucket**.
 
 # What is next?
 
-Your AWS account can now manage your domain. The next step for your SaaS project is to create a new environment in AWS. For doing so, we are going to [create an AWS sub account](/rfrad/project_setup/wiki/Create-a-sub-account-in-AWS) for our dev environment.
+Your AWS account can now manage your domain. The next step for your SaaS project is to create a new environment in AWS. For doing so, we are going to [create an AWS sub account](/rfrad/project_setup/wiki/Create-a-sub-account-in-AWS) for our dev environment. You will have to reproduce this step for each environment you want to create.
