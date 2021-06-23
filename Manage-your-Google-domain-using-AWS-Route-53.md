@@ -8,15 +8,15 @@ For this tutorial, you need to own a domain that is **not** yet registered withi
 
 If you need some help getting there, here is a tutorial to [create a Google workspace account and register a domain](/rfrad/project_setup/wiki/Create-Google-workspace-account-and-register-your-domain), and here is another one to [create an AWS account](/rfrad/project_setup/wiki/Create-your-AWS-account).
 
-A notion that could be intesting to know is the concept of [region in AWS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html). In a nutshell, it is a geographic region in the world where are located groups of Amazon datacenters. Some services are **Global** (not linked to any region in particular), some others are **region-specific** (running on a specific region).
+A notion that could be interesting to know is the concept of [region in AWS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html). In a nutshell, it is a geographic region in the world where are located groups of Amazon datacenters. Some services are **Global** (not linked to any region in particular), some others are **region-specific** (running on a specific region).
 
 # What technologies are we going to use?
 
-We are going to are going to use [AWS console](https://aws.amazon.com), and in particular the service **Route 53** to setup the configuration. Route 53 is the DNS service of AWS. Its name comes from the port 53, which is the port a DNS server listens to. 
+We are going to use [AWS console](https://aws.amazon.com) and in particular, the service **Route 53** to set up the configuration. Route 53 is the DNS service of AWS. Its name comes from the port 53, which is the port a DNS server listens to. 
 
 We will also have to manipulate [Google domains](https://domains.google.com/registrar) since our domain is currently managed there. 
 
-Once everything is set up, we will use the service **S3** to make sure our domain is properly managed via AWS. S3 is kind of a repository in the cloud where you can store folders and files. In our case, it is particularly interesting because of its ability to also host static websites. To make sure everything is properly setup, we will expose an "hello world" HTML page using S3 and Route 53. 
+Once everything is set up, we will use the service **S3** to make sure our domain is properly managed via AWS. S3 is kind of a repository in the cloud where you can store folders and files. In our case, it is particularly interesting because of its ability to also host static websites. To make sure everything is properly set up, we will expose a "hello world" HTML page using S3 and Route 53. 
 
 # What are the costs?
 
@@ -25,7 +25,7 @@ Once everything is set up, we will use the service **S3** to make sure our domai
 
 # Play time now!
 
-In this tutorial, I am showing how I registered the domain _my-domain.org_. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" by your own domain name!
+In this tutorial, I am showing how I registered the domain _my-domain.org_. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" with your own domain name!
 
 I'm going to give back the credit to the one it belongs: most of this tutorial has actually be written following [this article](https://medium.com/@limichelle21/connecting-google-domains-to-amazon-s3-d0d9da467650) (in particular steps 4 and 5). So, thank you Michelle!
 
@@ -33,18 +33,18 @@ I'm going to give back the credit to the one it belongs: most of this tutorial h
 
 The first step will be to create a hosted zone in AWS. 
 
-1. Login to your [AWS Console](https://aws.amazon.com] and in the main menu, look for the service [**Route 53**](https://console.aws.amazon.com/route53).
+1. Log in to your [AWS Console](https://aws.amazon.com] and in the main menu, look for the service [**Route 53**](https://console.aws.amazon.com/route53).
 2. If you are on the **Route 53 Dashboard** section, under **DNS management**, click [Create hosted zone]. If you are on the **Hosted zones** section, click one of the [Create hosted zone] buttons.
-3. In the **Domain name** field, enter your domain name (_my-domain.org_) and make sure it is a **Public hosted zone**. Please note that the domain name here is the domain as you purchased it. **Do not use a subdomain** (ie ~_www.my-domain.org_~ or ~_app.my-domain.org_~) - we will have plenty of time do do that later. 
+3. In the **Domain name** field, enter your domain name (_my-domain.org_) and make sure it is a **Public hosted zone**. Please note that the domain name here is the domain as you purchased it. **Do not use a subdomain** (ie ~_www.my-domain.org_~ or ~_app.my-domain.org_~) - we will have plenty of time to do that later. 
 4. Then click [Create hosted zone].
 
 At this stage, 2 DNS records have been created: 
-- a SOA record (giving general information about your domain)
-- a NS record (indicating which servers contains the actual records) which value is composed of 4 domain names looking like _ns-XXX.awsdns-YY.zzz_
+- An SOA record (giving general information about your domain)
+- An NS record (indicating which servers contains the actual records) which value is composed of 4 domain names looking like _ns-XXX.awsdns-YY.zzz_
 
 Feel free to check [Cloudfare](https://www.cloudflare.com/en-gb/learning/dns/dns-records/) if you want to learn more about DNS records in general.
 
-For now, we are interested in the NS record. We will need to copy/paste these 4 domains in Google domains, so make sure you know how to find it back.
+For now, we are interested in the NS record. We will need to copy/paste these 4 domains in Google domains, so make sure you know how to find them back.
 
 ## Let Google domains know about the changes
 
@@ -61,12 +61,44 @@ Now, we need to let Google know that the DNS is not managed on their servers any
 
 Let's create a small static website to test all this. 
 
-1. Login to your [AWS Console](https://aws.amazon.com] and in the main menu, look for the service [**S3**](https://s3.console.aws.amazon.com/s3).
+### Create an S3 bucket
+
+1. Log in to your [AWS Console](https://aws.amazon.com] and in the main menu, look for the service [**S3**](https://s3.console.aws.amazon.com/s3).
 2. A S3 bucket is a bit like a folder in the cloud. We are going to create one by clicking the button **[Create bucket]**.
-3. Name your bucket **test._my-domain.org_**. **REGION**
-4. 
-5. 
-6. 
+3. Name your bucket **test._my-domain.org_**. 
+4. Before choosing the **AWS Region** it is interesting to know that an S3 bucket name is **Global**. Hence you cannot reuse a bucket name, even in another account. The region here only defines where the data is going to be stored. I am going to pick Ireland. I want my website to be hosted in Europe, and to be fair, there are multiple services where costs in Ireland are cheaper than in London or Frankfort. 
+5. Then scroll down to **Block all public access** and untick all of them. We do not want any security on this bucket.
+6. You can then click [Create bucket]
+7. Once the bucket is created, we are going to make it public to anyone. Open your bucket **test._my-domain.org_** and go to the tab **Permissions**.
+8. Now, edit the **Bucket policy** and paste the following code (do not forget to update your domain name):
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::test.my-domain.org/*"
+        }
+    ]
+}
+```
 
+Your S3 bucket is now created. 
 
+### Define your S3 bucket as a static website
 
+Let's create a file (on your local machine) called `index.html` with the following content:
+
+```
+<html>
+    <body>
+        Welcome to test.my-domain.org!
+    </body>
+</html>
+```
+
+1. We are going to drop the file: Open your bucket **test._my-domain.org_** and go to the tab **Objects**.
+
+### Expose your website using Route 53
