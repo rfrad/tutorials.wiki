@@ -4,7 +4,7 @@ https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_
 
 Creating a subaccount for each of your environments is a good way to have a clean architecture. This is recommended by the few DevOps contractors I worked with in the past and did help me quite a lot with not having to deal with an account getting huge due to all the services being duplicated everywhere. 
 
-As a first step, this tutorial is for someone who already has an AWS account and wants to create a "subaccount" in their AWS organization. 
+As a first step, this tutorial is for someone who already has an AWS account and wants to create another account in their AWS organization. 
 
 It will then show you how to populate this account to be "deployment-ready" for a SaaS project. This second step is not mandatory if you only want a subaccount, but is very recommended if you want to continue reading these tutorials until you are at a stage you just have to develop your application. 
 
