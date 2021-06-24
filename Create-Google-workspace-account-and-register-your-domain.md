@@ -1,21 +1,23 @@
-# Who is this tutorial for?
+## Who is this tutorial for?
 
 For anyone who wants to register their domain name and create an email address for this domain. Basically: the founder of a SaaS business on minute 2 of day 1 - after they prepared their coffee.
 
-# Prerequisite
+## Prerequisite
 
 None. We are on minute 2 of day 1 of our startup.
 
-# What technologies are we going to use?
+## What technologies are we going to use?
 
 For this tutorial, we are going to use [Google workspace](https://workspace.google.com/) to buy the domain and create an email address. 
 
 Quite a few companies/DevOps will recommend using an external 3rd-party tool to register the domain name. That allows you to manage your domain independently of your cloud provider and usually, the user interface is much simpler. A very common tool to use is [GoDaddy](https://uk.godaddy.com/) for example. As mentioned in the [preamble](/rfrad/project_setup/wiki) however, I want to limit the number of tools I use. This helps me keep all my costs at the same place. 
 
-# What are the costs?
+## What are the costs?
 
 - Google workspace charges per email address. It is approximately [£5 per month per email address](https://workspace.google.com/pricing.html) for the cheapest option. In this tutorial, we need only one email address.
 - The domain name is billed annually and its price depends on its extension. It usually varies between $7/year and $30/year depending on the extension of your domain name. 
+
+-----
 
 # Play time now!
 
@@ -60,6 +62,8 @@ As you are the admin of this Google account, I would recommend you actually enfo
 
 So here it is. You now have bought your domain and have set up your admin email address.
 
-# What is next?
+-----
+
+## What is next?
 
 If you want to create an AWS account, your next step might be to [Open your AWS account](/rfrad/project_setup/wiki/Create-your-AWS-account).
