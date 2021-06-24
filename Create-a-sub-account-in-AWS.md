@@ -1,5 +1,3 @@
-https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html
-
 ## Who is this tutorial for?
 
 Creating a subaccount for each of your environments is a good way to have a clean architecture. This is recommended by the few DevOps contractors I worked with in the past and did help me quite a lot with not having to deal with an account getting huge due to all the services being duplicated everywhere. 
@@ -55,6 +53,9 @@ The first step is to create an email address for our new environment. However, w
 You can now receive email on admin@_my-domain.org_ and on dev-app.admin@_my-domain.org_. 
 
 ## Create AWS account in your AWS organization
+
+https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html
+
 ## Step 3
 
 -----
