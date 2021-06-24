@@ -17,19 +17,19 @@ You are going to use [AWS console](https://aws.amazon.com), and in particular, t
 
 # Play time now!
 
-In this tutorial, I am showing how to create an admin role for the account _my-domain_. Without stating the obvious here: please replace each occurrence of "_my-domain_" with your own organisation name!
+In this tutorial, I am showing how to create an admin role for the account _my-domain_. Without stating the obvious here: please replace each occurrence of "_my-domain_" with your own organization name!
 
 ## Create admin role
 
-The first step will be to create an admin role within your AWS account. The idea is that you should **never** have to log in with the root user to your AWS account. After this tutorial, your personal user will be able to do everything you need within your account.
+The first step will be to create an admin role within your AWS account. The idea is that you should **never** have to log in with the root user to your AWS account. After this tutorial, your own user will be able to do everything you need within your account.
 
 1. Login to the [AWS console](https://aws.amazon.com/) > **My Account** > **AWS Management Console**.
 2. In the main menu bar, look for the **IAM** service.
-3. Go to **User groups** menu and click the [Create group] button.
+3. Go to **User groups** menu and click the **[Create group]** button.
 4. The group name is going to be **superadmins**. This is a group of users that will have access to pretty much everything.
-5. We do not have any users yet, so let's jump to the "Attach permissions policies" section
+5. We do not have any users yet, so let's jump to the "Attach permissions policies" section.
 6. In the **Attach permissions policies** section, select the policies **AdministratorAccess** and **Billing**. We might want to add extra policies later on, but at the moment, they are the 2 main ones.
-7. Then press [Create group]
+7. Then press **[Create group]**.
 
 If you open the created group and go to the permissions section, both **Billing** and **AdministratorAccess** should be listed.
 
@@ -48,7 +48,7 @@ If you open the created group and go to the permissions section, both **Billing*
 Now, you need to share the following details with your user:
 1. Their user name
 2. Their temporary password
-3. The account ID. You can find it by clicking on the top right of your AWS console **_my-domain_** > It is the 12-digit number located right of **My Account**.
+3. The account ID. You can find it by clicking on the top right of your AWS console **_my-domain_** > It is the 12-digit number located right of **My Account**. If [you have defined an alias to your account](/rfrad/project_setup/wiki/Create-your-AWS-account#create-an-account-alias), you can share the alias instead. It will be much easier to remember for your user.
 
 ## Login using your new user
 
@@ -56,7 +56,7 @@ You can now either log out or open a new browser and log in with your new user.
 
 1. Go to [AWS console](https://aws.amazon.com/), **My Account** > **AWS Management Console**
 2. Select **IAM user**
-3. Enter your account ID. This is the 12-digit number you just extracted)
+3. Enter your account ID (This is the 12-digit number you just extracted) or account alias, your username, and your password. 
 
 Welcome to your own account!
 
@@ -64,16 +64,10 @@ Welcome to your own account!
 
 Now obviously, you know what we have to do. Setup to 2FA for this user! We are going to follow the same steps as when we did set up the main account: 
 
-1. On the top right of the page, click on your account name **<YOUR_USER_NAME> @ <12-DIGIT_ACCOUNT_ID>** > **My Security Credentials**. 
-
+1. On the top right of the page, click on your account name **<YOUR_USER_NAME> @ <12-DIGIT_ACCOUNT_ID OR ALIAS>** > **My Security Credentials**. 
 2. Scroll down to the **Multi-factor authentication (MFA)** section. 
-
 3. Click **Assign MFA device**.
-
 4. Considering you have an MFA application (mentioned in the [prerequisite](#prerequisite)), select **Virtual MFA device** and **Continue**.
-
-5. If you are using Authy, open the application on your phone, on the top-right menu select **Add Account** and **Scan QR Code**. Go back to AWS and click **Show QR code**. Authy will ask you to give a name to this connection. I personally put "AWS <YOUR_USER_NAME>:<12-DIGIT_ACCOUNT_ID>".
-
-6. Authy is then going to show a 6 digit code. write it down in the AWS **MFA Code 1** field. Wait for 30 seconds that the code changes, write the new code in the **MFA Code 2** field. Then press **Assign MFA**.
-
-7. Well done! Your AWS is secured :)
+5. If you are using Authy, open the application on your phone, on the top-right menu select **Add Account** and **Scan QR Code**. Go back to AWS and click **Show QR code**. Authy will ask you to give a name to this connection. I personally put "AWS <ACCOUNT_ALIAS>:<YOUR_USER_NAME>".
+6. Authy is then going to show a 6-digit code. write it down in the AWS **MFA Code 1** field. Wait for 30 seconds that the code changes, write the new code in the **MFA Code 2** field. Then press **Assign MFA**.
+7. Well done! Your AWS is secured.
