@@ -1,19 +1,21 @@
-# Who is this tutorial for?
+## Who is this tutorial for?
 
 For anyone who has an AWS account and needs to create an admin role for their users.
 
-# Prerequisite
+## Prerequisite
 
 - You need to have created an AWS account. 
 - The user you will create needs to have registered to an MFA application. This type of application allows them to secure an account using 2FA. This is typically a third-party application giving a temporary password to log in to a system. It helps to make sure that if your password gets stolen, your account stays secure. An application you could use for example is [Authy](https://authy.com).
 
-# What technologies are we going to use?
+## What technologies are we going to use?
 
 You are going to use [AWS console](https://aws.amazon.com), and in particular, the amazon service **IAM** to create roles and users.
 
-# What are the costs?
+## What are the costs?
 
 - Using AWS IAM is [free](https://aws.amazon.com/iam/)
+
+-----
 
 # Play time now!
 
