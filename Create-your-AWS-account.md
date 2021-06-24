@@ -1,20 +1,22 @@
-# Who is this tutorial for?
+## Who is this tutorial for?
 
 For anyone who wants to open their AWS account. Basically: the CTO of a SaaS business right after they registered their domain name and created their admin email address.
 
-# Prerequisite
+## Prerequisite
 
 You need to have an admin email address. [This tutorial](/rfrad/project_setup/wiki/Create-Google-workspace-account-and-register-your-domain) will help you setting it up if you need to.
 
 You also need to register for an MFA application. This type of application allows you to secure an account using [2FA](https://en.wikipedia.org/wiki/Multi-factor_authentication). This is typically a third-party application giving a temporary password to log in to a system. It helps to make sure that if your password gets stolen, your account stays secure. An application you could use for example is [Authy](https://authy.com/). 
 
-# What technologies are we going to use?
+## What technologies are we going to use?
 
 For this tutorial, we are going to use [AWS console](https://aws.amazon.com/).
 
-# What are the costs?
+## What are the costs?
 
 - Opening an AWS account is free.
+
+-----
 
 # Play time now!
 
@@ -56,7 +58,9 @@ This step is not mandatory, but it is very simple to set up and it will help you
 
 Done! Your users will now be able to log in to the console using the much-more-user-friendly account alias rather than the 12-digit id. They can still use the former if they prefer though. 
 
-# What is next?
+-----
+
+## What is next?
 
 AWS "[strongly recommends that you do not use the root user for your everyday tasks](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html)". So I would recommend you to [create yourself an admin user](https://github.com/rfrad/project_setup/wiki/Create-admin-users-in-AWS).
 
