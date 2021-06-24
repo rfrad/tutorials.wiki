@@ -1,16 +1,16 @@
-# Who is this tutorial for?
+## Who is this tutorial for?
 
 For anyone who ...
 
-# Prerequisite
+## Prerequisite
 
 For this tutorial, you need ...
 
-# What technologies are we going to use?
+## What technologies are we going to use?
 
 We are going to use ...
 
-# What are the costs?
+## What are the costs?
 
 - ...
 - ...
@@ -23,6 +23,7 @@ In this tutorial, I am showing how /// do something with /// the domain _my-doma
 ## Step 2
 ## Step 3
 
-# What is next?
+-----
+## What is next?
 
 /// You are now here ///. /// Next step is to go there ///.
