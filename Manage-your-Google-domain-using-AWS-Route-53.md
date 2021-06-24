@@ -1,8 +1,8 @@
-# Who is this tutorial for?
+## Who is this tutorial for?
 
 For anyone who has their domain registered with Google but wants to manage it using AWS (Route 53).
 
-# Prerequisite
+## Prerequisite
 
 For this tutorial, you need to own a domain that is **not** yet registered within AWS and you need to have created an AWS account. 
 
@@ -10,7 +10,7 @@ If you need some help getting there, here is a tutorial to [create a Google work
 
 A notion that could be interesting to know is the concept of [region in AWS](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/#Regions). In a nutshell, it is a geographic region in the world where are located groups of Amazon datacenters. Some services are **Global** (not linked to any region in particular), some others are **region-specific** (running on a specific region).
 
-# What technologies are we going to use?
+## What technologies are we going to use?
 
 We are going to use [AWS console](https://aws.amazon.com) and in particular, the service **Route 53** to set up the configuration. Route 53 is the DNS service of AWS. Its name comes from the port 53, which is the port a DNS server listens to. 
 
@@ -18,10 +18,12 @@ We will also have to manipulate [Google domains](https://domains.google.com/regi
 
 Once everything is set up, we will use the service **S3** to make sure our domain is properly managed via AWS. S3 is kind of a repository in the cloud where you can store folders and files. In our case, it is particularly interesting because of its ability to also host static websites. To make sure everything is properly set up, we will expose a "hello world" HTML page using S3 and Route 53. 
 
-# What are the costs?
+## What are the costs?
 
 - Maintaining your domain via AWS (Route 53) costs [$0.50/month/domain](https://aws.amazon.com/route53/pricing/).
 - S3 costs roughly [$0.03/month/GB stored](https://aws.amazon.com/s3/pricing/).
+
+-----
 
 # Play time now!
 
@@ -143,6 +145,8 @@ Your S3 bucket is now created.
 
 Now you know everything is set up properly, you can **delete the test._my-domain.org_ Route 53 record** and the **test._my-domain.org_ S3 bucket**.
 
-# What is next?
+-----
+
+## What is next?
 
 Your AWS account can now manage your domain. The next step for your SaaS project is to create a new environment in AWS. For doing so, we are going to [create an AWS sub account](/rfrad/project_setup/wiki/Create-a-sub-account-in-AWS) for our dev environment. You will have to reproduce this step for each environment you want to create.
