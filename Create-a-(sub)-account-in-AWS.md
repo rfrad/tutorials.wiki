@@ -70,9 +70,9 @@ You can now create your AWS account for your dev environment. We are going to fo
 2. On your left menu, click **AWS accounts**, then click the **[Add an AWS account]** button.
     - **AWS account name**: **_my-domain_-dev-app**.
     - **Email address of the account's owner**: `dev-app.admin@my-domain.org` (The email address we create in step [Create an email address alias](/rfrad/project_setup/wiki/Create-a-(sub)-account-in-AWS#create-an-email-address-alias)).
-    - **IAM role name**: `admins`. You do not need to rename this role, but **you will need to remember it and use it each time you log in to this account**. I personally find `admins` much more user-friendly than `OrganizationAccountAccessRole`. Just make sure you always use the same name each time you create a new account.
+    - **IAM role name**: `admins`. You do not need to rename this role, but **you will need to remember it and use it each time you log in to this account**. I personally find `admins` much more user-friendly than the default value `OrganizationAccountAccessRole`. <ins>Just make sure you always use the same name each time you create a new account</ins>.
 3. Finish the account creation by clicking **[Create AWS account]**. This action will take a few minutes, but you will eventually see your _my-domain_-dev-app account appear in your account list.
-4. Written in tiny winy below your new account _my-domain_-dev-app, you will see a 12-digit number. Save this number for the next step.
+4. Written in tiny winy below your new account _my-domain_-dev-app, you will see a 12-digit number. This is the ID of the new account. Save this number for the next step.
 
 ### Login to your environment account
 
@@ -87,17 +87,18 @@ You can now log in to your dev account. You first need to be logged in to your m
     - **Color**: As you prefer here as well. With the display name, they will be displayed together as a shortcut under your _username@my-domain_ menu. I personally like Blue for dev, Green for test/pre-prod, Red for production. Fill free to have your own colour code.
 4. Click the **[Switch Role]** button.
 
-Welcome to your dev-app account! 
+Welcome to your _my-domain_-dev-app account! 
 
 ### Create an account alias
 #### Create the alias
 
-Logging in with the 12-digit account id was fun, but I doubt I will remember it from one time to the next. Let's create an alias for this account to help us next time we come here.
+Logging in with the 12-digit account ID was fun, but I doubt I will remember it from one time to the next. Let's create an alias for this account to help us next time we come here.
 
-1. On the top menu of the console, go to the **IAM** service, in the **Dashboard** section.
-2. Look for the **Sign-in URL for IAM users in this account** and click the **[Customize]** button located at the right of your environment account URL. 
-3. Enter the **Preferred alias**: `my-domain-dev-app`.
-4. Click **[Create alias]**.
+1. Make sure you have just logged in to your _my-domain_-dev-app account.
+2. On the top menu of the console, go to the **IAM** service, in the **Dashboard** section.
+3. Look for the **Sign-in URL for IAM users in this account** and click the **[Customize]** button located at the right of your environment account URL. 
+4. Enter the **Preferred alias**: `my-domain-dev-app`.
+5. Click **[Create alias]**.
 
 You can now log in to this account using its alias. Let's try to do so.
 
@@ -123,7 +124,7 @@ Welcome back to your dev account! And as you can see, the alias is much easier t
 ## What is next?
 
 You now have created an **empty** account for your development environment. The biggest part of the work starts now. You need to prepare this environment to be deployment-ready. The next steps will only be needed if you have an architecture similar to the one I will set up (by following the next tutorials). The idea will be to have: 
-- A frontend website hosted in S3 and exposed via a cloud front distribution.
+- A frontend website hosted in S3 and exposed via a Cloud Front distribution.
 - A serverless backend using lambdas and API Gateway. It will be deployed using SAM CLI.
 
 In any case, even if you do not use this architecture, I will recommend you create your projects and make sure they can be deployed to the dev environment before you create any new environment accounts. That will prevent you from having to modify all of them because some of the steps were missing in your setup.
