@@ -19,9 +19,9 @@ The AWS console. We will manipulate quite a few services in there, including (bu
 ## What are the costs?
 
 For each new environment account we configure:
-- We will create a subdomain for the account. Maintaining this subdomain via AWS (Route 53) costs [$0.50/month/domain](https://aws.amazon.com/route53/pricing/).
+- We will create 2 subdomains for the account. One for the frontend, one for the backend. Maintaining these subdomains via AWS (Route 53) costs [$0.50/month/domain](https://aws.amazon.com/route53/pricing/).
 - We will create a CloudFront distribution. You can check the pricing [here](https://aws.amazon.com/cloudfront/pricing/), but in my experience, it costs less than $1/month.
-- We will host our website in S3. If your data is stored in Ireland, the cost is lower than $0.03/GB/month.
+- We will host our website in S3. If your data is stored in Ireland, the cost is [lower than $0.03/GB/month](https://aws.amazon.com/s3/pricing/).
 
 -----
 # Play time now!
@@ -133,13 +133,50 @@ Now that your bucket is created and ready to host your website, you want to make
     - We are creating a **Host a static website**.
     - With the **Index document** being `index.html`.
 12. Then save the changes.
+13. Go to the **Properties** tab and scroll down to the bottom. You will see the **Bucket website endpoint** looking like `http://static.dev-app.my-domain.org.s3-website-<ACCOUNT_REGION>.amazonaws.com`
 
 Your S3 bucket is ready to host your website. At the moment, it only contains a simple HTML page, but do not worry. We are going step by step here, and we will host a real website soon. At the moment, we do not need more to test the architecture works.
 
 ### Create a CloudFront distribution
 
-Cloud Front 
-### 
+Cloud Front adds a security layer on top of the URLs you want to expose and speeds up the delivery by allowing you to cache your website. In our case, we are going to use it to make sure our website is exposed via HTTPS. 
+1. In your environment account.
+2. In your search bar, go to [**CloudFront**](https://console.aws.amazon.com/cloudfront).
+3. Click **[Create a distribution]** and **[Get started]**.
+4. Start by scrolling down to the SSL certificate (for your HTTPS):
+    - **SSL Certificate**: Click **Request or import a certificate with ACM.
+        - You are forwarded to another page: 
+            1. **Domain name**: `*.my-domain.org`, then **[Next]**.
+            2. I pick email validation. I find it much easier, then click the **[Next]** button.
+            3. Add tags if you want, then click the **[Review]** button.
+            4. If you are happy with everything: **[Confirm and request]**.
+            5. An email has been sent to **admin@_my-domain.org_**. Just open the email and approve the certificate creation by clicking the link.
+            6. You will be forwarded to a page asking you to approve the certificate creation. The certificate will be located in us-east-1, as per all the certificates. 
+            7. You can click the **[Continue]** button.
+5. Once the certificate is created, you might need to reload your page or restart the creation of your CloudFront distribution. If so, go back just re-get started:
+    - **Origin Domain Name**: *DO NOT SELECT THE S3 BUCKET**. Here, we want to write the URL of the S3 bucket you read on step 13 of creating a bucket. Just remove the protocol and trailing "/" before pasting it. It should look like **static.dev-app._my-domain.org_.s3-website-<ACCOUNT_REGION>.amazonaws.com**.
+    - In section **Default Cache Behavior Settings**:
+        - **Viewer Protocol Policy**: **Redirect HTTP to HTTPS**.
+    - **Alternate Domain Names (CNAMEs)**: **dev-app._my-domain.org_**.
+    - **SSL Certificate**: **Custom SSL Certificate** and in the input field, pick `*.my-domain.org`.
+6. Click the **[Create Distribution]** button.
+
+You can now see your CloudFront distribution being created. The list of your distributions should contain your new distribution with the status currently "In Progress". It will take a few minutes before it is operational. 
+
+### Expose your CloudFront distribution
+
+Now, let's expose your front-end to the world. Any idea where to do this? Of course! Route 53:
+1. In your environment account.
+2. In your search bar, go to [**Route 53**](https://console.aws.amazon.com/route53).
+3. Open your [hosted zone](https://console.aws.amazon.com/route53/v2/hostedzones#) **dev-app._my-domain.org_**.
+4. Click the **[Create record]** button:
+    - **Record name**: Leave empty (to dev-app._my-domain.org_).
+    - **Record type**: **A – Routes traffic to an IPv4 address and some AWS resources**.
+    - **Value**: Toggle the **Alias** button: we need it to be an **Alias to CloudFront distribution** that we just created.
+5. Click the **[Create record]** button.
+
+Brilliant! You should now have your web page available on both **http://dev-app._my-domain.org_** and **https://dev-app._my-domain.org_**.
+
 ## Prepare the back-end
 ### Create a subdomain for the environment
 1. env dev -> create new hosted zone dev-api._my-domain.org_
