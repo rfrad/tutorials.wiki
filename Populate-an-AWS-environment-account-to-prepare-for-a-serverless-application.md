@@ -155,7 +155,7 @@ Cloud Front adds a security layer on top of the URLs you want to expose and spee
         6. You will be forwarded to a page asking you to approve the certificate creation. The certificate will be located in us-east-1, as per all the certificates. 
         7. You can click the **[Continue]** button.
 5. Once the certificate is created, you might need to reload your page or restart the creation of your CloudFront distribution. If so, go back just re-get started:
-    - **Origin Domain Name**: *DO NOT SELECT THE S3 BUCKET**. Here, we want to write the URL of the S3 bucket you read on step 13 of creating a bucket. Just remove the protocol and trailing "/" before pasting it. It should look like **static.dev-app._my-domain.org_.s3-website-<ACCOUNT_REGION>.amazonaws.com**.
+    - **Origin Domain Name**: **DO NOT SELECT THE S3 BUCKET**. Here, we want to write the URL of the S3 bucket you read on step 13 of creating a bucket. Just remove the protocol and trailing "/" before pasting it. It should look like **static.dev-app._my-domain.org_.s3-website-<ACCOUNT_REGION>.amazonaws.com**.
     - In section **Default Cache Behavior Settings**:
         - **Viewer Protocol Policy**: **Redirect HTTP to HTTPS**.
     - **Alternate Domain Names (CNAMEs)**: **dev-app._my-domain.org_**.
