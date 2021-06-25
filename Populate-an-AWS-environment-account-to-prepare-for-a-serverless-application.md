@@ -146,7 +146,7 @@ Cloud Front adds a security layer on top of the URLs you want to expose and spee
 2. In your search bar, go to [**CloudFront**](https://console.aws.amazon.com/cloudfront).
 3. Click **[Create a distribution]** and **[Get started]**.
 4. Start by scrolling down to the **SSL certificate** (for your HTTPS): Click **[Request or import a certificate with ACM]**.
-    - You are forwarded to another page: 
+    - You are forwarded to another page asking you details about the certificate you want to create: 
         1. **Domain name**: `*.my-domain.org`, then **[Next]**.
         2. I pick email validation. I find it much easier, then click the **[Next]** button.
         3. Add tags if you want, then click the **[Review]** button.
