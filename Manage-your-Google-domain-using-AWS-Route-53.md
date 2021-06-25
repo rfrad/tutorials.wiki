@@ -149,4 +149,4 @@ Now you know everything is set up properly, you can **delete the test._my-domain
 
 ## What is next?
 
-Your AWS account can now manage your domain. The next step for your SaaS project is to create a new environment in AWS. For doing so, we are going to [create an AWS sub account](/rfrad/project_setup/wiki/Create-a-sub-account-in-AWS) for our dev environment. You will have to reproduce this step for each environment you want to create.
+Your AWS account can now manage your domain. The next step for your SaaS project is to create a new environment in AWS. For doing so, we are going to [create specific AWS account for this environment](/rfrad/project_setup/wiki/Create-a-(sub)-account-in-AWS) for our dev environment. You will have to reproduce this step for each environment you want to create.
