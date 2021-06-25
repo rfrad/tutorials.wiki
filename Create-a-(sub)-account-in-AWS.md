@@ -49,7 +49,7 @@ The first step is to create an email address for our new environment. However, w
 4. Click on **Alternate email** and write **dev-app.admin@_my-domain.org_**.
 5. **Save** the change.
 
-You can now receive email on admin@_my-domain.org_ and on dev-app.admin@_my-domain.org_. 
+You can now receive emails on admin@_my-domain.org_ and on dev-app.admin@_my-domain.org_. 
 
 ## Create an AWS Organization
 
@@ -69,7 +69,7 @@ You can now create your AWS account for your dev environment. We are going to fo
 1. Sign in to your [AWS Organization console](https://console.aws.amazon.com/organizations) with your admin user (that you created [here](/rfrad/project_setup/wiki/Create-admin-users-in-AWS)).
 2. On your left menu, click **AWS accounts**, then click the **[Add an AWS account]** button.
     - **AWS account name**: **_my-domain_-dev-app**.
-    - **Email address of the account's owner**: `dev-app.admin@my-domain.org` (The email address we create in step [Create an email address alias](/rfrad/project_setup/wiki/Create-a-sub-account-in-AWS#create-an-email-address-alias)).
+    - **Email address of the account's owner**: `dev-app.admin@my-domain.org` (The email address we create in step [Create an email address alias](/rfrad/project_setup/wiki/Create-a-(sub)-account-in-AWS#create-an-email-address-alias)).
     - **IAM role name**: `admins`. You do not need to rename this role, but **you will need to remember it and use it each time you log in to this account**. I personally find `admins` much more user-friendly than `OrganizationAccountAccessRole`. Just make sure you always use the same name each time you create a new account.
 3. Finish the account creation by clicking **[Create AWS account]**. This action will take a few minutes, but you will eventually see your _my-domain_-dev-app account appear in your account list.
 4. Written in tiny winy below your new account _my-domain_-dev-app, you will see a 12-digit number. Save this number for the next step.
