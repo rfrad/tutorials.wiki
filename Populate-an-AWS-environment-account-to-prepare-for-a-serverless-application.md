@@ -135,7 +135,7 @@ Now that your bucket is created and ready to host your website, you want to make
     - We are creating a **Host a static website**.
     - With the **Index document** being `index.html`.
 12. Then save the changes.
-13. Go to the **Properties** tab and scroll down to the bottom. You will see the **Bucket website endpoint** looking like `http://static.dev-app.my-domain.org.s3-website-<ACCOUNT_REGION>.amazonaws.com`
+13. Go to the **Properties** tab and scroll down to the bottom. You will see the **Bucket website endpoint** looking like `http://static.dev-app.my-domain.org.s3-website-<ACCOUNT_REGION>.amazonaws.com`. Save copy this endpoint for the next step.
 
 Your S3 bucket is ready to host your website. At the moment, it only contains a simple HTML page, but do not worry. We are going step by step here, and we will host a real website soon. At the moment, we do not need more to test the architecture works.
 
