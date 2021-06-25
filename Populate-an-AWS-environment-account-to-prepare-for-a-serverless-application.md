@@ -104,7 +104,7 @@ The S3 bucket is where our website/SPA will be hosted. Its name has to be unique
 Now that your bucket is created and ready to host your website, you want to make sure your customers can read it.
 
 5. Open your bucket and go to the **Permissions** tab.
-6. Scroll down to **Bucket policy**, and click **[Edit]**. Then write the following policy:
+6. Scroll down to **Bucket policy**, and click **[Edit]**. Then write the following policy (do not forget to update the resource arn with your bucket's arn suffixed with "/*"):
     ```
     {
       "Version": "2012-10-17",
