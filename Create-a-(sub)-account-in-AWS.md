@@ -4,7 +4,7 @@ An AWS organization is a set of accounts managed by AWS. Creating a specific acc
 
 As a first step, this tutorial is for someone who already has an AWS account and wants to create another account in their AWS organisation. 
 
-[The second part of this tutorial](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application) will show you how to populate this account to be "deployment-ready" for a serverless project. This second step is not mandatory if you only want a subaccount, but is very recommended if you want to continue reading these tutorials until you are at a stage you just have to develop your application. 
+[The second part of this tutorial](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application) will show you how to populate this account to be "deployment-ready" for a serverless project. This second step is not mandatory if you only want a subaccount, but is highly recommended if you want to continue following these tutorials until you are at a stage you just have to develop your application. 
 
 ## Prerequisite
 
