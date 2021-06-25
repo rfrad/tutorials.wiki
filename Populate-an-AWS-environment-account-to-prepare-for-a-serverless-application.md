@@ -31,26 +31,64 @@ I want my production front-end to be exposed on **app._my-domain.org_** and my p
 
 The different accounts I want to create are the following ones: 
 
-| AWS account alias    | account email address          | environment    | front-end                | back-end                 |
-|----------------------|--------------------------------|----------------|--------------------------|--------------------------|
-| _my-domain_          | admin@_my-domain.org_          | _root account_ | N/A                      | N/A                      |
-| _my-domain_-app      | app.admin@_my-domain.org_      | production     | app._my-domain.org_      | api._my-domain.org_      |
-| _my-domain_-test-app | test-app.admin@_my-domain.org_ | test           | test-app._my-domain.org_ | test-api._my-domain.org_ |
-| _my-domain_-dev-app  | dev-app.admin@_my-domain.org_  | dev            | dev-app._my-domain.org_  | dev-api._my-domain.org_  |
+| environment    | AWS account alias    | account email address          | front-end                | back-end                 |
+|----------------|----------------------|--------------------------------|--------------------------|--------------------------|
+| _root account_ | _my-domain_          | admin@_my-domain.org_          | N/A                      | N/A                      |
+| production     | _my-domain_-app      | app.admin@_my-domain.org_      | app._my-domain.org_      | api._my-domain.org_      |
+| test           | _my-domain_-test-app | test-app.admin@_my-domain.org_ | test-app._my-domain.org_ | test-api._my-domain.org_ |
+| dev            | _my-domain_-dev-app  | dev-app.admin@_my-domain.org_  | dev-app._my-domain.org_  | dev-api._my-domain.org_  |
 
-## Prepopulate your account to be deployment-ready
-### Prepare the front-end
-#### Create a subdomain for the environment
-1. env dev -> create new hosted zone dev-app._my-domain.org_
-2. Replicate NS from dev to master
-#### Create an S3 bucket
-#### Create a CloudFront distribution
-#### 
-### Prepare the back-end
-#### Create a subdomain for the environment
+## Prepare the front-end
+### Create a subdomain for the environment
+
+We want our domain to be hosted in our environment account. So let's create a new hosted zone for the dev environment.
+
+1. Make sure you are logged in to your environment account:
+    - At the top-right corner of your console, if you are in **_my-domain_-dev-app**, all good.
+    - Otherwise, at the top-right corner of your console, click your **<username>** > **Role history** > **_my-domain_-dev-app** or **<username>** > **Switch role** > `my-domain_-dev-app` + `admin` + `my-domain_-dev-app` + Blue.
+2. In the search bar at the top of your console, go to **Route 53** and make sure you are in the **Dashboard**.
+3. Then create a new hosted zone by clicking the **[Create hosted zone]** button:
+    - **Domain name**: **dev-app._my-domain.org_**.
+    - **Description**: **Frontend domain for the dev-app application.**.
+    - Make sure it is a **Public hosted zone**.
+4. The click the **[Create hosted zone]** button.
+
+You now have 2 DNS records:
+- A NS record with the servers where your subdomain is handled.
+- A SOA record describing your subdomain.
+
+But we have an issue here. The master account manages the main domain. So we need to make sure it knows where to look for when there is a call to this specific subdomain:
+
+5. Copy the 4 servers from the NS record we just created. They should look like **ns-XXX.awsdns-YY.ZZZ.**. Let's assume you have the 4 following servers:
+    ```
+    ns-111.awsdns-11.com.
+    ns-222.awsdns-22.org.
+    ns-333.awsdns-33.co.uk.
+    ns-444.awsdns-44.net.
+    ```
+6. Go back to your main account: Click on **_my-domain_-dev-app** on the top-right corner of your console > **Back to <username>**
+7. Go to **Route 53** in your main account and open your hosted zone **_my-domain.org_**.
+8. Click the **[Create record]** button.
+9. Create a new NS record with the DNS servers you just copied from the environment account:
+    - **Record name**: **dev-app._my-domain.org_**.
+    - **Record type**: **NS - Name servers for a hosted zone**.
+    - **Value**: The 4 server names you copied from your environment account (the example was): 
+        ```
+        ns-111.awsdns-11.com.
+        ns-222.awsdns-22.org.
+        ns-333.awsdns-33.co.uk.
+        ns-444.awsdns-44.net.
+        ```
+10. Click **[Create record]** to create the record.
+
+### Create an S3 bucket
+### Create a CloudFront distribution
+### 
+## Prepare the back-end
+### Create a subdomain for the environment
 1. env dev -> create new hosted zone dev-api._my-domain.org_
 2. Replicate NS from dev to master
-### Prepare the CI/CD user
+## Prepare the CI/CD user
 
 -----
 ## What is next?
