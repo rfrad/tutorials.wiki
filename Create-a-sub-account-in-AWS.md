@@ -1,10 +1,10 @@
 ## Who is this tutorial for?
 
-An AWS organization is a set of accounts managed by AWS. Creating a specific account (I will call them subaccounts) for each of your environments is a good way to have a clean architecture. This is recommended by the few DevOps contractors I worked with in the past and did help me quite a lot with not having to deal with an account getting huge due to all the services being duplicated everywhere. 
+An AWS organization is a set of accounts managed by AWS. Creating a specific account (I will call them subaccounts) for each of your environments is a good way to have a clean architecture. This was recommended by a DevOps contractor I worked with in the past and did help me quite a lot with not having to deal with an account getting huge due to all the services being duplicated everywhere. 
 
 As a first step, this tutorial is for someone who already has an AWS account and wants to create another account in their AWS organisation. 
 
-It will then show you how to populate this account to be "deployment-ready" for a SaaS project. This second step is not mandatory if you only want a subaccount, but is very recommended if you want to continue reading these tutorials until you are at a stage you just have to develop your application. 
+[The second part of this tutorial](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application) will show you how to populate this account to be "deployment-ready" for a serverless project. This second step is not mandatory if you only want a subaccount, but is very recommended if you want to continue reading these tutorials until you are at a stage you just have to develop your application. 
 
 ## Prerequisite
 
@@ -19,7 +19,6 @@ We are going to use [Google admin](https://admin.google.com/) to create an alias
 ## What are the costs?
 
 - Creating another account in your AWS organization is free.
-- We will create a subdomain for this account. Maintaining this subdomain via AWS (Route 53) costs [$0.50/month/domain](https://aws.amazon.com/route53/pricing/).
 
 -----
 # Play time now!
@@ -120,29 +119,13 @@ Let's retake the same steps as we previously took:
 
 Welcome back to your dev account! And as you can see, the alias is much easier to remember than the id.
 
-#### Account creation status
-
-We now have created an empty account for our development environment. The biggest part of the work starts now. We need to prepare this environment to be deployment-ready. The next steps will only be needed if you have an architecture similar to the one I will set up (by following the next tutorials). The idea will be to have: 
-- A frontend website hosted in S3 and exposed via a cloud front distribution.
-- A serverless backend using lambdas and API Gateway. It will be deployed using SAM CLI.
-
-In any case, even if you do not use this architecture, I will recommend you to create your projects and make sure they can be deployed to the dev environment before you create any new environment account. That will prevent you from having to modify all of them because some of the steps were missing in your setup.
-
-## Prepopulate your account to be deployment-ready
-### Prepare the front-end
-#### Create a subdomain for the environment
-1. env dev -> create new hosted zone dev-app._my-domain.org_
-2. Replicate NS from dev to master
-#### Create an S3 bucket
-#### Create a CloudFront distribution
-#### 
-### Prepare the back-end
-#### Create a subdomain for the environment
-1. env dev -> create new hosted zone dev-api._my-domain.org_
-2. Replicate NS from dev to master
-### Prepare the CI/CD user
-
 -----
 ## What is next?
 
-/// You are now here ///. /// Next step is to go there ///.
+You now have created an **empty** account for your development environment. The biggest part of the work starts now. You need to prepare this environment to be deployment-ready. The next steps will only be needed if you have an architecture similar to the one I will set up (by following the next tutorials). The idea will be to have: 
+- A frontend website hosted in S3 and exposed via a cloud front distribution.
+- A serverless backend using lambdas and API Gateway. It will be deployed using SAM CLI.
+
+In any case, even if you do not use this architecture, I will recommend you create your projects and make sure they can be deployed to the dev environment before you create any new environment accounts. That will prevent you from having to modify all of them because some of the steps were missing in your setup.
+
+Getting your environment "deployment-ready" with a serverless architecture is available in [this tutorial](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application).
