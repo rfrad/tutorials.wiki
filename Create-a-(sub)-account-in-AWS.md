@@ -31,7 +31,7 @@ You currently have an AWS root account. The idea here is to create an account in
 
 I want my production front-end to be exposed on **app._my-domain.org_** and my production back-end on **api._my-domain.org_**. Feel free to change those, but I strongly recommend you keep the same pattern for all your environments. As your product grows, you will probably end up needing a DevOps engineer helping you automate everything, and consistency in this case is very important to help them take over the project. Once they have joined and automated this process, running this entire tutorial will only take a few seconds.
 
-So my rule is the following one: my application subdomain (`dev-app, `app` etc) is the same as my AWS account alias suffix and as my email address prefix. That means my DevOps engineer will only need to configure one parameter, and everything will be the same across my different environments.
+So my rule is the following one: my application subdomain (`dev-app`, `app` etc) is the same as my AWS account alias suffix and as my email address prefix. That means my DevOps engineer will only need to configure one parameter, and everything will be the same across my different environments.
 
 The different accounts I want to create are the following ones: 
 
