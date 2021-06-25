@@ -1,8 +1,8 @@
 ## Who is this tutorial for?
 
-Creating a subaccount for each of your environments is a good way to have a clean architecture. This is recommended by the few DevOps contractors I worked with in the past and did help me quite a lot with not having to deal with an account getting huge due to all the services being duplicated everywhere. 
+An AWS organization is a set of accounts managed by AWS. Creating a specific account (I will call them subaccounts) for each of your environments is a good way to have a clean architecture. This is recommended by the few DevOps contractors I worked with in the past and did help me quite a lot with not having to deal with an account getting huge due to all the services being duplicated everywhere. 
 
-As a first step, this tutorial is for someone who already has an AWS account and wants to create another account in their AWS organization. 
+As a first step, this tutorial is for someone who already has an AWS account and wants to create another account in their AWS organisation. 
 
 It will then show you how to populate this account to be "deployment-ready" for a SaaS project. This second step is not mandatory if you only want a subaccount, but is very recommended if you want to continue reading these tutorials until you are at a stage you just have to develop your application. 
 
@@ -28,9 +28,9 @@ In this tutorial, I am showing how to create an account in my organization. My r
 
 ## Overview of your architecture
 
-You currently have an AWS root account. The idea here is to create an account in your AWS organisation for each of your environements.
+You currently have an AWS root account. The idea here is to create an account in your AWS organization for each of your environments.
 
-I want my production front-end to be exposed on **app._my-domain.org_** and my production back-end on **api._my-domain.org_**. Feel free to change those, but I strongly recommend you keep the same pattern for all your environments. As your product grows, you will probably endup needing a DevOps engineer helping you automate everything, and consistency in this case is very important to help them take over the project. Once they have joined and automated this process, running this entire tutorial will only take a few seconds.
+I want my production front-end to be exposed on **app._my-domain.org_** and my production back-end on **api._my-domain.org_**. Feel free to change those, but I strongly recommend you keep the same pattern for all your environments. As your product grows, you will probably end up needing a DevOps engineer helping you automate everything, and consistency in this case is very important to help them take over the project. Once they have joined and automated this process, running this entire tutorial will only take a few seconds.
 
 The different accounts I want to create are the following ones: 
 
@@ -52,9 +52,26 @@ The first step is to create an email address for our new environment. However, w
 
 You can now receive email on admin@_my-domain.org_ and on dev-app.admin@_my-domain.org_. 
 
-## Create AWS account in your AWS organization
+## Create an AWS Organization
 
-https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html
+**If you do not have an organization yet**, you will have to create one.
+
+1. Sign in to your [AWS Organization console](https://console.aws.amazon.com/organizations) with your admin user (that you created [here](/rfrad/project_setup/wiki/Create-admin-users-in-AWS)).
+2. **If you do not have one already**, click the **[Create an organization]** button.
+
+Your organization is created. You should now see a tree being displayed, with a "Root" and the account _my-domain_ flagged as "management account".
+
+## Create an AWS account in your AWS organization
+
+You can now create your AWS account for your dev environment. We are going to follow this [AWS tutorial](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html) to get there.
+
+1. Sign in to your [AWS Organization console](https://console.aws.amazon.com/organizations) with your admin user (that you created [here](/rfrad/project_setup/wiki/Create-admin-users-in-AWS)).
+2. On your left menu, click **AWS accounts**, then click the **[Add an AWS account]** button.
+    - **AWS account name**: `dev-app`.
+    - **Email address of the account's owner**: `dev-app.admin@my-domain.org` (The email address we create in step [Create an email address alias](/rfrad/project_setup/wiki/Create-a-sub-account-in-AWS/_edit#create-an-email-address-alias)).
+    - **IAM role name**: `admins`. You do not need to rename this role, but **you will need to remember it and use it each time you log in to this account**. I personally find "admins" much more user-friendly than "OrganizationAccountAccessRole".
+
+
 
 ## Step 3
 
