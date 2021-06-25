@@ -129,7 +129,7 @@ Now that your bucket is created and ready to host your website, you want to make
         </body>
     </html>
     ```
-9. Upload the file at the root of the bucket (**Upload** > **Add files** > Select `index.html` > **[Upload]** > **Close**).
+9. Upload the file at the root of the bucket (**[Upload]** > **[Add files]** > Select `index.html` > **[Upload]** > **[Close]**).
 10. Go to the **Properties** tab of your bucket.
 11. Scroll down to **Static website hosting**, click **[Edit]** and the **Enable**:
     - We are creating a **Host a static website**.
