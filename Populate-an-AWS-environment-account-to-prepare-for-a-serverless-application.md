@@ -56,7 +56,7 @@ We want our domain to be hosted in our environment account. So let's create a ne
 2. In the search bar at the top of your console, go to [**Route 53**](https://console.aws.amazon.com/route53) and make sure you are in the **Dashboard**.
 3. Then create a new hosted zone by clicking the **[Create hosted zone]** button:
     - **Domain name**: **dev-app._my-domain.org_**.
-    - **Description**: "Frontend domain for the dev-app application.".
+    - **Description**: "**Frontend domain for the dev-app application.**".
     - Make sure it is a **Public hosted zone**.
 4. The click the **[Create hosted zone]** button.
 
@@ -66,7 +66,7 @@ You now have 2 DNS records:
 
 But we have an issue here. The master account manages the main domain. So we need to make sure it knows where to look for when there is a call to this specific subdomain:
 
-5. Copy the 4 servers from the NS record we just created. They should look like **ns-XXX.awsdns-YY.ZZZ.**. Let's assume you have the 4 following servers:
+5. Copy the 4 servers from the NS record we just created. They should look like "**ns-XXX.awsdns-YY.ZZZ.**". Let's assume you have the 4 following servers:
     ```
     ns-111.awsdns-11.com.
     ns-222.awsdns-22.org.
