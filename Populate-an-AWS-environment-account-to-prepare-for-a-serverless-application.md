@@ -45,7 +45,7 @@ We want our domain to be hosted in our environment account. So let's create a ne
 
 1. Make sure you are logged in to your environment account:
     - At the top-right corner of your console, if you are in **_my-domain_-dev-app**, all good.
-    - Otherwise, at the top-right corner of your console, click your **<username>** > **Role history** > **_my-domain_-dev-app** or **<username>** > **Switch role** > `my-domain_-dev-app` + `admin` + `my-domain_-dev-app` + Blue.
+    - Otherwise, at the top-right corner of your console, click **<YOUR_USERNAME>** > **Role history** > **_my-domain_-dev-app** or **<YOUR_USERNAME>** > **Switch role** > `my-domain_-dev-app` + `admin` + `my-domain_-dev-app` + Blue.
 2. In the search bar at the top of your console, go to **Route 53** and make sure you are in the **Dashboard**.
 3. Then create a new hosted zone by clicking the **[Create hosted zone]** button:
     - **Domain name**: **dev-app._my-domain.org_**.
