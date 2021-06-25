@@ -18,7 +18,10 @@ The AWS console. We will manipulate quite a few services in there, including (bu
 
 ## What are the costs?
 
-- We will create a subdomain for this account. Maintaining this subdomain via AWS (Route 53) costs [$0.50/month/domain](https://aws.amazon.com/route53/pricing/).
+For each new environment account we configure:
+- We will create a subdomain for the account. Maintaining this subdomain via AWS (Route 53) costs [$0.50/month/domain](https://aws.amazon.com/route53/pricing/).
+- We will create a CloudFront distribution. You can check the pricing [here](https://aws.amazon.com/cloudfront/pricing/), but in my experience, it costs less than $1/month.
+- We will host our website in S3. If your data is stored in Ireland, the cost is lower than $0.03/GB/month.
 
 -----
 # Play time now!
@@ -134,6 +137,8 @@ Now that your bucket is created and ready to host your website, you want to make
 Your S3 bucket is ready to host your website. At the moment, it only contains a simple HTML page, but do not worry. We are going step by step here, and we will host a real website soon. At the moment, we do not need more to test the architecture works.
 
 ### Create a CloudFront distribution
+
+Cloud Front 
 ### 
 ## Prepare the back-end
 ### Create a subdomain for the environment
