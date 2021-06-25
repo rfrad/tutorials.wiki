@@ -33,12 +33,12 @@ I want my production front-end to be exposed on **app._my-domain.org_** and my p
 
 The different accounts I want to create are the following ones: 
 
-| AWS account alias    | account email address          | environment    | front-end                | back-end                 |
-|----------------------|--------------------------------|----------------|--------------------------|--------------------------|
-| _my-domain_          | admin@_my-domain.org_          | _root account_ | N/A                      | N/A                      |
-| _my-domain_-app      | app.admin@_my-domain.org_      | production     | app._my-domain.org_      | api._my-domain.org_      |
-| _my-domain_-test-app | test-app.admin@_my-domain.org_ | test           | test-app._my-domain.org_ | test-api._my-domain.org_ |
-| _my-domain_-dev-app  | dev-app.admin@_my-domain.org_  | dev            | dev-app._my-domain.org_  | dev-api._my-domain.org_  |
+| environment    | AWS account alias    | account email address          | front-end                | back-end                 |
+|----------------|----------------------|--------------------------------|--------------------------|--------------------------|
+| _root account_ | _my-domain_          | admin@_my-domain.org_          | N/A                      | N/A                      |
+| production     | _my-domain_-app      | app.admin@_my-domain.org_      | app._my-domain.org_      | api._my-domain.org_      |
+| test           | _my-domain_-test-app | test-app.admin@_my-domain.org_ | test-app._my-domain.org_ | test-api._my-domain.org_ |
+| dev            | _my-domain_-dev-app  | dev-app.admin@_my-domain.org_  | dev-app._my-domain.org_  | dev-api._my-domain.org_  |
     
 ## Create an email address alias
 
