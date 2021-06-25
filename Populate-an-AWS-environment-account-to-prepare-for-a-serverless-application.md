@@ -74,7 +74,7 @@ But we have an issue here. The master account manages the main domain. So we nee
     ns-444.awsdns-44.net.
     ```
 6. Go back to your main account: Click on **_my-domain_-dev-app** on the top-right corner of your console > **Back to <YOUR_USERNAME>**
-7. Go to [**Route 53**](https://console.aws.amazon.com/route53) in your main account and open your hosted zone **_my-domain.org_**.
+7. Go to [**Route 53**](https://console.aws.amazon.com/route53), in your [**Hosted zones**](https://console.aws.amazon.com/route53/v2/hostedzones#) and open your hosted zone **_my-domain.org_**.
 8. Click the **[Create record]** button.
 9. Create a new NS record with the DNS servers you just copied from the environment account:
     - **Record name**: **dev-app._my-domain.org_**.
