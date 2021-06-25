@@ -151,7 +151,7 @@ Cloud Front adds a security layer on top of the URLs you want to expose and spee
         2. I pick email validation. I find it much easier, then click the **[Next]** button.
         3. Add tags if you want, then click the **[Review]** button.
         4. If you are happy with everything: **[Confirm and request]**.
-        5. An email has been sent to **admin@_my-domain.org_**. Just open the email and approve the certificate creation by clicking the link.
+        5. An email has been sent to **admin@_my-domain.org_** (the owner of `*.my-domain.org`). Just open the email and approve the certificate creation by clicking the link.
         6. You will be forwarded to a page asking you to approve the certificate creation. The certificate will be located in us-east-1, as per all the certificates. 
             7. You can click the **[Continue]** button.
 5. Once the certificate is created, you might need to reload your page or restart the creation of your CloudFront distribution. If so, go back just re-get started:
