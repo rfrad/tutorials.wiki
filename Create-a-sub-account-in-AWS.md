@@ -64,7 +64,7 @@ Your organization is created. You should now see a tree being displayed, with a 
 
 ## Create an AWS account in your AWS organization
 
-You can now create your AWS account for your dev environment. We are going to follow this [AWS tutorial](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html) to get there.
+You can now create your AWS account for your dev environment. We are going to follow this [AWS tutorial](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html#orgs_manage_accounts_create-new) to get there.
 
 1. Sign in to your [AWS Organization console](https://console.aws.amazon.com/organizations) with your admin user (that you created [here](/rfrad/project_setup/wiki/Create-admin-users-in-AWS)).
 2. On your left menu, click **AWS accounts**, then click the **[Add an AWS account]** button.
