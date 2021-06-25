@@ -75,7 +75,7 @@ You can now create your AWS account for your dev environment. We are going to fo
 3. Finish the account creation by clicking **[Create AWS account]**. This action will take a few minutes, but you will eventually see your _my-domain_-dev-app account appear in your account list.
 4. Written in tiny winy below your new account _my-domain_-dev-app, you will see a 12-digit number. Save this number for the next step.
 
-## Login to your environment account
+### Login to your environment account
 
 You can now log in to your dev account. You first need to be logged in to your master account to be able to access your dev account. 
 
