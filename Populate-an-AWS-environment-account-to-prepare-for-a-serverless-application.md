@@ -94,7 +94,7 @@ Your frontend subdomain is now accessible.
 
 The S3 bucket is where our website/SPA will be hosted. Its name has to be unique across all the AWS accounts. Your S3 bucket name will include the environment identifier **dev-app**.
 1. Let's go back to your environment account (now, you know the way: **<YOUR_USERNAME>** > **Role history** > **_my-domain_-dev-app**).
-2. In the main search bar, go to [S3](https://s3.console.aws.amazon.com/s3/).
+2. In the main search bar, go to [**S3**](https://s3.console.aws.amazon.com/s3/).
 3. Create a bucket by clicking the button **[Create bucket]**
     - **Bucket name**: **static.dev-app._my-domain.org_**.
     - **AWS Region**: This is the region of the world where your data will be stored. It is preferable to pick a region close to your customers. I personally want my data to be in Europe, and Ireland tends to have services with cheaper places than other European regions. I am going to pick Ireland.
