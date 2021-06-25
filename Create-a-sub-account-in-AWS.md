@@ -58,6 +58,7 @@ You can now receive email on admin@_my-domain.org_ and on dev-app.admin@_my-doma
 
 1. Sign in to your [AWS Organization console](https://console.aws.amazon.com/organizations) with your admin user (that you created [here](/rfrad/project_setup/wiki/Create-admin-users-in-AWS)).
 2. **If you do not have one already**, click the **[Create an organization]** button.
+3. Go to your **admin@_my-domain.org_** mailbox and **Verify your email address** via the email AWS just sent you.
 
 Your organization is created. You should now see a tree being displayed, with a "Root" and the account _my-domain_ flagged as "management account".
 
@@ -68,12 +69,22 @@ You can now create your AWS account for your dev environment. We are going to fo
 1. Sign in to your [AWS Organization console](https://console.aws.amazon.com/organizations) with your admin user (that you created [here](/rfrad/project_setup/wiki/Create-admin-users-in-AWS)).
 2. On your left menu, click **AWS accounts**, then click the **[Add an AWS account]** button.
     - **AWS account name**: `dev-app`.
-    - **Email address of the account's owner**: `dev-app.admin@my-domain.org` (The email address we create in step [Create an email address alias](/rfrad/project_setup/wiki/Create-a-sub-account-in-AWS/_edit#create-an-email-address-alias)).
-    - **IAM role name**: `admins`. You do not need to rename this role, but **you will need to remember it and use it each time you log in to this account**. I personally find "admins" much more user-friendly than "OrganizationAccountAccessRole".
+    - **Email address of the account's owner**: `dev-app.admin@my-domain.org` (The email address we create in step [Create an email address alias](/rfrad/project_setup/wiki/Create-a-sub-account-in-AWS#create-an-email-address-alias)).
+    - **IAM role name**: `admins`. You do not need to rename this role, but **you will need to remember it and use it each time you log in to this account**. I personally find "admins" much more user-friendly than "OrganizationAccountAccessRole". Just make sure you always use the same name each time you create a new account.
+3. Finish the account creation by clicking **[Create AWS account]**. This action will take a few minutes, but you will eventually see your `dev-app` account appear in your account list.
+4. Written in tiny winy below your new account `dev-app`, you will see a 12-digit number. Save this number for the next step.
 
+## Login to your environment account
 
+You can now log in to your dev account. You first need to be logged in to your master account to be able to access your dev account. 
 
-## Step 3
+1. Once logged in to your master account.
+2. Click on your **_username@my-domain_** on the top right of your AWS console, then click **Switch Roles**. The first time you do so, you might have to click again a **[Switch roles]** button on a welcome page.
+3. Fill in the switch-roles form:
+    - **Account**: The 12-digit number you saved during the previous step.
+    - **Role**: `admins`. This is the role we defined when creating the account. If you did not modify it, the default value was `OrganizationAccountAccessRole`.
+    - **Display Name**: As you prefer. I will write `dev-app`.
+    - **Color**: As you prefer here as well. With the display name, they will be displayed together as a shortcut under your _username@my-domain_ menu. I personally like Blue for dev, Green for test/pre-prod, Red for production. Fill free to have your own colour code.
 
 -----
 ## What is next?
