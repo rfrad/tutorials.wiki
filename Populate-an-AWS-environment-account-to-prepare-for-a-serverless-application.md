@@ -4,7 +4,7 @@ This tutorial is for anyone who wants their AWS account to be "deployment-ready"
 
 ## Prerequisite
 
-You will need to have created a specific account for one of your environments. This tutorial is actually the next step, right after [creating an AWS account for an environment](/rfrad/project_setup/wiki/Create-a-sub-account-in-AWS/).
+You will need to have created a specific account for one of your environments. This tutorial is actually the next step, right after [creating an AWS account for an environment](/rfrad/project_setup/wiki/Create-a-(sub)-account-in-AWS/).
 
 ## What technologies are we going to use?
 
