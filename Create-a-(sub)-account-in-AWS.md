@@ -129,4 +129,4 @@ You now have created an **empty** account for your development environment. The 
 
 In any case, even if you do not use this architecture, I will recommend you create your projects and make sure they can be deployed to the dev environment before you create any new environment accounts. That will prevent you from having to modify all of them because some of the steps were missing in your setup.
 
-Getting your environment "deployment-ready" with a serverless architecture is available in [this tutorial](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application).
+Getting your environment "deployment-ready" with a serverless architecture is available in [the next tutorial](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application).
