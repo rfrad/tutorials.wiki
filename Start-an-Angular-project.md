@@ -33,12 +33,12 @@ In this tutorial, I am showing how to create an application for the SPA hosted o
 ## Create a repository in your repository hosting service
 
 Whatever provider you use:
-1. Log in to your provider dashboard and go to your repositories.
-1. Create a new repository. I will call mine **app._my-domain.org_** (this is the URL I will expose my application on production). I recommend you create a README and a `.gitignore` file for your Node.js application.
-1. Once your repository is created, copy the clone directive for the repository (it should be there in Bitbucket, it is under the **[Code]** button for Github). The URL should be suffixed by `.git`.
+1. Log in to your provider dashboard and **go to your repositories**.
+1. **Create a new repository**. I will call mine **app._my-domain.org_** (this is the URL I will expose my application on production). I recommend you create a README and a `.gitignore` file for your Node.js application.
+1. Once your repository is created, copy **the clone directive** for the repository (it should be there in Bitbucket, it is under the **[Code]** button for Github). The URL should be suffixed by `.git`.
 1. Go to your local machine, open a **command prompt**/**console** and go to your project directory.
-1. Clone your repository: `git clone https://<YOUR_REPOSITORY>.git`.
-1. A new window has opened. Use your provider **access token** or **app password** there.
+1. **Clone your repository**: `git clone https://<YOUR_REPOSITORY>.git`.
+1. A new window has opened. **Log in** using your provider **access token** or **app password** there.
 1. Once the clone is complete, an `app.my-domain.org` directory has just been created. Go to the directory: `cd app.my-domain.org`.
 
 You are now ready to start your angular project.
