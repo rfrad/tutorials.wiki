@@ -179,8 +179,24 @@ Let's get started:
             "defaultConfiguration": "dev-app"
         },
         ```
-
-TO BE CONTINUED (on another tutorial?): https://itnext.io/multi-environment-setup-for-your-angular-app-a211d72f1ff1
+1. Let's see how all this work:
+    1. In file `my-domain/src/app/app.component.ts`, add:
+        - the import `import { environment } from 'src/environments/environment';`
+        - the field `env`:
+        ```
+        export class AppComponent {
+            ...
+            env = environment.envName;
+        }
+        ```
+    1. In file `my-domain/src/app/app.component.html`, update:
+        - `Welcome to the environment {{ env }} of my-domain SPA!`.
+    1. Now if you start your server:
+        - with `ng serve`, you should see **Welcome to the environment localhost of my-domain SPA!**
+        - with `ng serve -c=dev-app`, you should see **Welcome to the environment dev-app of my-domain SPA!**
+        - with `ng serve -c=test-app`, you should see **Welcome to the environment test-app of my-domain SPA!**
+        - with `ng serve -c=app`, you should see **Welcome to the environment app of my-domain SPA!**
+1. Add build script for each of our environments. This will 
 
 ## Step 3
 
