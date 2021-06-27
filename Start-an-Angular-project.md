@@ -60,17 +60,20 @@ We are going to follow [the tutorial provided by Angular](https://angular.io/gui
     - Open file `my-domain/src/app/app.component.html` and replace its content by:
         ```
         Welcome to my-domain SPA!
-        <router-outlet></router-outlet> <!-- This is the Angular routing we activated during the creation -->
+        <!-- This is the Angular routing we activated during the creation: -->
+        <router-outlet></router-outlet>
         ```
-let's test it: `cd my-domain`, `ng serve`. (After testing the connection, you will need a Ctrl + C to go back to your command prompt).
-1. In a browser, open `http://localhost:4200`: Congratulations! You can see the default page of your application (with plenty of tutorials offered by Angular).
+1. Now let's make sure it is all working: `cd my-domain`, `ng serve`. (After testing the connection, you will need a Ctrl + C to go back to your command prompt).
+1. In a browser, open `http://localhost:4200`: Congratulations! You can see the default page of your application: **Welcome to my-domain SPA!**.
 1. After a Ctrl + C in your command prompt, just commit your changes: `git add .`, then `git commit -m "Create Angular app"`.
 
 ### Create environments
 
-In order to do this, you might want to use your favourite IDE. If you use Visual Studio Code, just open the IDE on the `my-domain` folder:
+In order to do this, you might want to use your IDE. If you use Visual Studio Code, just open the IDE on the `my-domain` folder:
 1. Go to your git folder: `cd <YOUR_ROOT>/app.my-domain.org`.
 1. Open VS Code: `code my-domain`.
+
+TO BE CONTINUED
 
 ## Step 3
 
