@@ -39,11 +39,27 @@ Whatever provider you use:
 1. Go to your local machine, open a **command prompt**/**console** and go to your project directory.
 1. Clone your repository: `git clone https://<YOUR_REPOSITORY>.git`.
 1. A new window has opened. Use your provider **access token** or **app password** there.
-1. Once the clone is complete, an `app.my-domain.org` directory has just been created. Just get in: `cd app.my-domain.org`.
+1. Once the clone is complete, an `app.my-domain.org` directory has just been created. Go to the directory: `cd app.my-domain.org`.
 
 You are now ready to start your angular project.
 
 ## Start Angular project
+### Create an empty project
+
+We are going to follow [the tutorial provided by Angular](https://angular.io/guide/setup-local) to set up the project:
+1. Open your **command prompt**/**console** (if not done yet or if you have closed it).
+1. Make sure Angular is globally installed: `npm install -g @angular/cli`.
+1. You can make sure the install is successful by checking the installed version: `ng version`.
+1. Make sure you are <ins>in the git repository you created during the previous step for the application</ins>: Go to the directory: `cd <WHATEVER_ROOT>/app.my-domain.org`.
+1. Create a new project: `ng new my-domain`.
+    - Would you like to add Angular routing? **Y** - this will help you having granularity to protect your application pages.
+    - Which stylesheet format would you like to use? SCSS - this is up to you. I like SCSS.
+1. Now the project is created, let's test it: `cd my-domain`, `ng serve`. (After testing the connection, you will need a Ctrl + C to go back to your command prompt)
+1. In a browser, open `http://localhost:4200`: Congratulations! You can see the default page of your application (with plenty of tutorials offered by Angular).
+1. After a Ctrl + C in your command prompt, just commit your changes: `git add .`, then `git commit -m "Create Angular app"`.
+
+### Create environments
+
 
 
 ## Step 3
