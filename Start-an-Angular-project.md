@@ -14,7 +14,7 @@ We are going to manipulate a few files as well. You might want to have your IDE 
 
 If you only create your Github account or Bitbucket account now, you will also need to create an access token to access your repositories.
 - [Github](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token): **<your_user>** > **Settings** > **Developer settings** > **Personal access token** > **[Generate a personal access token](https://github.com/settings/tokens/new)** - Give access to **repo** and **workflow**.
-- [Bitbucket](https://support.atlassian.com/bitbucket-cloud/docs/app-passwords/): Clickon **<your_user>** > **Labs** > **App passwords** > **[Create app password]** > Give access to **Project**, **Repositories** and **Pipelines**.
+- [Bitbucket](https://support.atlassian.com/bitbucket-cloud/docs/app-passwords/): Click on **<your_user>** > **Labs** > **App passwords** > **[Create app password]** > Give access to **Project**, **Repositories** and **Pipelines**.
 
 ## What technologies are we going to use?
 
