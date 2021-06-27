@@ -51,9 +51,9 @@ We are going to follow [the tutorial provided by Angular](https://angular.io/gui
 1. Make sure Angular is globally installed: `npm install -g @angular/cli`.
 1. You can make sure the install is successful by checking the installed version: `ng version`.
 1. Make sure you are <ins>in the git repository you created during the previous step for the application</ins>: Go to the directory: `cd <YOUR_ROOT>/app.my-domain.org`.
-1. Create a new project: `ng new my-domain`.
+1. **Create a new project**: `ng new my-domain`.
     - Would you like to add Angular routing? **Y** - this will help you having granularity to protect your application pages.
-    - Which stylesheet format would you like to use? SCSS - this is up to you. I like SCSS.
+    - Which stylesheet format would you like to use? **SCSS** - this is up to you. I like SCSS.
 1. Now the project is created, let's update its content:
     - Open file `my-domain/src/app/app.component.html` and replace its content by:
         ```
@@ -70,7 +70,7 @@ We are going to follow [the tutorial provided by Angular](https://angular.io/gui
 
 To define our different environments, we are going to follow [the tutorial](https://itnext.io/multi-environment-setup-for-your-angular-app-a211d72f1ff1) offered by [Giancarlo Buomprisco](https://medium.com/@.gc?source=post_page-----a211d72f1ff1--------------------------------).
 
-In [one of the previous tutorials](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application), we decided to name our deferent environments as follow:
+In [one of the previous tutorials](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application), we decided to name our different environments as follow:
 
 | environment    | front-end                | back-end                 | environment alias |
 |----------------|--------------------------|--------------------------|------------------:|
