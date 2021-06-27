@@ -8,7 +8,9 @@ For this tutorial, make sure both [Node.js](https://nodejs.org/) and [npm](https
 
 For this tutorial, you will use a git repository and your local environment. 
 
-You will also need a repository hosting service to store your code. If you do not already have one, I would recommend you use Github or Bitbucket. They both offer a free product that will allow you to get started. The advantage of using such platforms is also their CICD capabilities. I will use Github as it actually offers [2000 minutes of free build/month](https://github.com/pricing) when Bitbucket only offers [50 minutes of free build/month](https://www.atlassian.com/software/bitbucket/pricing). Also, Github offers the 2FA for free. The strength of Bitbucket is how well it integrates with the other Atlassian products (Confluence, Jira). If you use the Atlassian suite, you might want to consider Bitbucket more. 
+You will also need a repository hosting service to store your code. If you do not already have one, I would recommend you use Github or Bitbucket. They both offer a free product that will allow you to get started. The advantage of using such platforms is also their CICD capabilities. I will use Github as it actually offers [2000 minutes of free build/month](https://github.com/pricing) when Bitbucket only offers [50 minutes of free build/month](https://www.atlassian.com/software/bitbucket/pricing). Also, Github offers the 2FA for free. The strength of Bitbucket is how well it integrates with the other Atlassian products (Confluence, Jira). If you use the Atlassian suite, you might want to consider Bitbucket more.
+
+We are going to manipulate a few files as well. You might want to have your IDE up and running for this. I will personally use [Visual Studio Code](https://code.visualstudio.com/download). 
 
 In the next tutorials, we will create a CICD pipeline using Github.
 
@@ -50,17 +52,25 @@ We are going to follow [the tutorial provided by Angular](https://angular.io/gui
 1. Open your **command prompt**/**console** (if not done yet or if you have closed it).
 1. Make sure Angular is globally installed: `npm install -g @angular/cli`.
 1. You can make sure the install is successful by checking the installed version: `ng version`.
-1. Make sure you are <ins>in the git repository you created during the previous step for the application</ins>: Go to the directory: `cd <WHATEVER_ROOT>/app.my-domain.org`.
+1. Make sure you are <ins>in the git repository you created during the previous step for the application</ins>: Go to the directory: `cd <YOUR_ROOT>/app.my-domain.org`.
 1. Create a new project: `ng new my-domain`.
     - Would you like to add Angular routing? **Y** - this will help you having granularity to protect your application pages.
     - Which stylesheet format would you like to use? SCSS - this is up to you. I like SCSS.
-1. Now the project is created, let's test it: `cd my-domain`, `ng serve`. (After testing the connection, you will need a Ctrl + C to go back to your command prompt)
+1. Now the project is created, let's update its content:
+    - Open file `my-domain/src/app/app.component.html` and replace its content by:
+        ```
+        Welcome to my-domain SPA!
+        <router-outlet></router-outlet> <!-- This is the Angular routing we activated during the creation -->
+        ```
+let's test it: `cd my-domain`, `ng serve`. (After testing the connection, you will need a Ctrl + C to go back to your command prompt).
 1. In a browser, open `http://localhost:4200`: Congratulations! You can see the default page of your application (with plenty of tutorials offered by Angular).
 1. After a Ctrl + C in your command prompt, just commit your changes: `git add .`, then `git commit -m "Create Angular app"`.
 
 ### Create environments
 
-
+In order to do this, you might want to use your favourite IDE. If you use Visual Studio Code, just open the IDE on the `my-domain` folder:
+1. Go to your git folder: `cd <YOUR_ROOT>/app.my-domain.org`.
+1. Open VS Code: `code my-domain`.
 
 ## Step 3
 
