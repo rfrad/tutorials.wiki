@@ -6,7 +6,11 @@ For anyone who wants to start a basic Angular project from scratch.
 
 For this tutorial, you will use a git repository and your local environment. This tutorial is not linked to any Make sure [Node.js](https://nodejs.org/) and [npm](https://docs.npmjs.com/getting-started/what-is-npm) are installed. `npm` should have been installed with Node.js. You will also need [git](https://git-scm.com/) to be installed. Atlassian offers [a very useful tutorial](https://www.atlassian.com/git/tutorials/install-git) to install git.
 
-You will also need a repository hosting service to store your code. To limit costs, I would recommend you to use Github or Bitbucket. They both offer a free product that will allow us to get started. The advantage of using such platforms is also their CICD capabilities. I will use Github as it actually offers [2000 free minutes of build/month](https://www.atlassian.com/software/bitbucket/pricing) when Bitbucket only offers [50 free minutes of build/month](https://www.atlassian.com/software/bitbucket/pricing). Also, Github offers the 2FA for free.
+You will also need a repository hosting service to store your code. To limit costs, I would recommend you to use Github or Bitbucket. They both offer a free product that will allow you to get started. The advantage of using such platforms is also their CICD capabilities. I will use Github as it actually offers [2000 minutes of free build/month](https://github.com/pricing) when Bitbucket only offers [50 minutes of free build/month](https://www.atlassian.com/software/bitbucket/pricing). Also, Github offers the 2FA for free. The strength of Bitbucket is how well it integrates with the other Atlassian products (Confluence, Jira). If you use the Atlassian suite, you might want to consider Bitbucket more. 
+
+If you only create your Github account or Bitbucket account now, you will also need to create a password to access your repositories.
+- [Github](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token): **<your_user>** > **Settings** > **Developer settings** > **Personal access token** > **[Generate a personal access token](https://github.com/settings/tokens/new)** - Git access to **repo** and **workflow**.
+- Bitbucket: Clickon **<your_user>** > **Labs** > **App passwords** > **[Create app password]**
 
 ## What technologies are we going to use?
 
@@ -20,11 +24,21 @@ We are going to use git to clone a repository on your local machine, then Angula
 -----
 # Play time now!
 
-In this tutorial, I am showing how to create an application for the application hosted on _my-domain.org_. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" with your own domain name!
+In this tutorial, I am showing how to create an application for the SPA hosted on _my-domain.org_. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" with your own domain name!
 
 ## Create a repository in your repository hosting service
 
-You might be using Github, Bitbucket or any other provider. To reduce costs, I would re
+Whatever provider you use:
+1. Log in to your provider console, go to your repositories.
+1. Create a new repository. I will call mine **app._my-domain.org** (this is the URL I will expose my application). I recommend you create a README and a `.gitignore` file for your Node.js application.
+1. Once your repository is created, copy the clone directive for the repository (it should be there in Bitbucket, it is under the **[Code]** button for Github). The URL should be suffixed by `.git`.
+1. Go to your local machine, open a **console** and go to your project directory.
+1. Clone your repository `git clone https://<YOUR_REPOSITIRY>.git`.
+1. A new window is going to 
+1. Once the clone is complete, an `app.my-domain.org` directory has just been created. Just get in: `cd app.my-domain.org`.
+
+On
+
 ## Step 2
 ## Step 3
 
