@@ -177,6 +177,7 @@ Let's get started:
             "defaultConfiguration": "dev-app"
         },
         ```
+1. While you are here, and since we do not need it anymore, feel free to remove the `my-domain/src/environments/environment.prod.ts` file.
 1. Let's see how all this work:
     1. In file `my-domain/src/app/app.component.ts`, add:
         - the import `import { environment } from 'src/environments/environment';`
@@ -194,13 +195,19 @@ Let's get started:
         - with `ng serve -c=dev-app`, you should see **Welcome to the environment dev-app of my-domain SPA!**
         - with `ng serve -c=test-app`, you should see **Welcome to the environment test-app of my-domain SPA!**
         - with `ng serve -c=app`, you should see **Welcome to the environment app of my-domain SPA!**
-1. Add build script for each of our environments. This will 
-
-UPDATE SCRIPTS
-
-## Step 3
+1. Add build script for each of our environments. This will let our CICD pipeline know how to build our different environments: update file `my-domain/package.json`, look for object `$.scripts` and add the following values:
+    ```
+   "scripts": {
+       ..., // Keep existing scripts
+       "build-dev-app": "ng build --configuration=dev-app --output-path dist/dev-app --aot=true",
+       "build-test-app": "ng build --configuration=test-app --output-path dist/test-app --aot=true",
+       "build-app": "ng build --configuration=app --output-path dist/app --aot=true"
+    },
+    ```
+1. All done now. Your environments can be built by running `npm run build-test-app` for example.
+1. Do not forget to commit your changes: `git add .`, `git commit -m "Create environments"`, `git pull --rebase`, `git push`.
 
 -----
 ## What is next?
 
-/// You are now here ///. /// Next step is to go there ///.
+You are now ready to start developing your application. The next step will be to setup your CICD pipeline to test your code each time it is pushed to git, and to auto-deploy it on your dev-app environment.
