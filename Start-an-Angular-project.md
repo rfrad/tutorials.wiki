@@ -4,7 +4,7 @@ For anyone who wants to start a basic Angular project from scratch.
 
 ## Prerequisite
 
-For this tutorial, make sure both [Node.js](https://nodejs.org/) and [npm](https://docs.npmjs.com/getting-started/what-is-npm) are installed on your local machine. `npm` should have been installed with Node.js. You will also need [git](https://git-scm.com/) to be installed. Atlassian offers [a very useful tutorial](https://www.atlassian.com/git/tutorials/install-git) to install it.
+For this tutorial, make sure both [Node.js](https://nodejs.org/) and [npm](https://docs.npmjs.com/getting-started/what-is-npm) are installed on your local machine. `npm` should have been installed with Node.js. You will also need [git](https://git-scm.com/), which can be installed using Atlassian's [tutorial](https://www.atlassian.com/git/tutorials/install-git) if you need.
 
 For this tutorial, you will use a git repository and your local environment. 
 
