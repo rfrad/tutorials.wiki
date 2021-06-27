@@ -204,7 +204,7 @@ Let's get started:
        "build-app": "ng build --configuration=app --output-path dist/app --aot=true"
     },
     ```
-1. All done now. Your environments can be built by running `npm run build-test-app` for example.
+1. All done now. Your environments can be built by running `npm run build-dev-app`, `npm run build-test-app` and `npm run build-app`.
 1. Do not forget to commit your changes: `git add .`, `git commit -m "Create environments"`, `git pull --rebase`, `git push`.
 
 -----
