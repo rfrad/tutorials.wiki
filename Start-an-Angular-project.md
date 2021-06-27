@@ -198,6 +198,8 @@ Let's get started:
         - with `ng serve -c=app`, you should see **Welcome to the environment app of my-domain SPA!**
 1. Add build script for each of our environments. This will 
 
+UPDATE SCRIPTS
+
 ## Step 3
 
 -----
