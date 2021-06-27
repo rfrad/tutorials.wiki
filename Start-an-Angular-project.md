@@ -6,13 +6,11 @@ For anyone who wants to start a basic Angular project from scratch.
 
 For this tutorial, make sure both [Node.js](https://nodejs.org/) and [npm](https://docs.npmjs.com/getting-started/what-is-npm) are installed on your local machine. `npm` should have been installed with Node.js. You will also need [git](https://git-scm.com/), which can be installed using Atlassian's [tutorial](https://www.atlassian.com/git/tutorials/install-git) if you need.
 
-For this tutorial, you will use a git repository and your local environment. 
-
-You will also need a repository hosting service to store your code. If you do not already have one, I would recommend you use Github or Bitbucket. They both offer a free product that will allow you to get started. The advantage of using such platforms is also their CICD capabilities. I will use Github as it actually offers [2000 minutes of free build/month](https://github.com/pricing) when Bitbucket only offers [50 minutes of free build/month](https://www.atlassian.com/software/bitbucket/pricing). Also, Github offers the 2FA for free. The strength of Bitbucket is how well it integrates with the other Atlassian products (Confluence, Jira). If you use the Atlassian suite, you might want to consider Bitbucket more.
-
-We are going to manipulate a few files as well. You might want to have your IDE up and running for this. I will personally use [Visual Studio Code](https://code.visualstudio.com/download). 
+You will also need a repository hosting service to store your code. If you do not already have one, I would recommend you use Github or Bitbucket. They both offer a free product that will allow you to get started. The advantage of using such platforms is also their CICD capabilities. I will use Github as it actually offers [2000 minutes of free build/month](https://github.com/pricing) when Bitbucket only offers [50 minutes of free build/month](https://www.atlassian.com/software/bitbucket/pricing). Also, Github offers the 2FA for free. The strength of Bitbucket is how well it integrates with the other Atlassian products (Confluence, Jira). If you use the Atlassian suite, you might want to consider Bitbucket.
 
 In the next tutorials, we will create a CICD pipeline using Github.
+
+We are going to manipulate a few files as well. You might want to have your IDE up and running for this. I will personally use [Visual Studio Code](https://code.visualstudio.com/download). 
 
 If you only create your Github account or Bitbucket account now, you will also need to create an access token to access your repositories.
 - [Github](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token): **<your_user>** > **Settings** > **Developer settings** > **Personal access token** > **[Generate a personal access token](https://github.com/settings/tokens/new)** - Give access to **repo** and **workflow**.
