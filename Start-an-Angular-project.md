@@ -68,12 +68,119 @@ We are going to follow [the tutorial provided by Angular](https://angular.io/gui
 1. After a Ctrl + C in your command prompt, just commit your changes: `git add .`, then `git commit -m "Create Angular app"`.
 
 ### Create environments
+#### Get ready
+
+To define our different environments, we are going to follow [the tutorial](https://itnext.io/multi-environment-setup-for-your-angular-app-a211d72f1ff1) offered by [Giancarlo Buomprisco](https://medium.com/@.gc?source=post_page-----a211d72f1ff1--------------------------------).
+
+In [one of the previous tutorials](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application), we decided to name our deferent environments as follow:
+
+| environment    | front-end                | back-end                 | environment alias |
+|----------------|--------------------------|--------------------------|------------------:|
+| production     | app._my-domain.org_      | api._my-domain.org_      | app               |
+| test           | test-app._my-domain.org_ | test-api._my-domain.org_ | test-app          |
+| dev            | dev-app._my-domain.org_  | dev-api._my-domain.org_  | dev-app           |
+
+We are going to follow the same naming convention for our frontend app.
 
 In order to do this, you might want to use your IDE. If you use Visual Studio Code, just open the IDE on the `my-domain` folder:
 1. Go to your git folder: `cd <YOUR_ROOT>/app.my-domain.org`.
 1. Open VS Code: `code my-domain`.
 
-TO BE CONTINUED
+#### What are the environments
+
+Angular offers the concept of environments, which allows us to use different configurations depending on where the code is deployed. The idea is to use the file `my-domain/src/environments/environment.ts` across the application. The `environment` object stored in this file will be overwritten at build time by the relevant configuration (stored in `my-domain/src/environments/environment.<relevant-env>.ts`) to match the environment we are running in. Everything happens in the frontend, so of course, <ins>**do not store secrets in these files**</ins>.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         When we created our application, Angular auto-created a `production` environment. The idea of this tutorial is to create similar environments.
+
+Here, we are going to create 3 new environments at the same time:
+- `app`
+- `test-app`
+- `dev-app`
+
+Let's get started:
+1. Update your main environment file:
+    - `my-domain/src/environments/environment.ts`:
+        ```
+        export const environment = {
+          production: false,
+          envName: 'localhost',
+          apiServer: 'dev-api.my-domain.org' // Our localhost application will use our dev backend
+        };
+        ```
+1. Create your environment files:
+    - `my-domain/src/environments/environment.dev-app.ts`:
+        ```
+        export const environment = {
+          production: true,
+          envName: 'dev-app',
+          apiServer: 'dev-api.my-domain.org'
+        };
+        ```
+    - `my-domain/src/environments/environment.test-app.ts`:
+        ```
+        export const environment = {
+          production: true,
+          envName: 'test-app',
+          apiServer: 'test-api.my-domain.org'
+        };
+        ```
+    - `my-domain/src/environments/environment.app.ts`:
+        ```
+        export const environment = {
+          production: true,
+          envName: 'app',
+          apiServer: 'api.my-domain.org'
+        };
+        ```
+1. Let Angular know about the new environments:
+    - Open file `my-domain/angular.json`
+        ```
+        // angular.json
+        // look for object $.projects.my-domain.architect.build.configurations:
+        configurations": {
+            "production" {...} // You can remove it, we are not going to use it anymore
+            "dev-app": {
+                "fileReplacements": [{
+                    "replace": "src/environments/environment.ts",
+                    "with": "src/environments/environment.dev-app.ts"
+                }]
+            },
+            "test-app": {
+                "fileReplacements": [{
+                    "replace": "src/environments/environment.ts",
+                    "with": "src/environments/environment.test-app.ts"
+                }]
+            },
+            "app": {
+                "fileReplacements": [{
+                    "replace": "src/environments/environment.ts",
+                    "with": "src/environments/environment.app.ts"
+                }]
+            }
+        }
+        ```
+1. Let Angular know how to serve the environment-based application:
+    - Open file `my-domain/angular.json`
+        ```
+        // angular.json
+        // look for object $.projects.my-domain.architect.serve:
+        "serve": {
+            "builder": "@angular-devkit/build-angular:dev-server",
+            "configurations": {
+                "dev-app": {
+                    "browserTarget": "petitgouter:build:dev-app"
+                },
+                "test-app": {
+                    "browserTarget": "petitgouter:build:test-app"
+                },
+                "app": {
+                    "browserTarget": "petitgouter:build:app"
+                }
+            },
+            "defaultConfiguration": "dev-app"
+        },
+        ```
+
+TO BE CONTINUED (on another tutorial?): https://itnext.io/multi-environment-setup-for-your-angular-app-a211d72f1ff1
 
 ## Step 3
 
