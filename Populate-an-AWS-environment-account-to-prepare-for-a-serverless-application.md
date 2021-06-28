@@ -112,7 +112,7 @@ Now that your bucket is created and ready to host your website, you want to make
 
 5. Open your bucket and go to the **Permissions** tab.
 6. Scroll down to **Bucket policy**, and click **[Edit]**. Then write the following policy (do not forget to update the resource arn with your bucket's arn suffixed with "/*"):
-    ```
+    ```json
     {
       "Version": "2012-10-17",
       "Statement": [
@@ -129,7 +129,7 @@ Now that your bucket is created and ready to host your website, you want to make
     ```
 7. Then save the changes.
 8. On your local machine, create the file `index.html` with the following content:
-    ```
+    ```html
     <html>
         <body>
             Welcome to my environment!
@@ -188,7 +188,7 @@ Brilliant! You should now have your web page available on both **http://dev-app.
 ### Prepare CICD user for your frontend
 
 - Needs permission (`adminFrontendContent`) to manage **static.dev-app._my-domain.org_.s3-website-<ACCOUNT_REGION>.amazonaws.com**:
-    ```
+    ```json
     {
         "Version": "2012-10-17",
         "Statement": [{
