@@ -178,11 +178,69 @@ Now, let's expose your front-end to the world. Any idea where to do this? Of cou
 
 Brilliant! You should now have your web page available on both **http://dev-app._my-domain.org_** and **https://dev-app._my-domain.org_**.
 
+### Prepare CICD user for your frontend
+
+- Needs permission (`adminFrontendContent`) to manage **static.dev-app._my-domain.org_.s3-website-<ACCOUNT_REGION>.amazonaws.com**:
+    ```
+    {
+        "Version": "2012-10-17",
+        "Statement": [{
+            "Effect": "Allow",
+            "Action": [
+                "s3:ReplicateObject",
+                "s3:PutObject",
+                "s3:AbortMultipartUpload",
+                "s3:DeleteObjectVersion",
+                "s3:ListBucket",
+                "s3:DeleteObject",
+                "s3:ReplicateDelete"
+            ],
+            "Resource": [
+                "arn:aws:s3:::static.dev-app.my-domain.org"
+            ]
+        }]
+    }
+    ```
+- Needs permission (`adminFrontendDelivery`) to invalidate CloudFront:
+    ```
+    {
+        "Version": "2012-10-17",
+        "Statement": [{
+            "Effect": "Allow",
+            "Action": "cloudfront:CreateInvalidation",
+            "Resource": [
+                "arn:aws:cloudfront::<MASTER_ACCOUNT_ID /* All numbers */>:distribution/<MASTER_CLOUD_FRONT_ID /* All letters */>"
+            ]
+        }]
+    }
+    ```
+- Create user **cicd_frontend** having both permissions `adminFrontendContent` and `adminFrontendDelivery`.
+
 ## Prepare the back-end
 ### Create a subdomain for the environment
 1. env dev -> create new hosted zone dev-api._my-domain.org_
-2. Replicate NS from dev to master
+1. Replicate NS from dev to master
+
+### Create API Gateway
+
+### Expose API Gateway
+1. Create DNS record dev-api._my-domain.org_: 
+    - **A - Routes traffic to an IPV4 address and some AWS resources
+    - **Alias to API Gateway API** -> Select API Gateway
+    - **Routing policy**: **Simple Routing**
+    - **Evaluate target health**: Yes
+
+## Create an S3 bucket for package delivery
+
+- Bucket is open to all (untick **Block all public access**) but no permission in particular.
+
 ## Prepare the CI/CD user
+
+- https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-permissions.html
+
+GOOD TO KNOW:
+
+- sam hello world application: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-getting-started-hello-world.html
 
 -----
 ## What is next?
