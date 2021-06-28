@@ -209,7 +209,7 @@ Brilliant! You should now have your web page available on both **http://dev-app.
     }
     ```
 - Needs permission (`adminFrontendDelivery`) to invalidate CloudFront:
-    ```
+    ```json
     {
         "Version": "2012-10-17",
         "Statement": [{
