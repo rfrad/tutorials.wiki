@@ -1,6 +1,13 @@
+-----
+# In progress
+-----
+
+
 ## Who is this tutorial for?
 
-This tutorial is for anyone who wants their AWS account to be "deployment-ready". It assumes you are deploying a serverless backend and a SPA frontend in S3.
+This tutorial is for anyone who wants their AWS account to be "deployment-ready". It assumes you are deploying a serverless backend (using lambdas) and a SPA frontend in S3.
+
+Please note that, unlike the other tutorials, this one requires quite a few services to be synched. So please don't be afraid of the size, but plan quite a bit of time (and patience) to complete it properly. 
 
 ## Prerequisite
 
