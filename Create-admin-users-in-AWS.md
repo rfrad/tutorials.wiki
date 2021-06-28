@@ -27,7 +27,7 @@ The first step will be to create an admin role within your AWS account. The idea
 
 1. Login to the [AWS console](https://aws.amazon.com/) > **My Account** > **AWS Management Console**.
 2. In the main menu bar, look for the **IAM** service.
-3. Go to **User groups** menu and click the **[Create group]** button.
+3. Go to the **User groups** menu and click the **[Create group]** button.
 4. The group name is going to be **superadmins**. This is a group of users that will have access to pretty much everything.
 5. We do not have any users yet, so let's jump to the "Attach permissions policies" section.
 6. In the **Attach permissions policies** section, select the policies **AdministratorAccess** and **Billing**. We might want to add extra policies later on, but at the moment, they are the 2 main ones.
@@ -35,9 +35,19 @@ The first step will be to create an admin role within your AWS account. The idea
 
 If you open the created group and go to the permissions section, both **Billing** and **AdministratorAccess** should be listed.
 
+## Give access to your billing information
+
+This step is only mandatory if you want your IAM administrators to have access to your billing information. We are going to follow [AWS tutorial](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_billing.html?icmpid=docs_iam_console#tutorial-billing-step1) to activate this feature:
+
+1. On the navigation bar, click your account name and then choose **My Account**.
+1. Scroll down to the **IAM User and Role Access to Billing Information** section and click **Edit**.
+1. Tick the **Activate IAM Access** option, then click **[Update]**.
+
+Your **superadmins** now have access to your billing information.
+
 ## Create admin user (for you!)
 
-1. In IAM, go to **Users** menu and click [Add user].
+1. In IAM, go to the **Users** menu and click [Add user].
 2. Give your user a name. This is going to be their/your login.
 3. In terms of access, **Programmatic access** would typically be given to tools that will call AWS APIs (like a CICD tool for example) or to a developer. **AWS Management Console access** is for a UI access; what we are doing right now. I want my user to have both. Just pick what is best for you.
 4. Set your password security requirements and continue.
