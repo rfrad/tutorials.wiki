@@ -208,6 +208,12 @@ Let's get started:
 1. Do not forget to commit your changes: `git add .`, `git commit -m "Create environments"`, `git pull --rebase`, `git push`.
 
 -----
+# TODO: Add following script:
+
+
+    `"test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true",`
+
+-----
 ## What is next?
 
 You are now ready to start developing your application. The next step will be to setup your CICD pipeline to test your code each time it is pushed to git, and to auto-deploy it on your dev-app environment.
