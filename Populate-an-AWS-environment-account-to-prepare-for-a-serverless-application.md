@@ -251,25 +251,24 @@ Let's create our environment-specific CICD user:
         - **Description**: `Allow refresh of the CloudFront distribution exposing our SPA.`.
     1. Click **[Create policy]**.
 
+Now you have created the permissions your user needs to deploy your SPA, let's create the user itself:
+1. **In your environment account**.
+1. Go to **[IAM](https://console.aws.amazon.com/iam)**.
+1. Go to the **Users** tab.
+1. Click the **Add user** button.
+    - **User name**: `cicd_frontend`.
+    - **Access type**: **Programmatic access**.
+1. Click the **[Next: Permissions]** button.
+1. Select **Attach existing policies directly**.
+    - Select `frontendDeployContent`.
+    - Select `frontendRefreshCache`.
+1. Click the **[Next: Tags]** button.
+1. Add any tags you want, then click **[Next: Review]**.
+1. Click **[Create policy]**.
 
-
-
-
-    
-- Needs permission (`adminFrontendDelivery`) to invalidate CloudFront:
-    ```json
-    {
-        "Version": "2012-10-17",
-        "Statement": [{
-            "Effect": "Allow",
-            "Action": "cloudfront:CreateInvalidation",
-            "Resource": [
-                "arn:aws:cloudfront::<MASTER_ACCOUNT_ID /* All numbers */>:distribution/<MASTER_CLOUD_FRONT_ID /* All letters */>"
-            ]
-        }]
-    }
-    ```
-- Create user **cicd_frontend** having both permissions `adminFrontendContent` and `adminFrontendDelivery`.
+-----
+# TODO: move this to a specific page
+-----
 
 ## Prepare the back-end
 ### Create a subdomain for the environment
