@@ -266,6 +266,8 @@ Now you have created the permissions your user needs to deploy your SPA, let's c
 1. Add any tags you want, then click **[Next: Review]**.
 1. Click **[Create policy]**.
 
+You can now see your `cicd_frontend` user in a table, with its **Access key ID** and its **Secret access key**. Make sure you know how to access these values. You will need them to set up your CICD pipeline.
+
 -----
 # TODO: move this to a specific page
 -----
