@@ -1,0 +1,2 @@
+- Change references to other tutorials using [[text|Page name]].
+- Delete page SPA reference from [[page|Populate an AWS environment account to prepare for a serverless application]].
