@@ -208,10 +208,18 @@ Let's get started:
 1. Do not forget to commit your changes: `git add .`, `git commit -m "Create environments"`, `git pull --rebase`, `git push`.
 
 -----
-# TODO: Add following script:
+# TODO: Add the following script:
 
-
-    `"test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true",`
+- Update tests and use new HTML:
+```
+<div class="content">
+    <span>Welcome to the environment {{ env }} of my-domain SPA!</span>
+</div>
+<!-- This is the Angular routing we activated during the creation: -->
+<router-outlet></router-outlet>
+```
+- update file `app.component.spec.ts`.
+- `"test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true",`
 
 -----
 ## What is next?
