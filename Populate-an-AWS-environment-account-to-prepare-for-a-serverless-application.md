@@ -187,7 +187,18 @@ Brilliant! You should now have your web page available on both **http://dev-app.
 
 ### Prepare CICD user for your frontend
 
-- Needs permission (`adminFrontendContent`) to manage **static.dev-app._my-domain.org_.s3-website-<ACCOUNT_REGION>.amazonaws.com**:
+Now our environment is ready to host our SPA, we need a user the CICD pipeline will use to deploy our project. We could create a single user in the master account that has the permission to assume a role in each of our environments, but this is not trivial to implement and I like my CICD flows to be simple. Also, if your credentials get stolen, this would compromise your entire system. I like the idea of having a single user deploying on a single environment. And as we said earlier anyway, once your team grows and you have a DevOps engineer joining, all this will only take a few seconds to run!
+
+Let's create our environment-specific CICD user:
+1. **In your environment account**.
+1. Go to **[IAM](https://console.aws.amazon.com/iam)**.
+1. Go to the **Policies** tab.
+1. We want our user to be able to:
+    - Push our SPA to the S3 bucket we just created.
+    - Refresh the CloudFront distribution to remove any cache.
+1. Create a policy to deploy the frontend to S3:
+    1. Click the **[[Create policy]](https://console.aws.amazon.com/iam/home#/policies$new)** button.
+    1. In the **JSON** tab, paste the following JSON content (do not forget to change `dev-app` and `my-domain` with the right values):
     ```json
     {
         "Version": "2012-10-17",
@@ -208,6 +219,44 @@ Brilliant! You should now have your web page available on both **http://dev-app.
         }]
     }
     ```
+    1. Click **[Next: Tags]**.
+    1. Add any tags you want, then click **[Next: Review]**.
+    1. Enter your policy description:
+        - **Name**: `frontendDeployContent`.
+        - **Description**: `Allow deployment of an SPA in the my-domain S3 bucket.`.
+    1. Click **[Create policy]**.
+1. Create a policy to refresh the CloudFront cache:
+    1. Go to your **[CloudFront distributions](https://console.aws.amazon.com/cloudfront)**.
+    1. Copy the distribution ID we need to refresh (the one you created earlier). The ID is a 14-digit ID composed of numbers and capital letters. Let's assume the value you found is `XXXXXXXXXXXXXX`.
+    1. On the top-right of your console, click on your environment role **my-domain-dev-app** and copy your account ID. It is a 12-digit number under the **Account:** label. Let's assume the value you found is `111111111111`.
+    1. Go back to **[IAM](https://console.aws.amazon.com/iam)**.
+    1. Click the **[[Create policy]](https://console.aws.amazon.com/iam/home#/policies$new)** button.
+    1. In the **JSON** tab, paste the following JSON content (do not forget to change `dev-app` and `my-domain` with the right values):
+- Needs permission (`adminFrontendContent`) to manage **static.dev-app._my-domain.org_.s3-website-<ACCOUNT_REGION>.amazonaws.com**:
+    ```json
+    {
+        "Version": "2012-10-17",
+        "Statement": [{
+            "Effect": "Allow",
+            "Action": "cloudfront:CreateInvalidation",
+            "Resource": [
+                "arn:aws:cloudfront::111111111111:distribution/XXXXXXXXXXXXXX"
+            ]
+        }]
+    }
+    ```
+    1. Click **[Next: Tags]**.
+    1. Add any tags you want, then click **[Next: Review]**.
+    1. Enter your policy description:
+        - **Name**: `frontendRefreshCache`.
+        - **Description**: `Allow refresh of the CloudFront distribution exposing our .`.
+    1. Click **[Create policy]**.
+
+
+
+
+
+    
 - Needs permission (`adminFrontendDelivery`) to invalidate CloudFront:
     ```json
     {
