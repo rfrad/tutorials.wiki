@@ -227,8 +227,8 @@ Let's create our environment-specific CICD user:
     1. Click **[Create policy]**.
 1. Create a policy to refresh the CloudFront cache:
     1. Go to your **[CloudFront distributions](https://console.aws.amazon.com/cloudfront)**.
-    1. Copy the distribution ID we need to refresh (the one you created earlier). The ID is a 14-digit ID composed of numbers and capital letters. Let's assume the value you found is `XXXXXXXXXXXXXX`.
-    1. On the top-right of your console, click on your environment role **my-domain-dev-app** and copy your account ID. It is a 12-digit number under the **Account:** label. Let's assume the value you found is `111111111111`.
+    1. **Copy the distribution ID** we need to refresh (the one you created earlier). The ID is a 14-digit ID composed of numbers and capital letters. Let's assume the value you found is `XXXXXXXXXXXXXX`.
+    1. On the top-right of your console, click on your environment role _my-domain-dev-app_ and **copy your account ID**. It is a 12-digit number under the **Account:** label. Let's assume the value you found is `111111111111`.
     1. Go back to **[IAM](https://console.aws.amazon.com/iam)**.
     1. Click the **[[Create policy]](https://console.aws.amazon.com/iam/home#/policies$new)** button.
     1. In the **JSON** tab, paste the following JSON content (do not forget to change `dev-app` and `my-domain` with the right values):
