@@ -1,6 +1,6 @@
 ## Before we start
 
-For anyone who ...
+This tutorial is for anyone who already has a SPA project and wants to deploy it to their S3 repository using Github Actions. 
 
 ## Prerequisite
 
@@ -78,6 +78,20 @@ T: Trigger
 
 ## Create a new workflow in Github
 
+To do this, we will follow [the tutorial](https://docs.github.com/en/actions/quickstart) provided by Github. 
+
+The very first step is to create a Github workflow for your repository:
+1. Go to **<YOUR_ROOT/app.my-domain.org** and create the file `.github/workflows/test-and-deploy.yml`.
+1. You should now have the following structure:
+```
+app.my-domain.org/               <------ This is the main directory of the git project.
+  ├ .github
+  │    └ workflows
+  │        └ test-and-deploy.yml <------ This is where you will implement your workflow
+  ├ .git/
+  ├ ...                          <------ A few other files such as .gitignore, README.md etc.
+  └ my-domain/                   <------ The root of your SPA project.
+```
 
 ## Step 3
 
