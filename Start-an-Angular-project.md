@@ -80,8 +80,8 @@ We are going to follow [the tutorial provided by Angular](https://angular.io/gui
             ```
 1. Now let's make sure it is all working: 
     - All your tests should be green.
-    - In another (third) command prompt, start your website server: `cd <YOUR_ROOT>/app.my-domain.org/my-domain`, `ng serve`. 
-    - In a browser, open `http://localhost:4200`: Congratulations! You can see the default page of your application: **Welcome to my-domain SPA!**.
+    - In another (third) command prompt, **start your website server**: `cd <YOUR_ROOT>/app.my-domain.org/my-domain`, `ng serve`. 
+    - In a browser, **open** `http://localhost:4200`: Congratulations! You can see the default page of your application: **Welcome to my-domain SPA!**.
 1. After going back to your main command prompt, just commit your changes: `git add .`, then `git commit -m "Create Angular app"`.
 
 ### Create environments
