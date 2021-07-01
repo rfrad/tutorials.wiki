@@ -271,4 +271,4 @@ Let's create the script that will allow doing so:
 -----
 ## What is next?
 
-You are now ready to start developing your application. The next step will be to set up your CICD pipeline to test your code each time it is pushed to git, and to auto-deploy it on your dev-app environment. [[This tutorial|Create a CICD pipeline for a SPA using Github actions and AWS S3]] will show you how to create a CICD pipeline using [**Github Actions**](https://github.com/features/actions) and [**AWS S2**](https://aws.amazon.com/s3/).
+You are now ready to start developing your application. The next step will be to set up your CICD pipeline to test your code each time it is pushed to git, and to auto-deploy it on your dev-app environment. [[This tutorial|Create a CICD pipeline for a SPA using Github actions and AWS S3]] will show you how to create a CICD pipeline using [**Github Actions**](https://github.com/features/actions) and [**AWS S3**](https://aws.amazon.com/s3/).
