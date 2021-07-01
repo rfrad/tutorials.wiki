@@ -186,7 +186,7 @@ Let's get started:
         ```
 1. Let Angular know how to serve the environment-based application (don't forget to update the _my-domain_ values!):
     - Open file `my-domain/angular.json`
-        ```json
+        ```typescript
         // angular.json
         // look for object $.projects.my-domain.architect.serve:
         "serve": {
