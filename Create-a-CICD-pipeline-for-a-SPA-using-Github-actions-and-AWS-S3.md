@@ -83,15 +83,29 @@ To do this, we will follow [the tutorial](https://docs.github.com/en/actions/qui
 The very first step is to create a Github workflow for your repository:
 1. Go to **<YOUR_ROOT/app.my-domain.org** and create the file `.github/workflows/test-and-deploy.yml`.
 1. You should now have the following structure:
-```
-app.my-domain.org/               <------ This is the main directory of the git project.
-  ├ .github
-  │    └ workflows
-  │        └ test-and-deploy.yml <------ This is where you will implement your workflow
-  ├ .git/
-  ├ ...                          <------ A few other files such as .gitignore, README.md etc.
-  └ my-domain/                   <------ The root of your SPA project.
-```
+    ```
+    app.my-domain.org/               <------ This is the main directory of the git project.
+      ├ .github
+      │    └ workflows
+      │        └ test-and-deploy.yml <------ This is where you will implement your workflow
+      ├ .git/
+      ├ ...                          <------ A few other files such as .gitignore, README.md etc.
+      └ my-domain/                   <------ The root of your SPA project.
+    ```
+1. Create the first step of your workflow: checkout. Write  the following content in the file `test-and-deploy.yml`:
+    ```
+    name: Test, build code and deploy to dev-app
+    on: [push]
+    jobs:
+      Checkout-code:
+        runs-on: ubuntu-latest
+        steps:
+          - run: echo "Checkout the code from ${{ github.repository }}."
+          - name: Check out repository code
+            uses: actions/checkout@v2
+          - run: echo "Checkout status - ${{ job.status }}."
+    ```
+1. Commit you code: `git add .`, `git commit -m "Initialise workflow"`, `git pull --rebase`, `git push`.
 
 ## Step 3
 
