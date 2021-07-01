@@ -266,7 +266,8 @@ Let's create the script that will allow doing so:
        "test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true"
     },
     ```
-1. Done! you can now run the script `npm run test-cicd` to run your tests only once.
+1. Done! you can now run the script `npm run test-cicd` to run your tests only once and will give you some information about your test coverage.
+1. Do not forget to commit your changes: `git add .`, `git commit -m "Add test script for CICD"`, `git pull --rebase`, `git push`.
 
 -----
 ## What is next?
