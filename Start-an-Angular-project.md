@@ -152,7 +152,7 @@ Let's get started:
         ```
 1. Let Angular know about the new environments (we need to keep the development environment as it is the one used for localhost):
     - Open file `my-domain/angular.json`
-        ```json
+        ```typescript
         // angular.json
         // look for object $.projects.my-domain.architect.build.configurations:
         "configurations": {
