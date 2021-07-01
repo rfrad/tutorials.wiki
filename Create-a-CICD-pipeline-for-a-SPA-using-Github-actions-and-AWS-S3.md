@@ -24,24 +24,28 @@ In this tutorial, I am showing how /// do something with /// the domain _my-doma
 
 The very first step is to define your workflow. Here is the one I will create here:
 ```
-                   ---------------------
-                   | T: push on master |
-                   ---------------------
-                             |
-                             V
-                   ---------------------
-                   | A: Unit tests     |
-                   ---------------------
-                             |
-                             V
+                CICD pipeline for app.my-domain.org
+A: Action
+T: Trigger
+
+                       ---------------------
+                       | T: push on master |
+                       ---------------------
+                                 |
+                                 V
+                       ---------------------
+                       | A: Unit tests     |
+                       ---------------------
+                                 |
+                                 V
           -----------------------------------------------
           |                      |                      |
           V                      V                      V
 ---------------------  ---------------------  ---------------------
 | A: Build dev-app  |  | A: Build test-app |  | A: Build app      |
 ---------------------  ---------------------  ---------------------
-          |                      |                      |           
-          V                      V                      V           
+          |                      |                      |          
+          V                      V                      V          
 ---------------------  ---------------------  ---------------------
 | A: Deploy to      |  | T: Manual         |  | T: Manual         |
 |    dev-app        |  ---------------------  ---------------------
