@@ -39,7 +39,7 @@ Whatever provider you use:
 1. Go to your local machine, open a **command prompt**/**console** and go to your project directory.
 1. **Clone your repository**: `git clone https://<YOUR_REPOSITORY>.git`.
 1. A new window has opened. **Log in** using your provider **access token** or **app password** there.
-1. Once the clone is complete, an `app.my-domain.org` directory has just been created. Go to the directory: `cd app.my-domain.org`.
+1. Once the clone is complete, the `app.my-domain.org` directory has just been downloaded from git. Go to the directory: `cd app.my-domain.org`.
 
 You are now ready to start your angular project.
 
@@ -54,23 +54,42 @@ We are going to follow [the tutorial provided by Angular](https://angular.io/gui
 1. **Create a new project**: `ng new my-domain`.
     - Would you like to add Angular routing? **Y** - this will help you having granularity to protect your application pages.
     - Which stylesheet format would you like to use? **SCSS** - this is up to you. I like SCSS.
-1. Now the project is created, let's update its content:
-    - Open file `my-domain/src/app/app.component.html` and replace its content by:
+1. Now the project is created, let's run your tests (and keep them running while you develop): **Open a separate command prompt and run the following commands**: `cd <YOUR_ROOT>/app.my-domain.org/my-domain`, `ng test`. A browser should open itself. These are your tests. Just make sure all of them are passing before committing any code.
+1. Now we know how to test our code, let's update its content:
+    - Define what you want to see in the test file: Open file `my-domain/src/app/app.component.spec.ts` and update the third test:
+        ```typescript
+        it('should render title', () => {
+            const fixture = TestBed.createComponent(AppComponent);
+            fixture.detectChanges();
+            const compiled = fixture.nativeElement;
+            expect(compiled.querySelector('.content span').textContent).toContain('Welcome to my-domain SPA!');
+        });
         ```
-        Welcome to my-domain SPA!
-        <!-- This is the Angular routing we activated during the creation: -->
-        <router-outlet></router-outlet>
-        ```
-1. Now let's make sure it is all working: `cd my-domain`, `ng serve`. (After testing the connection, you will need a Ctrl + C to go back to your command prompt).
-1. In a browser, open `http://localhost:4200`: Congratulations! You can see the default page of your application: **Welcome to my-domain SPA!**.
-1. After a Ctrl + C in your command prompt, just commit your changes: `git add .`, then `git commit -m "Create Angular app"`.
+    - Now we updated the tests, and not the application yet, the test `AppComponent should render title` should fail. Let's fix it:
+        - Open file `my-domain/src/app/app.component.html`. As defined in the test, we need:
+            - An element with the class `.content`.
+            - Containing a `span` element.
+            - Containing the text `Welcome to my-domain SPA!`.
+        - Replace the file content with:
+            ```html
+            <div class="content">
+                <span>Welcome to my-domain SPA!</span>
+            </div>
+            <!-- This is the Angular routing we activated during the creation: -->
+            <router-outlet></router-outlet>
+            ```
+1. Now let's make sure it is all working: 
+    - All your tests should be green.
+    - In another (third) command prompt, start your website server: `cd <YOUR_ROOT>/app.my-domain.org/my-domain`, `ng serve`. 
+    - In a browser, open `http://localhost:4200`: Congratulations! You can see the default page of your application: **Welcome to my-domain SPA!**.
+1. After going back to your main command prompt, just commit your changes: `git add .`, then `git commit -m "Create Angular app"`.
 
 ### Create environments
 #### Get ready
 
 To define our different environments, we are going to follow [the tutorial](https://itnext.io/multi-environment-setup-for-your-angular-app-a211d72f1ff1) offered by [Giancarlo Buomprisco](https://medium.com/@.gc?source=post_page-----a211d72f1ff1--------------------------------).
 
-In [one of the previous tutorials](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application), we decided to name our different environments as follow:
+In [[one of the previous tutorials|Populate an AWS environment account to prepare for a SPA deployment]], we decided to name our different environments as follow:
 
 | environment    | front-end                | back-end                 | environment alias |
 |----------------|--------------------------|--------------------------|------------------:|
@@ -97,7 +116,7 @@ Here, we are going to create 3 new environments at the same time:
 Let's get started:
 1. Update your main environment file:
     - `my-domain/src/environments/environment.ts`:
-        ```
+        ```typescript
         export const environment = {
           production: false,
           envName: 'localhost',
@@ -106,7 +125,7 @@ Let's get started:
         ```
 1. Create your environment files:
     - `my-domain/src/environments/environment.dev-app.ts`:
-        ```
+        ```typescript
         export const environment = {
           production: true,
           envName: 'dev-app',
@@ -114,7 +133,7 @@ Let's get started:
         };
         ```
     - `my-domain/src/environments/environment.test-app.ts`:
-        ```
+        ```typescript
         export const environment = {
           production: true,
           envName: 'test-app',
@@ -122,7 +141,7 @@ Let's get started:
         };
         ```
     - `my-domain/src/environments/environment.app.ts`:
-        ```
+        ```typescript
         export const environment = {
           production: true,
           envName: 'app',
@@ -131,7 +150,7 @@ Let's get started:
         ```
 1. Let Angular know about the new environments:
     - Open file `my-domain/angular.json`
-        ```
+        ```json
         // angular.json
         // look for object $.projects.my-domain.architect.build.configurations:
         configurations": {
@@ -158,7 +177,7 @@ Let's get started:
         ```
 1. Let Angular know how to serve the environment-based application:
     - Open file `my-domain/angular.json`
-        ```
+        ```json
         // angular.json
         // look for object $.projects.my-domain.architect.serve:
         "serve": {
@@ -211,6 +230,7 @@ Let's get started:
 # TODO: Add the following script:
 
 - Update tests and use new HTML:
+
 ```
 <div class="content">
     <span>Welcome to the environment {{ env }} of my-domain SPA!</span>
