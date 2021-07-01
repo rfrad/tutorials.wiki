@@ -256,15 +256,19 @@ Now we know our environments have been configured properly, we can create the bu
 
 ### Add useful scripts
 
-As you can see, in order to test the application, we just need to run `ng test`. It creates a server that automatically reloads and keeps on testing the codes as we develop. This is awesome. But our CICD tool will not need this. It will only need to run the tests once to define whether it is valid or not. Let's create the script that will allow doing so: update the file `my-domain/package.json`, look for object `$.scripts` and add the following values:
+As you can see, in order to test the application, we just need to run `ng test`. It creates a server that automatically reloads and keeps on testing the codes as we develop it. This is awesome. But our CICD tool will not need this. It will only need to run the tests once to define whether it is valid or not. 
+
+Let's create the script that will allow doing so: 
+1. Update the file `my-domain/package.json`, look for object `$.scripts` and add the following values:
     ```typescript
    "scripts": {
        ..., // Keep existing scripts
        "test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true"
     },
     ```
+1. Done! you can now run the script `npm run test-cicd` to run your tests only once.
 
 -----
 ## What is next?
 
-You are now ready to start developing your application. The next step will be to set up your CICD pipeline to test your code each time it is pushed to git, and to auto-deploy it on your dev-app environment.
+You are now ready to start developing your application. The next step will be to set up your CICD pipeline to test your code each time it is pushed to git, and to auto-deploy it on your dev-app environment. [[This tutorial|Create a CICD pipeline for a SPA using Github actions AWS S3]] will show you how to create a CICD pipeline using [**Github Actions**](https://github.com/features/actions) and [**AWS S2**](https://aws.amazon.com/s3/).
