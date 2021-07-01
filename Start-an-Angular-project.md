@@ -106,12 +106,14 @@ In order to do this, you might want to use your IDE. If you use Visual Studio Co
 #### What are the environments
 
 Angular offers the concept of environments, which allows us to use different configurations depending on where the code is deployed. The idea is to use the file `my-domain/src/environments/environment.ts` across the application. The `environment` object stored in this file will be overwritten at build time by the relevant configuration (stored in `my-domain/src/environments/environment.<relevant-env>.ts`) to match the environment we are running in. Everything happens in the frontend, so of course, <ins>**do not store secrets in these files**</ins>.
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         When we created our application, Angular auto-created a `production` environment. The idea of this tutorial is to create similar environments.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         When we created our application, Angular auto-created a production environment. The idea of this tutorial is to create similar environments.
 
 Here, we are going to create 3 new environments at the same time:
 - `app`
 - `test-app`
 - `dev-app`
+
+#### Set up the environments
 
 Let's get started:
 1. Update your main environment file:
@@ -148,13 +150,12 @@ Let's get started:
           apiServer: 'api.my-domain.org'
         };
         ```
-1. Let Angular know about the new environments:
+1. Let Angular know about the new environments (we need to keep the development environment as it is the one used for localhost):
     - Open file `my-domain/angular.json`
         ```json
         // angular.json
         // look for object $.projects.my-domain.architect.build.configurations:
-        configurations": {
-            "production" {...} // You can remove it, we are not going to use it anymore
+        "configurations": {
             "dev-app": {
                 "fileReplacements": [{
                     "replace": "src/environments/environment.ts",
@@ -172,76 +173,98 @@ Let's get started:
                     "replace": "src/environments/environment.ts",
                     "with": "src/environments/environment.app.ts"
                 }]
+            },
+            "development": {
+                "buildOptimizer": false,
+                "optimization": false,
+                "vendorChunk": true,
+                "extractLicenses": false,
+                "sourceMap": true,
+                "namedChunks": true
             }
         }
         ```
-1. Let Angular know how to serve the environment-based application:
+1. Let Angular know how to serve the environment-based application (don't forget to update the _my-domain_ values!):
     - Open file `my-domain/angular.json`
         ```json
         // angular.json
         // look for object $.projects.my-domain.architect.serve:
         "serve": {
-            "builder": "@angular-devkit/build-angular:dev-server",
-            "configurations": {
-                "dev-app": {
-                    "browserTarget": "petitgouter:build:dev-app"
-                },
-                "test-app": {
-                    "browserTarget": "petitgouter:build:test-app"
-                },
-                "app": {
-                    "browserTarget": "petitgouter:build:app"
-                }
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "dev-app": {
+              "browserTarget": "my-domain:build:dev-app"
             },
-            "defaultConfiguration": "dev-app"
+            "test-app": {
+              "browserTarget": "my-domain:build:test-app"
+            },
+            "app": {
+              "browserTarget": "my-domain:build:app"
+            },
+            "development": {
+              "browserTarget": "my-domain:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
         },
         ```
 1. While you are here, and since we do not need it anymore, feel free to remove the `my-domain/src/environments/environment.prod.ts` file.
 1. Let's see how all this work:
-    1. In file `my-domain/src/app/app.component.ts`, add:
-        - the import `import { environment } from 'src/environments/environment';`
-        - the field `env`:
+    1. Define what you want to achieve. In file `my-domain/src/app/app.component.spec.ts`, update the third test to be environment-specific:
+        ```typescript
+        import { environment } from 'src/environments/environment';
+        ...
+        it('should render title', () => {
+            const fixture = TestBed.createComponent(AppComponent);
+            fixture.detectChanges();
+            const compiled = fixture.nativeElement;
+            expect(compiled.querySelector('.content span').textContent).toContain('Welcome to the environment ' + environment.envName + ' of my-domain SPA!');
+        });
         ```
+    1. Once again the test `AppComponent should render title` should fail. Let's fix it: 
+    1. In file `my-domain/src/app/app.component.ts`, add the field `env`:
+        ```typescript
+        import { environment } from 'src/environments/environment';
+        ...
         export class AppComponent {
-            ...
+            // ...
             env = environment.envName;
         }
         ```
-    1. In file `my-domain/src/app/app.component.html`, update:
+    1. In file `my-domain/src/app/app.component.html`, replace the content of `<div class="content"><span>` with:
         - `Welcome to the environment {{ env }} of my-domain SPA!`.
     1. Now if you start your server:
         - with `ng serve`, you should see **Welcome to the environment localhost of my-domain SPA!**
         - with `ng serve -c=dev-app`, you should see **Welcome to the environment dev-app of my-domain SPA!**
         - with `ng serve -c=test-app`, you should see **Welcome to the environment test-app of my-domain SPA!**
         - with `ng serve -c=app`, you should see **Welcome to the environment app of my-domain SPA!**
+
+#### Define build scripts for the environments
+
+Now we know our environments have been configured properly, we can create the build scripts for each of them:
 1. Add build script for each of our environments. This will let our CICD pipeline know how to build our different environments: update file `my-domain/package.json`, look for object `$.scripts` and add the following values:
-    ```
+    ```typescript
    "scripts": {
        ..., // Keep existing scripts
-       "build-dev-app": "ng build --configuration=dev-app --output-path dist/dev-app --aot=true",
-       "build-test-app": "ng build --configuration=test-app --output-path dist/test-app --aot=true",
-       "build-app": "ng build --configuration=app --output-path dist/app --aot=true"
+       "build-dev-app": "ng build -c=dev-app --output-path dist/dev-app --aot=true",
+       "build-test-app": "ng build -c=test-app --output-path dist/test-app --aot=true",
+       "build-app": "ng build -c=app --output-path dist/app --aot=true"
     },
     ```
 1. All done now. Your environments can be built by running `npm run build-dev-app`, `npm run build-test-app` and `npm run build-app`.
 1. Do not forget to commit your changes: `git add .`, `git commit -m "Create environments"`, `git pull --rebase`, `git push`.
 
------
-# TODO: Add the following script:
+### Add useful scripts
 
-- Update tests and use new HTML:
-
-```
-<div class="content">
-    <span>Welcome to the environment {{ env }} of my-domain SPA!</span>
-</div>
-<!-- This is the Angular routing we activated during the creation: -->
-<router-outlet></router-outlet>
-```
-- update file `app.component.spec.ts`.
-- `"test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true",`
+As you can see, in order to test the application, we just need to run `ng test`. It creates a server that automatically reloads and keeps on testing the codes as we develop. This is awesome. But our CICD tool will not need this. It will only need to run the tests once to define whether it is valid or not. Let's create the script that will allow doing so: update the file `my-domain/package.json`, look for object `$.scripts` and add the following values:
+    ```typescript
+   "scripts": {
+       ..., // Keep existing scripts
+       "test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true"
+    },
+    ```
 
 -----
 ## What is next?
 
-You are now ready to start developing your application. The next step will be to setup your CICD pipeline to test your code each time it is pushed to git, and to auto-deploy it on your dev-app environment.
+You are now ready to start developing your application. The next step will be to set up your CICD pipeline to test your code each time it is pushed to git, and to auto-deploy it on your dev-app environment.
