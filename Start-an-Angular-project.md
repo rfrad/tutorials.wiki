@@ -157,32 +157,33 @@ Let's get started:
         // look for object $.projects.my-domain.architect.build.configurations:
         "configurations": {
             "dev-app": {
-                "fileReplacements": [{
-                    "replace": "src/environments/environment.ts",
-                    "with": "src/environments/environment.dev-app.ts"
-                }]
+              "fileReplacements": [{
+                "replace": "src/environments/environment.ts",
+                "with": "src/environments/environment.dev-app.ts"
+              }]
             },
             "test-app": {
-                "fileReplacements": [{
-                    "replace": "src/environments/environment.ts",
-                    "with": "src/environments/environment.test-app.ts"
-                }]
+              "fileReplacements": [{
+                "replace": "src/environments/environment.ts",
+                "with": "src/environments/environment.test-app.ts"
+              }]
             },
             "app": {
-                "fileReplacements": [{
-                    "replace": "src/environments/environment.ts",
-                    "with": "src/environments/environment.app.ts"
-                }]
+              "fileReplacements": [{
+                "replace": "src/environments/environment.ts",
+                "with": "src/environments/environment.app.ts"
+              }]
             },
             "development": {
-                "buildOptimizer": false,
-                "optimization": false,
-                "vendorChunk": true,
-                "extractLicenses": false,
-                "sourceMap": true,
-                "namedChunks": true
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
             }
-        }
+        },
+        "defaultConfiguration": "development"
         ```
 1. Let Angular know how to serve the environment-based application (don't forget to update the _my-domain_ values!):
     - Open file `my-domain/angular.json`
