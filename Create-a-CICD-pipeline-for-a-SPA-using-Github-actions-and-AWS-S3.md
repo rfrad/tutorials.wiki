@@ -1,33 +1,48 @@
-## Who is this tutorial for?
+## Before we start
 
 For anyone who ...
 
 ## Prerequisite
 
-For this tutorial, you already need to have set up your AWS environment with a CloudFront distribution and an S3 bucket. If you need help doing so, you can check [[this tutorial|Populate an AWS environment account to prepare for a SPA deployment]]. You will also need to have a SPA project up and running [[this tutorial|Start an Angular project]] will help you create an Angular application from scratch.
+For this tutorial, you already need to have set up your AWS environment with a CloudFront distribution and an S3 bucket. If you need help doing so, you can check [[this tutorial|Populate an AWS environment account to prepare for a SPA deployment]]. You will also need an AWS user with programmatic write access to the S3 bucket and refresh access to the CloudFront distribution. 
+
+Finally, you will need to have a SPA project up and running [[this tutorial|Start an Angular project]] will help you create an Angular application from scratch. This project will need the following scripts:
+- `npm run test-cicd` to test the application.
+- `npm run build-dev-app` to build the `dev-app` environment.
+- `npm run build-test-app` to build the `test-app` environment.
+- `npm run build-app` to build the `app` environment.
+
+I will consider you have followed the different mentioned tutorials before getting here. As an overview, please note the project has the following structure:
+```
+app.my-domain.org/       <------ This is the main directory of the git project.
+  ├ .git/                <------ This contains your git configuration.
+  ├ ...                  <------ A few other files such as .gitignore, README.md etc.
+  └ my-domain/           <------ The root of your SPA project.
+    ├ ...                <------ The SPA files.
+    └ package.json       <------ The file defining the mentioned scripts.
+```
 
 ## What technologies are we going to use?
 
-We are going to use ...
+We are mainly going to use [Github actions](https://github.com/features/actions) to set up the workflow. However, we will need to use AWS to retrieve credentials from the CICD AWS user and the details of our resources.
 
 ## What are the costs?
 
-- ...
-- ...
+Actually, none! You should already be paying for the S3 buckets and the CloudFront distributions and the Github pipeline are free up to [2000 minutes per month](https://github.com/pricing).
 
 -----
 # Play time now!
 
-In this tutorial, I am showing how /// do something with /// the domain _my-domain.org_. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" with your own domain name!
+In this tutorial, I am showing how to deploy the SPA _app.my-domain.org_. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" with your own domain name!
 
 ## Get started
 
-The very first step is to define your workflow. Here is the one I will create here:
+The very first step is to define your workflow. Here is the one we will build here:
 ```
-                CICD pipeline for app.my-domain.org
-A: Action
-T: Trigger
-
+               =======================================
+               # CICD pipeline for app.my-domain.org #
+               =======================================
+			   
                        ---------------------
                        | T: push on master |
                        ---------------------
@@ -56,8 +71,14 @@ T: Trigger
                        |    test-app       |  |    app            |
                        ---------------------  ---------------------
 
+A: Action
+T: Trigger
+
 ```
-## Step 2
+
+## Create a new workflow in Github
+
+
 ## Step 3
 
 -----
