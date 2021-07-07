@@ -1,6 +1,8 @@
 ## To be reviewed
 
-Using https://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-serve-static-website/
+Using 
+- https://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-serve-static-website/
+- https://github.com/aws-samples/amazon-cloudfront-secure-static-site#user-content-amazon-cloudfront-secure-static-website
 
 ## Who is this tutorial for?
 
