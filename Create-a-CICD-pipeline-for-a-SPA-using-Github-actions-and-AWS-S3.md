@@ -1,3 +1,7 @@
+-----
+# In progress
+-----
+
 ## Before we start
 
 This tutorial is for anyone who already has a SPA project and wants to deploy it to their S3 repository using Github Actions. 
