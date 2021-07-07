@@ -1,3 +1,7 @@
+## To be reviewed
+
+Using https://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-serve-static-website/
+
 ## Who is this tutorial for?
 
 This tutorial is for anyone who wants their AWS account to be "deployment-ready". It assumes you are deploying a serverless backend (using lambdas) and a SPA frontend in S3.
