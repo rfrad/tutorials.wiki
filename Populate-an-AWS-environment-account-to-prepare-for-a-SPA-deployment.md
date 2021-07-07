@@ -1,9 +1,3 @@
-## To be reviewed
-
-Using 
-- https://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-serve-static-website/
-- https://github.com/aws-samples/amazon-cloudfront-secure-static-site#user-content-amazon-cloudfront-secure-static-website
-
 ## Who is this tutorial for?
 
 This tutorial is for anyone who wants their AWS account to be "deployment-ready". It assumes you are deploying a serverless backend (using lambdas) and a SPA frontend in S3.
@@ -12,7 +6,7 @@ Please note that, unlike the other tutorials, this one requires quite a few serv
 
 ## Prerequisite
 
-You will need to have created a specific account for one of your environments. This tutorial is actually the next step, right after [creating an AWS account for an environment](/rfrad/project_setup/wiki/Create-a-(sub)-account-in-AWS/).
+You will need to have created a specific account for one of your environments. This tutorial is actually the next step, right after [[creating an AWS account for an environment|Create a (sub) account in AWS]].
 
 A notion that could be interesting to know is the concept of [region in AWS](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/#Regions). In a nutshell, it is a geographic region in the world where are located groups of Amazon datacenters. Some services are Global (not linked to any region in particular), some others are region-specific (running on a specific region).
 
@@ -286,3 +280,5 @@ You can now see your `cicd_frontend` user in a table, with its **Access key ID**
 ## What is next?
 
 You now have an environment ready to host a SPA. I would recommend you [[start your own Angular project|Start an Angular project]] to get ready to deploy it in your brand new bucket.
+
+If you want to add extra layers of security, AWS [gives some advice](https://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-serve-static-website/) on other options to use, and their Github account offers [a tutorial](https://github.com/aws-samples/amazon-cloudfront-secure-static-site#user-content-amazon-cloudfront-secure-static-website) to create a more complex and more secure architecture.
