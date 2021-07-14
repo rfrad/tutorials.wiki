@@ -206,6 +206,7 @@ You are now ready to go back to Github and create your development environment.
 1. Update file with:
     ```
     name: Test, build code and deploy to dev-app
+    # T: push on master
     on: [push]
     jobs:
       BuildAndDeploy:
@@ -215,12 +216,18 @@ You are now ready to go back to Github and create your development environment.
           - run: echo "Checkout the code from ${{ github.repository }}."
           - name: Check out repository code
             uses: actions/checkout@v2
+          
+          # A: Unit tests
           - run: echo "install node and build"
           - name: Install nodejs
             uses: actions/setup-node@v2.2.0
           - run: npm install --prefix my-domain
           - run: npm run test-cicd --prefix my-domain
+          
+          # A: Build dev-app 
           - run: npm run build-dev-app --prefix my-domain
+          
+          # A: Deploy to dev-app  
           - name: Setup AWS SAM CLI
             uses: aws-actions/configure-aws-credentials@v1
             with:
