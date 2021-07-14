@@ -1,4 +1,4 @@
-## Who is this tutorial for?
+## Before we start
 
 This tutorial is for anyone who wants their AWS account to be "deployment-ready". It assumes you are deploying a serverless backend (using lambdas) and a SPA frontend in S3.
 
