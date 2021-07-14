@@ -269,7 +269,7 @@ Let's create the script that will allow doing so:
       config.set({
         ..., // Keep other fields
         customLaunchers: {
-          ChromeHeadless: {
+          ChromeHeadlessCicd: {
             base: 'ChromeHeadless',
             flags: ['--no-sandbox', '--disable-gpu']
           }
@@ -284,7 +284,7 @@ Let's create the script that will allow doing so:
     ```typescript
    "scripts": {
        ..., // Keep existing scripts
-       "test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true --browsers=ChromeHeadless"
+       "test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true --browsers=ChromeHeadlessCicd"
     },
     ```
 1. Done! you can now run the script `npm run test-cicd` to run your tests only once and will give you some information about your test coverage.
