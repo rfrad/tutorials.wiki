@@ -131,4 +131,4 @@ You now have created an **empty** account for your development environment. The 
 
 In any case, even if you do not use this architecture, I will recommend you create your projects and make sure they can be deployed to the dev environment before you create any new environment accounts. That will prevent you from having to modify all of them because some of the steps were missing in your setup.
 
-Getting your environment "deployment-ready" for a SPA application (a front website) is available in [[the next tutorial|Populate an AWS environment account to prepare for a SPA deployment]].
+Getting your environment "deployment-ready" for a SPA application (a frontend website) is available in [[the next tutorial|Populate an AWS environment account to prepare for a SPA deployment]].
