@@ -1,4 +1,4 @@
-## Who is this tutorial for?
+## Before we start
 
 An AWS organization is a set of accounts managed by AWS. Creating a specific account (I will call them subaccounts) for each of your environments is a good way to have a clean architecture. This was recommended by a DevOps contractor I worked with in the past and did help me quite a lot with not having to deal with an account getting huge due to all the services being duplicated everywhere. 
 
