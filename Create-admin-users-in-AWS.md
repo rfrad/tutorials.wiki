@@ -1,4 +1,4 @@
-## Who is this tutorial for?
+## Before we start
 
 For anyone who has an AWS account and needs to create an admin role for their users.
 
@@ -60,7 +60,7 @@ Your **superadmins** now have access to your billing information.
 Now, you need to share the following details with your user:
 1. Their user name
 2. Their temporary password
-3. The account ID. You can find it by clicking on the top right of your AWS console **_my-domain_** > It is the 12-digit number located right of **My Account**. If [you have defined an alias to your account](/rfrad/project_setup/wiki/Create-your-AWS-account#create-an-account-alias), you can share the alias instead. It will be much easier to remember for your user.
+3. The account ID. You can find it by clicking on the top right of your AWS console **_my-domain_** > It is the 12-digit number located right of **My Account**. If [[you have defined an alias to your account|Create your AWS account#Create an account alias]], you can share the alias instead. It will be much easier to remember for your user.
 
 ## Login using your new user
 
