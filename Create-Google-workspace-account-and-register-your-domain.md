@@ -1,4 +1,4 @@
-## Who is this tutorial for?
+## Before we start
 
 For anyone who wants to register their domain name and create an email address for this domain. Basically: the founder of a SaaS business on minute 2 of day 1 - after they prepared their coffee.
 
@@ -23,7 +23,7 @@ Quite a few companies/DevOps will recommend using an external 3rd-party tool to 
 
 In this tutorial, I am showing how the account for _my-domain.org_ has been created. Without stating the obvious here: please replace each occurrence of "_my-domain.org_" with your own domain name!
 
-## Create an account and buy domain
+## Create an account and buy a domain
 
 The very first step is to open your Google account and create your email address. In the process, Google workspace will offer you to buy your domain. This is the easy approach we are going to take. 
 
@@ -66,4 +66,4 @@ So here it is. You now have bought your domain and have set up your admin email 
 
 ## What is next?
 
-If you want to create an AWS account, your next step might be to [Open your AWS account](/rfrad/project_setup/wiki/Create-your-AWS-account).
+If you want to create an AWS account, your next step might be to [[Open your AWS account|Create your AWS account]].
