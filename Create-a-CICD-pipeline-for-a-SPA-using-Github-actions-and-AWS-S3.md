@@ -208,7 +208,7 @@ You are now ready to go back to Github and create your development environment.
     name: Test, build code and deploy to dev-app
     on: [push]
     jobs:
-      Build:
+      BuildAndDeploy:
         runs-on: ubuntu-latest
         environment: dev-app
         steps:
@@ -218,8 +218,9 @@ You are now ready to go back to Github and create your development environment.
           - run: echo "install node and build"
           - name: Install nodejs
             uses: actions/setup-node@v2.2.0
-          - run: npm run test-cicd --prefix petitgouter
-          - run: npm run build-dev-app --prefix petitgouter
+          - run: npm install --prefix my-domain
+          - run: npm run test-cicd --prefix my-domain
+          - run: npm run build-dev-app --prefix my-domain
           - name: Setup AWS SAM CLI
             uses: aws-actions/configure-aws-credentials@v1
             with:
@@ -227,10 +228,10 @@ You are now ready to go back to Github and create your development environment.
               aws-secret-access-key: ${{ secrets. AWS_SECRET_ACCESS_KEY }}
               aws-region: eu-west-1
           - run: echo "Deploy to S3."
-          - run: aws s3 sync --delete --exact-timestamps petitgouter/dist/dev-app s3://${{ secrets.AWS_S3_BUCKET }}
+          - run: aws s3 sync --delete --exact-timestamps my-domain/dist/dev-app s3://${{ secrets.AWS_S3_BUCKET }}
           - run: echo "Refresh CloudFront cache."
           - run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
-          - run: echo "Checkout status - ${{ job.status }}."
+          - run: echo "Deployment status - ${{ job.status }}."
     ```
 1. Commit your code: `git add .`, `git commit -m "Deploy to S3 on dev-app only"`, `git push`.
 
