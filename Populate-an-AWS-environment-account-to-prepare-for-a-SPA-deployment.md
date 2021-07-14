@@ -1,12 +1,14 @@
 ## Before we start
 
-This tutorial is for anyone who wants their AWS account to be "deployment-ready". It assumes you are deploying a serverless backend (using lambdas) and a SPA frontend in S3.
+This tutorial is for anyone who wants their AWS account to be "deployment-ready". It assumes you are deploying a SPA application in an S3 bucket.
 
 Please note that, unlike the other tutorials, this one requires quite a few services to be synched. So please don't be afraid of the size, but plan quite a bit of time (and patience) to complete it properly. 
 
 ## Prerequisite
 
 You will need to have created a specific account for one of your environments. This tutorial is actually the next step, right after [[creating an AWS account for an environment|Create a (sub) account in AWS]].
+
+This tutorial also considers you are already managing your domain name using Route 53 from your main account. 
 
 A notion that could be interesting to know is the concept of [region in AWS](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/#Regions). In a nutshell, it is a geographic region in the world where are located groups of Amazon datacenters. Some services are Global (not linked to any region in particular), some others are region-specific (running on a specific region).
 
@@ -21,7 +23,7 @@ The AWS console. We will manipulate quite a few services in there, including (bu
 ## What are the costs?
 
 For each new environment account we configure:
-- We will create 2 subdomains for the account. One for the frontend, one for the backend. Maintaining these subdomains via AWS (Route 53) costs [$0.50/month/domain](https://aws.amazon.com/route53/pricing/).
+- We will create 1 subdomain for the account where the SPA will be exposed. Maintaining these subdomains via AWS (Route 53) costs [$0.50/month/domain](https://aws.amazon.com/route53/pricing/).
 - We will create a CloudFront distribution. You can check the pricing [here](https://aws.amazon.com/cloudfront/pricing/), but in my experience, it costs less than $1/month.
 - We will host our website in S3. If your data is stored in Ireland, the cost is [lower than $0.03/GB/month](https://aws.amazon.com/s3/pricing/).
 
@@ -72,7 +74,7 @@ But we have an issue here. The master account manages the main domain. So we nee
 
 #### Get your main domain to know where to manage your subdomain
 
-5. Copy the 4 servers from the NS record we just created. They should look like "**ns-XXX.awsdns-YY.ZZZ.**". Let's assume you have the 4 following servers:
+5. Copy the 4 servers from the NS record you just created. They should look like "**ns-XXX.awsdns-YY.ZZZ.**". Let's assume you have the 4 following servers:
     ```
     ns-111.awsdns-11.com.
     ns-222.awsdns-22.org.
@@ -100,18 +102,18 @@ Your frontend subdomain is now accessible.
 
 The S3 bucket is where our website/SPA will be hosted. Its name has to be unique across all the AWS accounts. Your S3 bucket name will include the environment identifier **dev-app**.
 1. Let's go back to your environment account (now, you know the way: **<YOUR_USERNAME>** > **Role history** > **_my-domain_-dev-app**).
-1. In the main search bar, go to [**S3**](https://s3.console.aws.amazon.com/s3/).
-1. Create a bucket by clicking the button **[Create bucket]**
+2. In the main search bar, go to [**S3**](https://s3.console.aws.amazon.com/s3/).
+3. Create a bucket by clicking the button **[Create bucket]**
     - **Bucket name**: **static.dev-app._my-domain.org_**.
     - **AWS Region**: This is the region of the world where your data will be stored. It is preferable to pick a region close to your customers. I personally want my data to be in Europe, and Ireland tends to have services with cheaper prices than other European regions. I am going to pick Ireland.
     - In the section **Block Public Access settings for this bucket**, untick all so the bucket becomes public. You will have a warning message. Do not worry about it: just acknowledge it might become public. You will want your customers to access your website/SPA anyway.
-1. Click **[Create bucket]**.
+4. Click **[Create bucket]**.
 
-Now that your bucket is created and ready to host your website, you want to make sure your customers (as in anyone) can read it. We will also make sure only users from the account we are populating can update its content (such as the CICD user for example):
+Now that your bucket is created and ready to host your website, you want to make sure your customers (as in anyone) can read it. We will also make sure only users from the account we are populating can update its content (such as your CICD user for example):
 
-1. Start by extracting your dev-app account ID: On the top-right of your console, click on your environment role _my-domain-dev-app_ and **copy your account ID**. It is a 12-digit number under the **Account:** label. Let's assume the value you found is `111111111111`.
-1. Open your bucket and go to the **Permissions** tab.
-1. Scroll down to **Bucket policy**, and click **[Edit]**. Then write the following policy (do not forget to update the resource ARN with your bucket's ARN suffixed with "/*"):
+5. Start by extracting your dev-app account ID: On the top-right of your console, click on your environment role _my-domain-dev-app_ and **copy your account ID**. It is a 12-digit number under the **Account:** label. Let's assume the value you found is `111111111111`.
+6. Open your bucket and go to the **Permissions** tab.
+7. Scroll down to **Bucket policy**, and click **[Edit]**. Then write the following policy (do not forget to update the resource ARN with your bucket's ARN suffixed with "/*"):
     ```json
     {
         "Version": "2012-10-17",
@@ -140,8 +142,8 @@ Now that your bucket is created and ready to host your website, you want to make
         ]
     }
     ```
-7. Then save the changes.
-8. On your local machine, create the file `index.html` with the following content:
+8. Then save the changes.
+9. On your local machine, create the file `index.html` with the following content:
     ```html
     <html>
         <body>
@@ -149,13 +151,13 @@ Now that your bucket is created and ready to host your website, you want to make
         </body>
     </html>
     ```
-9. Upload the file at the root of the bucket (**[Upload]** > **[Add files]** > Select `index.html` > **[Upload]** > **[Close]**).
-10. Go to the **Properties** tab of your bucket.
-11. Scroll down to **Static website hosting**, click **[Edit]** and the **Enable**:
+10. Upload the file at the root of the bucket (**[Upload]** > **[Add files]** > Select `index.html` > **[Upload]** > **[Close]**).
+11. Go to the **Properties** tab of your bucket.
+12. Scroll down to **Static website hosting**, click **[Edit]** and the **Enable**:
     - We are creating a **Host a static website**.
     - With the **Index document** being `index.html`.
-12. Then save the changes.
-13. Go to the **Properties** tab and scroll down to the bottom. You will see the **Bucket website endpoint** looking like `http://static.dev-app.my-domain.org.s3-website-<ACCOUNT_REGION>.amazonaws.com`. Copy this endpoint for the next step.
+13. Then save the changes.
+14. Go to the **Properties** tab and scroll down to the bottom. You will see the **Bucket website endpoint** looking like `http://static.dev-app.my-domain.org.s3-website-<ACCOUNT_REGION>.amazonaws.com`. Copy this endpoint for the next step.
 
 Your S3 bucket is ready to host your website. At the moment, it only contains a simple HTML page, but do not worry. We are going step by step here, and we will host a real website soon. At the moment, we do not need more to test the architecture works.
 
@@ -168,14 +170,14 @@ Cloud Front adds a security layer on top of the URLs you want to expose and spee
 4. Start by scrolling down to the **SSL certificate** (for your HTTPS): Click **[Request or import a certificate with ACM]**.
     - You are forwarded to another page asking you details about the certificate you want to create: 
         1. **Domain name**: `*.my-domain.org`, then **[Next]**.
-        2. I pick email validation. I find it much easier, then click the **[Next]** button.
+        2. I pick email validation - I find it much easier, then click the **[Next]** button.
         3. Add tags if you want, then click the **[Review]** button.
         4. If you are happy with everything: **[Confirm and request]**.
         5. An email has been sent to **admin@_my-domain.org_** (the owner of `*.my-domain.org`). Just open the email and approve the certificate creation by clicking the link.
         6. You will be forwarded to a page asking you to approve the certificate creation. The certificate will be located in us-east-1, as per all the certificates. 
         7. You can click the **[Continue]** button.
-5. Once the certificate is created, you might need to reload your page or restart the creation of your CloudFront distribution. If so, go back just re-get started:
-    - **Origin Domain Name**: **DO NOT SELECT THE S3 BUCKET**. Here, we want to write the URL of the S3 bucket you read on step 13 of creating a bucket. Just remove the protocol and trailing "/" before pasting it. It should look like **static.dev-app._my-domain.org_.s3-website-<ACCOUNT_REGION>.amazonaws.com**.
+5. Once the certificate is created, you might need to reload your page or restart the creation of your CloudFront distribution. If so, just re-get started with a new CloudFront distribution:
+    - **Origin Domain Name**: **DO NOT SELECT THE S3 BUCKET**. Here, we want to write the URL of the S3 bucket you read on step 14 of creating a bucket. Just remove the protocol and trailing "/" before pasting it. It should look like **static.dev-app._my-domain.org_.s3-website-<ACCOUNT_REGION>.amazonaws.com**.
     - In section **Default Cache Behavior Settings**:
         - **Viewer Protocol Policy**: **Redirect HTTP to HTTPS**.
     - **Alternate Domain Names (CNAMEs)**: **dev-app._my-domain.org_**.
@@ -188,13 +190,13 @@ You can now see your CloudFront distribution being created. The list of your dis
 
 Now, let's expose your front-end to the world. Any idea where to do this? Of course! Route 53:
 1. In your environment account.
-2. In your search bar, go to [**Route 53**](https://console.aws.amazon.com/route53).
-3. Open your [hosted zone](https://console.aws.amazon.com/route53/v2/hostedzones#) **dev-app._my-domain.org_**.
-4. Click the **[Create record]** button:
+1. In your search bar, go to [**Route 53**](https://console.aws.amazon.com/route53).
+1. Open your [hosted zone](https://console.aws.amazon.com/route53/v2/hostedzones#) **dev-app._my-domain.org_**.
+1. Click the **[Create record]** button:
     - **Record name**: Leave empty (to dev-app._my-domain.org_).
     - **Record type**: **A – Routes traffic to an IPv4 address and some AWS resources**.
     - **Value**: Toggle the **Alias** button: we need it to be an **Alias to CloudFront distribution** that we just created.
-5. Click the **[Create record]** button.
+1. Click the **[Create record]** button.
 
 Brilliant! You should now have your web page available on both **http://dev-app._my-domain.org_** and **https://dev-app._my-domain.org_**.
 
