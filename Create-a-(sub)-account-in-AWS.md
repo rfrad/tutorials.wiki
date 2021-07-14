@@ -4,13 +4,13 @@ An AWS organization is a set of accounts managed by AWS. Creating a specific acc
 
 As a first step, this tutorial is for someone who already has an AWS account and wants to create another account in their AWS organisation. 
 
-[The second part of this tutorial](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application) will show you how to populate this account to be "deployment-ready" for a serverless project. This second step is not mandatory if you only want a subaccount, but is highly recommended if you want to continue following these tutorials until you are at a stage you just have to develop your application. 
+[[The second part of this tutorial|Populate an AWS environment account to prepare for a serverless application]] will show you how to populate this account to be "deployment-ready" for a serverless project. This second step is not mandatory if you only want a subaccount, but is highly recommended if you want to continue following these tutorials until you are at a stage you just have to develop your application. 
 
 ## Prerequisite
 
-For this tutorial, you need to have a running AWS account. You also need your IAM user to have admin permissions. If you need help setting these up, you can find here how to [create your AWS account](/rfrad/project_setup/wiki/Create-your-AWS-account) or how to [create an admin user in AWS](/rfrad/project_setup/wiki/Create-admin-users-in-AWS).
+For this tutorial, you need to have a running AWS account. You also need your IAM user to have admin permissions. If you need help setting these up, you can find here how to [[create your AWS account|Create your AWS account]] or how to [[create an admin user in AWS|Create admin users in AWS]].
 
-You also need to have access to your email system and be able to create aliases to your email address. If you need help to set up your email account (with Google), you can follow [this tutorial](/rfrad/project_setup/wiki/Create-Google-workspace-account-and-register-your-domain).
+You also need to have access to your email system and be able to create aliases to your email address. If you need help to set up your email account (with Google), you can follow [[this tutorial|Create Google workspace account and register your domain]].
 
 ## What technologies are we going to use?
 
@@ -57,7 +57,7 @@ You can now receive emails on admin@_my-domain.org_ and on dev-app.admin@_my-dom
 
 **If you do not have an organization yet**, you will have to create one.
 
-1. Sign in to your [AWS Organization console](https://console.aws.amazon.com/organizations) with your admin user (that you created [here](/rfrad/project_setup/wiki/Create-admin-users-in-AWS)).
+1. Sign in to your [AWS Organization console](https://console.aws.amazon.com/organizations) with your admin user (that you created [[here|Create admin users in AWS]]).
 2. **If you do not have one already**, click the **[Create an organization]** button.
 3. Go to your **admin@_my-domain.org_** mailbox and **Verify your email address** via the email AWS just sent you.
 
@@ -68,10 +68,10 @@ Your organization is created. You should now see a tree being displayed, with a 
 
 You can now create your AWS account for your dev environment. We are going to follow this [AWS tutorial](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html#orgs_manage_accounts_create-new) to get there.
 
-1. Sign in to your [AWS Organization console](https://console.aws.amazon.com/organizations) with your admin user (that you created [here](/rfrad/project_setup/wiki/Create-admin-users-in-AWS)).
+1. Sign in to your [AWS Organization console](https://console.aws.amazon.com/organizations) with your admin user (that you created [[here|Create admin users in AWS]]).
 2. On your left menu, click **AWS accounts**, then click the **[Add an AWS account]** button.
     - **AWS account name**: **_my-domain_-dev-app**.
-    - **Email address of the account's owner**: `dev-app.admin@my-domain.org` (The email address we create in step [Create an email address alias](/rfrad/project_setup/wiki/Create-a-(sub)-account-in-AWS#create-an-email-address-alias)).
+    - **Email address of the account's owner**: `dev-app.admin@my-domain.org` (The email address we create in step [[Create an email address alias|Create a (sub) account in AWS#Create an email address alias]]).
     - **IAM role name**: `admins`. You do not need to rename this role, but **you will need to remember it and use it each time you log in to this account**. I personally find `admins` much more user-friendly than the default value `OrganizationAccountAccessRole`. <ins>Just make sure you always use the same name each time you create a new account</ins>.
 3. Finish the account creation by clicking **[Create AWS account]**. This action will take a few minutes, but you will eventually see your _my-domain_-dev-app account appear in your account list.
 4. Written in tiny winy below your new account _my-domain_-dev-app, you will see a 12-digit number. This is the ID of the new account. Save this number for the next step.
@@ -131,4 +131,4 @@ You now have created an **empty** account for your development environment. The 
 
 In any case, even if you do not use this architecture, I will recommend you create your projects and make sure they can be deployed to the dev environment before you create any new environment accounts. That will prevent you from having to modify all of them because some of the steps were missing in your setup.
 
-Getting your environment "deployment-ready" with a serverless architecture is available in [the next tutorial](/rfrad/project_setup/wiki/Populate-an-AWS-environment-account-to-prepare-for-a-serverless-application).
+Getting your environment "deployment-ready" with a serverless architecture is available in [[the next tutorial|Populate an AWS environment account to prepare for a serverless application]].
