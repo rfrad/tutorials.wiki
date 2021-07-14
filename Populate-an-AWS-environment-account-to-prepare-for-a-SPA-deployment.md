@@ -100,30 +100,44 @@ Your frontend subdomain is now accessible.
 
 The S3 bucket is where our website/SPA will be hosted. Its name has to be unique across all the AWS accounts. Your S3 bucket name will include the environment identifier **dev-app**.
 1. Let's go back to your environment account (now, you know the way: **<YOUR_USERNAME>** > **Role history** > **_my-domain_-dev-app**).
-2. In the main search bar, go to [**S3**](https://s3.console.aws.amazon.com/s3/).
-3. Create a bucket by clicking the button **[Create bucket]**
+1. In the main search bar, go to [**S3**](https://s3.console.aws.amazon.com/s3/).
+1. Create a bucket by clicking the button **[Create bucket]**
     - **Bucket name**: **static.dev-app._my-domain.org_**.
     - **AWS Region**: This is the region of the world where your data will be stored. It is preferable to pick a region close to your customers. I personally want my data to be in Europe, and Ireland tends to have services with cheaper prices than other European regions. I am going to pick Ireland.
     - In the section **Block Public Access settings for this bucket**, untick all so the bucket becomes public. You will have a warning message. Do not worry about it: just acknowledge it might become public. You will want your customers to access your website/SPA anyway.
-4. Click **[Create bucket]**.
+1. Click **[Create bucket]**.
 
-Now that your bucket is created and ready to host your website, you want to make sure your customers can read it.
+Now that your bucket is created and ready to host your website, you want to make sure your customers (as in anyone) can read it. We will also make sure only users from the account we are populating can update its content (such as the CICD user for example):
 
-5. Open your bucket and go to the **Permissions** tab.
-6. Scroll down to **Bucket policy**, and click **[Edit]**. Then write the following policy (do not forget to update the resource ARN with your bucket's ARN suffixed with "/*"):
+1. Start by extracting your dev-app account ID: On the top-right of your console, click on your environment role _my-domain-dev-app_ and **copy your account ID**. It is a 12-digit number under the **Account:** label. Let's assume the value you found is `111111111111`.
+1. Open your bucket and go to the **Permissions** tab.
+1. Scroll down to **Bucket policy**, and click **[Edit]**. Then write the following policy (do not forget to update the resource ARN with your bucket's ARN suffixed with "/*"):
     ```json
     {
-      "Version": "2012-10-17",
-      "Statement": [
-        {
-          "Effect": "Allow",
-          "Principal": {
-            "AWS": "*"
-          },
-          "Action": "s3:GetObject",
-          "Resource": "arn:aws:s3:::static.dev-app.my-domain.org/*"
-        }
-      ]
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Sid": "Allow-anyone-to-read",
+                "Effect": "Allow",
+                "Principal": {
+                    "AWS": "*"
+                },
+                 "Action": "s3:GetObject",
+                "Resource": "arn:aws:s3:::static.dev-app.my-domain.org/*"
+            },
+            {
+                "Sid": "Allow-our-users-to-edit",
+                "Effect": "Allow",
+                "Principal": "*",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::static.dev-app.my-domain.org/*",
+                "Condition": {
+                    "StringEquals": {
+                        "aws:PrincipalAccount": "111111111111"
+                    }
+                }
+            }
+        ]
     }
     ```
 7. Then save the changes.
