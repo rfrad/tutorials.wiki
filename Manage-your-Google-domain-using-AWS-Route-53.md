@@ -1,4 +1,4 @@
-## Who is this tutorial for?
+## Before we start
 
 For anyone who has their domain registered with Google but wants to manage it using AWS (Route 53).
 
@@ -6,7 +6,7 @@ For anyone who has their domain registered with Google but wants to manage it us
 
 For this tutorial, you need to own a domain that is **not** yet registered within AWS and you need to have created an AWS account. 
 
-If you need some help getting there, here is a tutorial to [create a Google workspace account and register a domain](/rfrad/project_setup/wiki/Create-Google-workspace-account-and-register-your-domain), and here is another one to [create an AWS account](/rfrad/project_setup/wiki/Create-your-AWS-account).
+If you need some help getting there, here is a tutorial to [[create a Google workspace account and register a domain|Create Google workspace account and register your domain]], and here is another one to [[create an AWS account|Create your AWS account]].
 
 A notion that could be interesting to know is the concept of [region in AWS](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/#Regions). In a nutshell, it is a geographic region in the world where are located groups of Amazon datacenters. Some services are **Global** (not linked to any region in particular), some others are **region-specific** (running on a specific region).
 
@@ -149,4 +149,4 @@ Now you know everything is set up properly, you can **delete the test._my-domain
 
 ## What is next?
 
-Your AWS account can now manage your domain. The next step for your SaaS project is to create a new environment in AWS. For doing so, we are going to [create a specific AWS account](/rfrad/project_setup/wiki/Create-a-(sub)-account-in-AWS) for our dev environment. You will have to reproduce this step for each environment you want to create.
+Your AWS account can now manage your domain. The next step for your SaaS project is to create a new environment in AWS. For doing so, we are going to [[create a specific AWS account|Create a (sub) account in AWS]] for our dev environment. You will have to reproduce this step for each environment you want to create.
