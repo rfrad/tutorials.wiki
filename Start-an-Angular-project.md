@@ -257,13 +257,11 @@ Now we know our environments have been configured properly, we can create the bu
 
 ### Add useful scripts
 
-As you can see, in order to test the application, we just need to run `ng test`. It creates a server that automatically reloads and keeps on testing the codes as we develop it. This is awesome. But our CICD tool will not need this. It will only need to run the tests once to define whether it is valid or not. 
+As you can see, in order to test the application, we just need to run `ng test`. It creates a server that automatically reloads and keeps on testing the codes as we develop it. This is awesome. But our CICD tool will not need this. It will only need to run the tests once to define whether it is valid or not. Furthermore, it will need to not open a Chrome browser when running all the tests. 
 
 Let's create the script that will allow doing so: 
 
------
-**TODO**: Check https://stackoverflow.com/questions/65359474/angular-unit-test-stuck-on-github-action-ci
-1. Update the file `my-domain/karma.conf.js` so I knows how to start the tests without launching Chrome:
+1. The tests of an Angular project are run using Karma. The first step is to configure karma to be able to be launched as "Chrome headless": Update the file `my-domain/karma.conf.js` so it knows how to start the tests without launching Chrome:
     ```typescript
     module.exports = function (config) {
       config.set({
@@ -273,12 +271,10 @@ Let's create the script that will allow doing so:
             base: 'ChromeHeadless',
             flags: ['--no-sandbox', '--disable-gpu']
           }
-        },
-        restartOnFileChange: true
+        }
       });
     };
     ```
------
 
 1. Update the file `my-domain/package.json`, look for object `$.scripts` and add the following values:
     ```typescript
@@ -287,10 +283,9 @@ Let's create the script that will allow doing so:
        "test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true --browsers=ChromeHeadlessCicd"
     },
     ```
-1. Done! you can now run the script `npm run test-cicd` to run your tests only once and will give you some information about your test coverage.
+1. Done! You can now run the script `npm run test-cicd` to run your tests only once and they will give you some information about your test coverage.
 1. Do not forget to commit your changes: `git add .`, `git commit -m "Add test script for CICD"`, `git pull --rebase`, `git push`.
 
------
 ## What is next?
 
 You are now ready to start developing your application. The next step will be to set up your CICD pipeline to test your code each time it is pushed to git, and to auto-deploy it on your dev-app environment. [[This tutorial|Create a CICD pipeline for a SPA using Github actions and AWS S3]] will show you how to create a CICD pipeline using [**Github Actions**](https://github.com/features/actions) and [**AWS S3**](https://aws.amazon.com/s3/).
