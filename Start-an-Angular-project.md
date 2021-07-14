@@ -260,11 +260,31 @@ Now we know our environments have been configured properly, we can create the bu
 As you can see, in order to test the application, we just need to run `ng test`. It creates a server that automatically reloads and keeps on testing the codes as we develop it. This is awesome. But our CICD tool will not need this. It will only need to run the tests once to define whether it is valid or not. 
 
 Let's create the script that will allow doing so: 
+
+-----
+**TODO**: Check https://stackoverflow.com/questions/65359474/angular-unit-test-stuck-on-github-action-ci
+1. Update the file `my-domain/karma.conf.js` so I knows how to start the tests without launching Chrome:
+    ```typescript
+    module.exports = function (config) {
+      config.set({
+        ..., // Keep other fields
+        customLaunchers: {
+          ChromeHeadless: {
+            base: 'ChromeHeadless',
+            flags: ['--no-sandbox', '--disable-gpu']
+          }
+        },
+        restartOnFileChange: true
+      });
+    };
+    ```
+-----
+
 1. Update the file `my-domain/package.json`, look for object `$.scripts` and add the following values:
     ```typescript
    "scripts": {
        ..., // Keep existing scripts
-       "test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true"
+       "test-cicd": "ng test --no-watch --sourceMap=false --code-coverage=true --browsers=ChromeHeadless"
     },
     ```
 1. Done! you can now run the script `npm run test-cicd` to run your tests only once and will give you some information about your test coverage.
