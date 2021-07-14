@@ -202,7 +202,9 @@ Brilliant! You should now have your web page available on both **http://dev-app.
 
 ### Prepare CICD user for your frontend
 
-Now our environment is ready to host our SPA, we need a user the CICD pipeline will use to deploy our project. We could create a single user in the master account that has the permission to assume a role in each of our environments, but this is not trivial to implement and I like my CICD flows to be simple. Also, if your credentials get stolen, this would compromise your entire system. I like the idea of having a single user deploying on a single environment. And as we said earlier anyway, once your team grows and you have a DevOps engineer joining, all this will only take a few seconds to run!
+Now our environment is ready to host our SPA, we need a user the CICD pipeline will use to deploy our project. We could create a single user in the master account that has the permission to assume a role in each of our environments, but this is not trivial to implement and I like my CICD flows to be simple. Also, if your credentials get stolen, this would compromise your entire system. I like the idea of having a single user deploying on a single environment. Also, remember that when configuring your S3 bucket, we did make sure only a user from this account would be able to update the content of the bucket.
+
+Anyway, as we said earlier anyway, once your team grows and you have a DevOps engineer joining, all this will only take a few seconds to run!
 
 Let's create our environment-specific CICD user.
 
@@ -297,4 +299,4 @@ You can now see your `cicd_frontend` user in a table, with its **Access key ID**
 
 You now have an environment ready to host a SPA. I would recommend you [[start your own Angular project|Start an Angular project]] to get ready to deploy it in your brand new bucket.
 
-If you want to add extra layers of security, AWS [gives some advice](https://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-serve-static-website/) on other options to use, and their Github account offers [a tutorial](https://github.com/aws-samples/amazon-cloudfront-secure-static-site#user-content-amazon-cloudfront-secure-static-website) to create a more complex and more secure architecture.
+If you want to add extra layers of security, AWS [gives some advice](https://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-serve-static-website/) on other options to expose the content of an S3 bucket via CloudFront, and their Github account offers [a tutorial](https://github.com/aws-samples/amazon-cloudfront-secure-static-site#user-content-amazon-cloudfront-secure-static-website) to create a more complex and more secure architecture.
