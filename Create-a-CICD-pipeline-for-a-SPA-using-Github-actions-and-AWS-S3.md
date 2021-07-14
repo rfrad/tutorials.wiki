@@ -107,7 +107,7 @@ The very first step is to create a Github workflow for your repository:
       └ my-domain/                   <------ The root of your SPA project.
     ```
 1. Create the first step of your workflow: checkout. Write  the following content in the file `test-and-deploy.yml`:
-    ```
+    ```yaml
     name: Test, build code and deploy to dev-app
     on: [push]
     jobs:
@@ -204,7 +204,7 @@ You are now ready to go back to Github and create your development environment.
 ### Update Your Github workflow
 
 1. Update file with:
-    ```
+    ```yaml
     name: Test, build code and deploy to dev-app
     # T: push on master
     on: [push]
