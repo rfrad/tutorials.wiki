@@ -66,4 +66,4 @@ So here it is. You now have bought your domain and have set up your admin email 
 
 ## What is next?
 
-If you want to create an AWS account, your next step might be to [[Open your AWS account|Create your AWS account]].
+If you want to create an AWS account, your next step might be to [[open your AWS account|Create your AWS account]].
