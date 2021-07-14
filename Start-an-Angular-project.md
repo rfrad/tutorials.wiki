@@ -1,6 +1,8 @@
 ## Before we start
 
-For anyone who wants to start a basic Angular project from scratch. 
+This tutorial is for anyone who wants to start a basic Angular project from scratch. It will also show how to create different environments in your Angular configuration.
+
+We will make sure that at the end of this tutorial everything is set up for you to test and build your application.
 
 ## Prerequisite
 
