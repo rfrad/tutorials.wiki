@@ -1,4 +1,4 @@
-## Who is this tutorial for?
+## Before we start
 
 For anyone who wants to start a basic Angular project from scratch. 
 
