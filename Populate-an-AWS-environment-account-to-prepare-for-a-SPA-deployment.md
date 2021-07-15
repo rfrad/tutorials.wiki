@@ -186,7 +186,7 @@ Cloud Front adds a security layer on top of the URLs you want to expose and spee
     - **SSL Certificate**: **Custom SSL Certificate** and in the input field, pick `*.my-domain.org`.
 6. Click the **[Create Distribution]** button.
 
-You can now see your CloudFront distribution being created. The list of your distributions should contain your new distribution with the status currently "In Progress". It will take a few minutes before it is operational. 
+If you go back to [your list of distributions](https://console.aws.amazon.com/cloudfront), you can now see your CloudFront distribution being created. Its status should be "In Progress". It will take a few minutes before it is operational. 
 
 ### Expose your CloudFront distribution
 
