@@ -289,6 +289,7 @@ Once the tests are successful, this job will build the application to be deploye
         uses: actions/download-artifact@v2
         with:
           name: build-dev-app
+          path: build-directory
       - name: Setup AWS SAM CLI
         uses: aws-actions/configure-aws-credentials@v1
         with:
@@ -296,7 +297,7 @@ Once the tests are successful, this job will build the application to be deploye
           aws-secret-access-key: ${{ secrets. AWS_SECRET_ACCESS_KEY }}
           aws-region: eu-west-1
       - run: echo "Deploy to S3."
-      - run: aws s3 sync --delete --exact-timestamps dev-app s3://${{ secrets.AWS_S3_BUCKET }}
+      - run: aws s3 sync --delete --exact-timestamps build-directory s3://${{ secrets.AWS_S3_BUCKET }}
       - run: echo "Invalidate CloudFront distribution."
       - run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
       - run: echo "Deployment status - ${{ job.status }}."
@@ -304,51 +305,104 @@ Once the tests are successful, this job will build the application to be deploye
 
 #### Review and deploy the code
 
+Now all your jobs can be put together:
+
 ```yaml
+name: Test, build code and deploy to dev-app
+# T: push on master
+on: [push]
+jobs:
+  # Checkout:
+  # The purpose of this job is to download the code and create an artefact 
+  # that can be reused by the next steps.
+  Checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v2
+      - name: Create an artefact from the code
+        uses: actions/upload-artifact@v2
+        with:
+          name: application_code
+          path: my-domain/*
+
+  # A: Unit tests
+  # This job runs the unit tests on the application.
+  Test:
+    runs-on: ubuntu-latest
+    needs: Checkout
+    steps:
+      - name: Download code
+        uses: actions/download-artifact@v2
+        with:
+          name: application_code
+      - name: Install Node.js
+        uses: actions/setup-node@v2.2.0
+      - run: npm install
+      - run: echo "Run tests"
+      - run: npm run test-cicd
+
+  # A: Build dev-app
+  # Once the tests are successful, this job builds the 
+  # application for the dev-app environment
+  Build:
+    runs-on: ubuntu-latest
+    needs: Test
+    steps:
+      - name: Download code
+        uses: actions/download-artifact@v2
+        with:
+          name: application_code
+      - name: Install Node.js
+        uses: actions/setup-node@v2.2.0
+      - run: npm install
+      - run: npm run build-dev-app
+      - name: Artifact build
+        uses: actions/upload-artifact@v2
+        with:
+          name: build-dev-app
+          path: dist/dev-app
+
+  # A: Deploy to dev-app
+  # Once the build is successful, this job downloads 
+  # the created artefact and deploys it to AWS. Once 
+  # the deployment is done, it will aso invalidate the 
+  # CloudFront distribution to make sure changes are
+  # propagated 
+  Deploy:
+    runs-on: ubuntu-latest  
+    needs: Build
+    environment: dev-app
+    steps:
+      - name: Download code
+        uses: actions/download-artifact@v2
+        with:
+          name: build-dev-app
+          path: build-directory
+      - run: ls
+      - name: Setup AWS SAM CLI
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets. AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets. AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-west-1
+      - run: echo "Deploy to S3."
+      - run: aws s3 sync --delete --exact-timestamps build-directory s3://${{ secrets.AWS_S3_BUCKET }}
+      - run: echo "Invalidate CloudFront distribution."
+      - run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+      - run: echo "Deployment status - ${{ job.status }}."
 ```
 
-The push your code: `git add .`, `git commit -m "Break down workflow"`, `git push`.
+Your code can now be pushed: `git add .`, `git commit -m "Deploy to S3 on dev-app only"`, `git push`.
 
+You can now go back to the Github **Actions** tab, and select the **Deploy to S3 on dev-app only** workflow. You will see a very nice workflow:
 
+| Checkout | -> | Test | -> | Build | -> | Deploy |
 
-1. Update file with:
-    ```yaml
-    name: Test, build code and deploy to dev-app
-    # T: push on master
-    on: [push]
-    jobs:
-      BuildAndDeploy:
-        runs-on: ubuntu-latest
-        environment: dev-app
-        steps:
-          - run: echo "Checkout the code from ${{ github.repository }}."
-          - name: Check out repository code
-            uses: actions/checkout@v2
-          
-          # A: Unit tests
-          - run: echo "install node and build"
-          - name: Install nodejs
-            uses: actions/setup-node@v2.2.0
-          - run: npm install --prefix my-domain
-          - run: npm run test-cicd --prefix my-domain
-          
-          # A: Build dev-app 
-          - run: npm run build-dev-app --prefix my-domain
-          
-          # A: Deploy to dev-app  
-          - name: Setup AWS SAM CLI
-            uses: aws-actions/configure-aws-credentials@v1
-            with:
-              aws-access-key-id: ${{ secrets. AWS_ACCESS_KEY_ID }}
-              aws-secret-access-key: ${{ secrets. AWS_SECRET_ACCESS_KEY }}
-              aws-region: eu-west-1
-          - run: echo "Deploy to S3."
-          - run: aws s3 sync --delete --exact-timestamps my-domain/dist/dev-app s3://${{ secrets.AWS_S3_BUCKET }}
-          - run: echo "Refresh CloudFront cache."
-          - run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
-          - run: echo "Deployment status - ${{ job.status }}."
-    ```
-1. Commit your code: `git add .`, `git commit -m "Deploy to S3 on dev-app only"`, `git push`.
+## Deploy your code across multiple environments
+-----
+In progress
+-----
 
 -----
 ## What is next?
