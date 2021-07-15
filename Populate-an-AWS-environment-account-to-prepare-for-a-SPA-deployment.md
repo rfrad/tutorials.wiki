@@ -161,6 +161,8 @@ Now that your bucket is created and ready to host your website, you want to make
 
 Your S3 bucket is ready to host your website. At the moment, it only contains a simple HTML page, but do not worry. We are going step by step here, and we will host a real website soon. At the moment, we do not need more to test the architecture works.
 
+If you want to test it, you can currently see your basic web page on the URL `http://static.dev-app.my-domain.org.s3-website-<ACCOUNT_REGION>.amazonaws.com`.
+
 ### Create a CloudFront distribution
 
 Cloud Front adds a security layer on top of the URLs you want to expose and speeds up the delivery by allowing you to cache your website. In our case, we are going to use it to make sure our website is exposed via HTTPS. 
