@@ -182,7 +182,7 @@ Cloud Front adds a security layer on top of the URLs you want to expose and spee
     - **Origin Domain Name**: **DO NOT SELECT THE S3 BUCKET**. Here, we want to write the URL of the S3 bucket you read on step 14 of creating a bucket. Just remove the protocol and trailing "/" before pasting it. It should look like **static.dev-app._my-domain.org_.s3-website-<ACCOUNT_REGION>.amazonaws.com**.
     - In section **Default Cache Behavior Settings**:
         - **Viewer Protocol Policy**: **Redirect HTTP to HTTPS**.
-    - **Alternate Domain Names (CNAMEs)**: **dev-app._my-domain.org_**.
+    - **Alternate Domain Names (CNAMEs)**: Add item **dev-app._my-domain.org_**.
     - **SSL Certificate**: **Custom SSL Certificate** and in the input field, pick `*.my-domain.org`.
 6. Click the **[Create Distribution]** button.
 
