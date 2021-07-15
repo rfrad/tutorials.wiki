@@ -16,7 +16,7 @@ Finally, you will need to have a SPA project up and running [[this tutorial|Star
 - `npm run build-test-app` to build the `test-app` environment.
 - `npm run build-app` to build the `app` environment.
 
-I will consider you have followed the different mentioned tutorials before getting here. As an overview, please note the project has the following structure:
+This tutorial also considers you have the following structure for your SPA project. This should be the case if you have followed the previously-mentioned tutorials:
 ```
 app.my-domain.org/       <------ This is the main directory of the git project.
   ├ .git/                <------ This contains your git configuration.
@@ -32,7 +32,7 @@ We are mainly going to use [Github actions](https://github.com/features/actions)
 
 ## What are the costs?
 
-Actually, none! You should already be paying for the S3 buckets and the CloudFront distributions and the Github pipeline are free up to [2000 minutes per month](https://github.com/pricing).
+Actually, none! You should already be paying for the S3 buckets and the CloudFront distributions and if you are using a public repository, the Github pipelines are free up to [2000 minutes per month](https://github.com/pricing).
 
 -----
 # Play time now!
@@ -65,14 +65,14 @@ The very first step is to define your workflow. Here is the one we will build he
           |                      |                      |          
           V                      V                      V          
 ---------------------  ---------------------  ---------------------
-| A: Deploy to      |  | T: Manual         |  | T: Manual         |
-|    dev-app        |  ---------------------  ---------------------
----------------------            |                      |          
-                                 V                      V          
-                       ---------------------  ---------------------
-                       | A: Deploy to      |  | A: Deploy to      |
-                       |    test-app       |  |    app            |
-                       ---------------------  ---------------------
+| T: Automatic      |  | T: Manual         |  | T: Manual         |
+---------------------  ---------------------  ---------------------
+          |                      |                      |          
+          V                      V                      V          
+---------------------  ---------------------  ---------------------
+| A: Deploy to      |  | A: Deploy to      |  | A: Deploy to      |
+|    dev-app        |  |    test-app       |  |    app            |
+---------------------  ---------------------  ---------------------
 
 A: Action
 T: Trigger
@@ -126,8 +126,8 @@ Congratulation, your very first workflow should run on Github. Let's see how it 
 1. Go to your Github account, in your **app._my-domain.org_ project**.
 1. Open the **Actions** tab.
 1. You should see the workflow run called **Initialise workflow** (your commit message).
-1. You can then open your workflow, and see the different steps. At the moment, we only defined the **Checkout-code** step.
-1. You can open this step and see the different actions run in this step.
+1. You can then open your workflow, and see the different jobs. At the moment, we only defined the **Checkout-code** job.
+1. You can open this job and see the different steps and how they ran.
 
 ## Deploy code to your S3 bucket
 ### What we want to do
@@ -173,9 +173,10 @@ First of all, the S3 bucket name:
 Now, the user credentials:
 1. **In your my-domain-dev-app** account, go to [**IAM**](https://console.aws.amazon.com/iam).
 1. Open the **Users** section from the main menu.
-1. Open your [[**cicd_frontend** user|Populate an AWS environment account to prepare for a SPA deployment#Prepare CICD user for your frontend]] (or any user having (1) programmatic access (2) write access to the S3 bucket (3) CreateInvalidation access to the CloudFront distribution.
+1. Open your **[[cicd_frontend user|Populate an AWS environment account to prepare for a SPA deployment#Prepare CICD user for your frontend]]** (or any user having (1) programmatic access (2) write access to the S3 bucket (3) CreateInvalidation access to the CloudFront distribution).
 1. Open the **Security credentials** tab and scroll down to the **Access keys** section.
 1. Create an access key by clicking the **[Create access key]** button.
+    1. Note the warning message _Never post your secret access key on public platforms, such as GitHub. This can compromise your account security._. Do not worry about this. We will not post our security credentials on Github. We will store them in secret values.
     1. Copy the 20-letter **Access key ID** - let's say your value is **YOURACCESSKEY1111111**.
     1. Show and copy your 40-character **Secret access key** - let say your value is **YourSecretAccessKey+123456789012345678/K**.
 1. You can now close your new access key. **Be aware you will not be able to see your secret-access-key value ever again**.
@@ -194,7 +195,7 @@ You are now ready to go back to Github and create your development environment.
 1. in the **Settings** tab, open the **Environments** section.
 1. Click the **[New environment]** button.
 1. To follow our naming convention, **[Configure environment]** named **dev-app**.
-1. You can now set up some **Environment protection rules**. I will just add myself as a reviewer.
+1. You can now set up some **Environment protection rules**. I will not add any reviewers for **dev-app**, but will add myself as a reviewer for any other environments I will create using this process.
 1. In your **dev-app** environment details, scroll down to the **Environment secrets** section and add the following secrets:
     - **AWS_ACCESS_KEY_ID**: **YOURACCESSKEY1111111**.
     - **AWS_SECRET_ACCESS_KEY**: **YourSecretAccessKey+123456789012345678/K**.
