@@ -206,7 +206,7 @@ Brilliant! You should now have your web page available on both **http://dev-app.
 
 Now our environment is ready to host our SPA, we need a user the CICD pipeline will use to deploy our project. We could create a single user in the master account that has the permission to assume a role in each of our environments, but this is not trivial to implement and I like my CICD flows to be simple. Also, if your credentials get stolen, this would compromise your entire system. I like the idea of having a single user deploying on a single environment. Also, remember that when configuring your S3 bucket, we did make sure only a user from this account would be able to update the content of the bucket.
 
-Anyway, as we said earlier anyway, once your team grows and you have a DevOps engineer joining, all this will only take a few seconds to run!
+As we said earlier anyway, once your team grows and you have a DevOps engineer joining, all this will only take a few seconds to run!
 
 Let's create our environment-specific CICD user.
 
