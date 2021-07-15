@@ -285,7 +285,7 @@ Now you have created the permissions your user needs to deploy your SPA, let's c
 1. Go to the **Users** tab.
 1. Click the **Add user** button.
     - **User name**: `cicd_frontend`.
-    - **Access type**: **Programmatic access**.
+    - **Access type**: None for now. We will give them programmatic access later on.
 1. Click the **[Next: Permissions]** button.
 1. Select **Attach existing policies directly**.
     - Select `frontendDeployContent`.
