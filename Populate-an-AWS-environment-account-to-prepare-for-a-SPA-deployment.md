@@ -292,7 +292,7 @@ Now you have created the permissions your user needs to deploy your SPA, let's c
     - Select `frontendRefreshCache`.
 1. Click the **[Next: Tags]** button.
 1. Add any tags you want, then click **[Next: Review]**.
-1. Click **[Create policy]**.
+1. Click **[Create user]**.
 
 You can now see your `cicd_frontend` user in a table, with its **Access key ID** and its **Secret access key**. Make sure you know how to access these values. You will need them to set up your CICD pipeline.
 
