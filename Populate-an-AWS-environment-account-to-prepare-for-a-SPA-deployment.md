@@ -106,7 +106,7 @@ The S3 bucket is where our website/SPA will be hosted. Its name has to be unique
 3. Create a bucket by clicking the button **[Create bucket]**
     - **Bucket name**: **static.dev-app._my-domain.org_**.
     - **AWS Region**: This is the region of the world where your data will be stored. It is preferable to pick a region close to your customers. I personally want my data to be in Europe, and Ireland tends to have services with cheaper prices than other European regions. I am going to pick Ireland.
-    - In the section **Block Public Access settings for this bucket**, untick all so the bucket becomes public. You will have a warning message. Do not worry about it: just acknowledge it might become public. You will want your customers to access your website/SPA anyway.
+    - In the section **Block Public Access settings for this bucket**, untick all so the bucket becomes public. You will have a warning message. Do not worry about it: just **acknowledge it might become public**. You will want your customers to access your website/SPA anyway.
 4. Click **[Create bucket]**.
 
 Now that your bucket is created and ready to host your website, you want to make sure your customers (as in anyone) can read it. We will also make sure only users from the account we are populating can update its content (such as your CICD user for example):
