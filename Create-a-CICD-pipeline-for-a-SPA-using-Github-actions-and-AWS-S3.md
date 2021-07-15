@@ -204,6 +204,113 @@ You are now ready to go back to Github and create your development environment.
 
 ### Update Your Github workflow
 
+To make it more user-friendly on the Github interface, we are going to create multiple jobs to see how the pipeline evolves. Please note each job runs in a brand new context. This is the reason why we will have to re-install Nodejs for each job needing it for example. 
+
+Please note the entire pipeline will be displayed at the end of this section.
+
+#### Checkout
+
+This job is the very beginning of the workflow. It will check out the code and create an artefact from it. The following steps will be able to access the code from this artefact.
+```yaml
+  # Checkout
+  Checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v2
+      - name: Create an artefact from the code
+        uses: actions/upload-artifact@v2
+        with:
+          name: application_code
+          path: my-domain/*
+```
+
+#### Test
+
+The purpose of this job is to test the code that has been placed into the artefact to make sure we can safely build the application using it. It will need to install Node.js, download the artefact, and test the code. Please note this job depends on the "Checkout" job.
+
+```yaml
+  # A: Unit tests
+  Test:
+    runs-on: ubuntu-latest
+    needs: Checkout
+    steps:
+      - name: Download code
+        uses: actions/download-artifact@v2
+        with:
+          name: application_code
+      - name: Install Node.js
+        uses: actions/setup-node@v2.2.0
+      - run: npm install
+      - run: echo "Run tests"
+      - run: npm run test-cicd
+```
+
+#### Build
+
+Once the tests are successful, this job will build the application to be deployed in your different environments. At the moment, we will only deploy the code on the **dev-app* environment. Please note we need to reinstall Node.js here. Indeed, as mentioned earlier, this job will be executed in a brand new environment, so Node.js is not yet installed here. Once this job is successful, it will create an artefact containing the build.
+
+```yaml
+  # A: Build dev-app
+  Build:
+    runs-on: ubuntu-latest
+    needs: Test
+    steps:
+      - name: Download code
+        uses: actions/download-artifact@v2
+        with:
+          name: application_code
+      - name: Install Node.js
+        uses: actions/setup-node@v2.2.0
+      - run: npm install
+      - run: npm run build-dev-app
+      - name: Artifact build
+        uses: actions/upload-artifact@v2
+        with:
+          name: build-dev-app
+          path: dist/dev-app
+```
+
+#### Deploy to dev-app
+
+```yaml
+  # A: Deploy to dev-app
+  # Once the build is successful, this job downloads 
+  # the created artefact and deploys it to AWS. Once 
+  # the deployment is done, it will aso invalidate the 
+  # CloudFront distribution to make sure changes are
+  # propagated 
+  Deploy:
+    runs-on: ubuntu-latest  
+    needs: Build
+    environment: dev-app
+    steps:
+      - name: Download code
+        uses: actions/download-artifact@v2
+        with:
+          name: build-dev-app
+      - name: Setup AWS SAM CLI
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets. AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets. AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-west-1
+      - run: echo "Deploy to S3."
+      - run: aws s3 sync --delete --exact-timestamps dev-app s3://${{ secrets.AWS_S3_BUCKET }}
+      - run: echo "Invalidate CloudFront distribution."
+      - run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+      - run: echo "Deployment status - ${{ job.status }}."
+```
+
+#### Review and deploy the code
+
+```yaml
+```
+
+The push your code: `git add .`, `git commit -m "Break down workflow"`, `git push`.
+
+
+
 1. Update file with:
     ```yaml
     name: Test, build code and deploy to dev-app
