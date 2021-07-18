@@ -131,7 +131,14 @@ Now that your bucket is created and ready to host your website, you want to make
                 "Sid": "Allow-our-users-to-edit",
                 "Effect": "Allow",
                 "Principal": "*",
-                "Action": "s3:PutObject",
+                "Action":  [
+                    "s3:ReplicateObject",
+                    "s3:PutObject",
+                    "s3:AbortMultipartUpload",
+                    "s3:DeleteObjectVersion",
+                    "s3:DeleteObject",
+                    "s3:ReplicateDelete"
+                ],
                 "Resource": "arn:aws:s3:::static.dev-app.my-domain.org/*",
                 "Condition": {
                     "StringEquals": {
