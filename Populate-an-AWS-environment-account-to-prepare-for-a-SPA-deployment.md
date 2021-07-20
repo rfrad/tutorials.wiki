@@ -64,7 +64,7 @@ We want our domain to be hosted in our environment account. So let's create a ne
     - **Domain name**: **dev-app._my-domain.org_**.
     - **Description**: "**Frontend domain for the dev-app application.**".
     - Make sure it is a **Public hosted zone**.
-4. The click the **[Create hosted zone]** button.
+4. Then click the **[Create hosted zone]** button.
 
 You now have 2 DNS records:
 - A NS record with the servers where your subdomain is handled.
