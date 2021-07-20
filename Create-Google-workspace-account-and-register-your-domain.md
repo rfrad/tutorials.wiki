@@ -1,6 +1,6 @@
 ## Before we start
 
-For anyone who wants to register their domain name and create an email address for this domain. Basically: the founder of a SaaS business on minute 2 of day 1 - after they prepared their coffee.
+This tutorial is for anyone who wants to register their domain name and create an email address for this domain. Basically: the founder of a SaaS business on minute 2 of day 1 - after they prepared their coffee.
 
 ## Prerequisite
 
