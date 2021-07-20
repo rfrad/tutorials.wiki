@@ -2,7 +2,7 @@
 
 This tutorial is for anyone who wants their AWS account to be "deployment-ready". It assumes you are deploying a SPA application in an S3 bucket.
 
-Please note that, unlike the other tutorials, this one requires quite a few services to be synched. So please don't be afraid of the size, but plan quite a bit of time (and patience) to complete it properly. 
+Please note that, unlike the other tutorials, this one requires quite a few services to be synched. So please don't be afraid of the size, but plan quite a bit of time to complete it properly. 
 
 ## Prerequisite
 
