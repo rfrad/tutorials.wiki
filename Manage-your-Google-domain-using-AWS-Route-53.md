@@ -93,7 +93,7 @@ You will see that the S3 bucket we are going to create has the same name as per 
 6. You can then click **[Create bucket]**
 7. Once the bucket is created, we are going to make it public to anyone. Open your bucket **test._my-domain.org_** and go to the **Permissions** tab.
 8. Now, edit the **Bucket policy** and paste the following code (do not forget to update your domain name, line 8):
-```
+```json
 {
     "Version": "2012-10-17",
     "Statement": [
@@ -113,7 +113,7 @@ Your S3 bucket is now created.
 
 1. Create a file on your local machine called `index.html` with the following content:
 
-```
+```html
 <html>
     <body>
         Welcome to test.my-domain.org!
