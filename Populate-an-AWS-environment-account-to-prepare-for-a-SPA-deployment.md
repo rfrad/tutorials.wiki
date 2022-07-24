@@ -10,7 +10,7 @@ You will need to have created a specific account for one of your environments. T
 
 This tutorial also considers you are already managing your domain name using Route 53 from your main account. 
 
-A notion that could be interesting to know is the concept of [region in AWS](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/#Regions). In a nutshell, it is a geographic region in the world where are located groups of Amazon datacenters. Some services are Global (not linked to any region in particular), some others are region-specific (running on a specific region).
+A notion that could be interesting to know is the concept of [region in AWS](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/#Regions). In a nutshell, it is a geographic region in the world where groups of Amazon datacenters are located. Some services are Global (not linked to any region in particular), some others are region-specific (running on a specific region).
 
 ## What technologies are we going to use?
 
@@ -18,7 +18,7 @@ The AWS console. We will manipulate quite a few services in there, including (bu
 - S3: to host the SPA.
 - Route 53: to register the environment name.
 - CloudFront: to expose the SPA.
-- IAM: to create a user for the CICD.
+- IAM: to create a user that will deploy the SPA.
 
 ## What are the costs?
 
@@ -42,12 +42,12 @@ So my rule is the following one: my application subdomain (`dev-app`, `app` etc)
 
 The different accounts I want to create are the following ones: 
 
-| environment    | AWS account alias    | account email address          | front-end                | back-end                 |
-|----------------|----------------------|--------------------------------|--------------------------|--------------------------|
-| _root account_ | _my-domain_          | admin@_my-domain.org_          | N/A                      | N/A                      |
-| production     | _my-domain_-app      | app.admin@_my-domain.org_      | app._my-domain.org_      | api._my-domain.org_      |
-| test           | _my-domain_-test-app | test-app.admin@_my-domain.org_ | test-app._my-domain.org_ | test-api._my-domain.org_ |
-| dev            | _my-domain_-dev-app  | dev-app.admin@_my-domain.org_  | dev-app._my-domain.org_  | dev-api._my-domain.org_  |
+| environment    | AWS account alias    | account email address          | front-end                | back-end                 | My colour | 
+|----------------|----------------------|--------------------------------|--------------------------|--------------------------|-----------|
+| _root account_ | _my-domain_          | admin@_my-domain.org_          | N/A                      | N/A                      | N/A       |
+| production     | _my-domain_-app      | app.admin@_my-domain.org_      | app._my-domain.org_      | api._my-domain.org_      | Red       |
+| test           | _my-domain_-test-app | test-app.admin@_my-domain.org_ | test-app._my-domain.org_ | test-api._my-domain.org_ | Green     |
+| dev            | _my-domain_-dev-app  | dev-app.admin@_my-domain.org_  | dev-app._my-domain.org_  | dev-api._my-domain.org_  | Blue      |
 
 ## Prepare the front-end
 ### Create a subdomain for the environment
@@ -58,7 +58,7 @@ We want our domain to be hosted in our environment account. So let's create a ne
 
 1. Make sure you are logged in to your environment account:
     - At the top-right corner of your console, if you are in **_my-domain_-dev-app**, all good.
-    - Otherwise, (assuming you set up your environment following [[this tutorial|Create a (sub) account in AWS]]) at the top-right corner of your console, click **<YOUR_USERNAME>** > **Role history** > **_my-domain_-dev-app** or **<YOUR_USERNAME>** > **Switch role** > `my-domain-dev-app` + `admin` + `my-domain-dev-app` + Blue.
+    - Otherwise, (assuming you set up your environment following [[this tutorial|Create a (sub) account in AWS]]) at the top-right corner of your console, click **<YOUR_USERNAME>** > **Role history** > **_my-domain_-dev-app** or **<YOUR_USERNAME>** > **Switch role** > `my-domain-dev-app` + `admins` + `my-domain-dev-app` + Blue.
 2. In the search bar at the top of your console, go to [**Route 53**](https://console.aws.amazon.com/route53) and make sure you are in the **Dashboard**.
 3. Then create a new hosted zone by clicking the **[Create hosted zone]** button:
     - **Domain name**: **dev-app._my-domain.org_**.
