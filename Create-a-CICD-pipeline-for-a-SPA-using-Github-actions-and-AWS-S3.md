@@ -32,7 +32,7 @@ We are mainly going to use [Github actions](https://github.com/features/actions)
 
 ## What are the costs?
 
-Actually, none! You should already be paying for the S3 buckets and the CloudFront distributions and if you are using a public repository, the Github pipelines are free for up to [2000 minutes per month](https://github.com/pricing). Please note you will have to use a **public** repository to use environments in Github Actions, or to pay for a licence. At the time I am writing this tutorial [the price for a team account](https://github.com/pricing) is $4/user/month.
+You should already be paying for the S3 buckets and the CloudFront distributions and if you are using a public repository, the Github pipelines are free for up to [2000 minutes per month](https://github.com/pricing). Please note you will have to use a **public** repository to use environments in Github Actions for free, or to pay for a licence. At the time I am writing this tutorial [the price for a team account](https://github.com/pricing) is $4/user/month.
 
 -----
 # Play time now!
@@ -108,7 +108,7 @@ The very first step is to create a Github workflow for your repository:
     ```
 1. Create the first step of your workflow: checkout. Write  the following content in the file `test-and-deploy.yml`:
     ```yaml
-    name: Test, build code and deploy to dev-app
+    name: Test, build code and deploy my-domain.org
     on: [push]
     jobs:
       Checkout-code:
@@ -126,16 +126,37 @@ Congratulation, your very first workflow should run on Github. Let's see how it 
 1. Go to your Github account, in your **app._my-domain.org_ project**.
 1. Open the **Actions** tab.
 1. You should see the workflow run called **Initialise workflow** (your commit message).
-1. You can then open your workflow, and see the different jobs. At the moment, we only defined the **Checkout-code** job.
+1. You can then open your workflow by clicking on it and see the different jobs. At the moment, we only defined the **Checkout-code** job.
 1. You can open this job and see the different steps and how they ran.
 
-## Deploy code to your S3 bucket
+## Continuous integration
 ### What we want to do
+
+Now we have configured a basic workflow, let's add value to our project by running all the unit tests and building the application for the 3 environments `dev-app`, `test-app` and `app`.
+
+### Step 1: Checkout code
+
+The purpose of this step is to
+
+
+
+____________
+
+CONTINUE HERE
+
+_____________-
+
+
 
 Now we have configured a basic workflow, let's add value to our project by building and deploying our code to our S3 bucket. To start with, we are going to build the following workflow:
 ```
                        ---------------------
                        | T: push on master |
+                       ---------------------
+                                 |
+                                 V
+                       ---------------------
+                       | A: Checkout code  |
                        ---------------------
                                  |
                                  V
@@ -166,24 +187,32 @@ To do so, we will need the following information about our AWS environment:
 - The S3 bucket ARN you need to deploy your code in.
 - The ID of the CloudFront distribution exposing your SPA.
 
+Note these steps will be required for the 3 accounts `my-domain-dev-app`, `my-domain-test-app` and `my-domain-app`.
+
+#### Extract the S3 bucket ARN
+
 First of all, the S3 bucket name:
-1. **In your my-domain-dev-app** account, go to [**S3**](https://s3.console.aws.amazon.com/s3).
+1. In AWS, **in your my-domain-dev-app** account, go to [**S3**](https://s3.console.aws.amazon.com/s3).
 1. Copy the name of the relevant S3 bucket - let's say your value is **static.dev-app._my-domain.org_**.
 
-Now, the user credentials:
-1. **In your my-domain-dev-app** account, go to [**IAM**](https://console.aws.amazon.com/iam).
+#### Extract CloudFront distribution ID
+
+Now, the CloudFront distribution ID:
+1. In AWS, **in your my-domain-dev-app** account, go to [**CloudFront**](https://console.aws.amazon.com/cloudfront).
+1. In your list of **CloudFront Distributions**, find the relevant distribution and copy the 14-letter ID - let's say your value is **CLOUDFRONTID12**.
+
+#### Extract CICD user credentials
+
+Finally, the user credentials:
+1. In AWS, **in your my-domain-dev-app** account, go to [**IAM**](https://console.aws.amazon.com/iam).
 1. Open the **Users** section from the main menu.
-1. Open your **[[cicd_frontend user|Populate an AWS environment account to prepare for a SPA deployment#Prepare CICD user for your frontend]]** (or any user having (1) programmatic access (2) write access to the S3 bucket (3) CreateInvalidation access to the CloudFront distribution).
+1. Open your **cicd_frontend user** (or any user having (1) programmatic access (2) write access to the S3 bucket (3) CreateInvalidation access to the CloudFront distribution). We created this user in [[this tutorial|Populate an AWS environment account to prepare for a SPA deployment#Prepare CICD user for your frontend]].
 1. Open the **Security credentials** tab and scroll down to the **Access keys** section.
 1. Create an access key by clicking the **[Create access key]** button.
-    1. Note the warning message _Never post your secret access key on public platforms, such as GitHub. This can compromise your account security._. Do not worry about this. We will not post our security credentials on Github. We will store them in secret values.
+    1. Note the warning message _Never post your secret access key on public platforms, such as GitHub. This can compromise your account security._. Do not worry about this. We will not post our security credentials on Github. We will store them in our secret values.
     1. Copy the 20-letter **Access key ID** - let's say your value is **YOURACCESSKEY1111111**.
     1. Show and copy your 40-character **Secret access key** - let say your value is **YourSecretAccessKey+123456789012345678/K**.
 1. You can now close your new access key. **Be aware you will not be able to see your secret-access-key value ever again**.
-
-And finally, our CloudFront distribution ID:
-1. **In your my-domain-dev-app** account, go to [**CloudFront**](https://console.aws.amazon.com/cloudfront).
-1. In your list of **CloudFront Distributions**, find the relevant distribution and copy the 14-letter ID - let's say your value is **CLOUDFRONTID12**.
 
 You are now ready to go back to Github and create your development environment.
 
@@ -191,11 +220,16 @@ You are now ready to go back to Github and create your development environment.
 
 **Please be aware that creating a new environment in Github is only available for paid plans or public Github repositories.** You can also store your secret values without using the environment concept.
 
+The following steps will have to be done for the three environments `dev-app`, `test-app` and `app`:
+
 1. Go to your **app._my-domain.org_** project in Github.
-1. in the **Settings** tab, open the **Environments** section.
+1. In the **Settings** tab, open the **Environments** section.
 1. Click the **[New environment]** button.
 1. To follow our naming convention, **[Configure environment]** named **dev-app**.
-1. You can now set up some **Environment protection rules**. I will not add any reviewers for **dev-app**, but will add myself as a reviewer for any other environments I will create using this process.
+1. You can now set up some **Environment protection rules**:
+    - `dev-app`: I will **not** add any reviewer. This will be the "Automatic" trigger to deploy on the environment.
+    - `test-app`: I will add my Github user as a reviewer. This will be the "Manual" trigger to deploy on the environment.
+    - `app`:      I will add my Github user as a reviewer. This will be the "Manual" trigger to deploy on the environment.
 1. In your **dev-app** environment details, scroll down to the **Environment secrets** section and add the following secrets:
     - **AWS_ACCESS_KEY_ID**: **YOURACCESSKEY1111111**.
     - **AWS_SECRET_ACCESS_KEY**: **YourSecretAccessKey+123456789012345678/K**.
@@ -206,7 +240,7 @@ You are now ready to go back to Github and create your development environment.
 
 To make it more user-friendly on the Github interface, we are going to create multiple jobs to see how the pipeline evolves. Please note each job runs in a brand new context. This is the reason why we will have to re-install Nodejs for each job needing it for example. 
 
-Please note the entire pipeline will be displayed at the end of this section.
+Please note the entire pipeline will be displayed at the end of this tutorial.
 
 #### Checkout
 
@@ -227,7 +261,7 @@ This job is the very beginning of the workflow. It will check out the code and c
 
 #### Test
 
-The purpose of this job is to test the code that has been placed into the artefact to make sure we can safely build the application using it. It will need to install Node.js, download the artefact, and test the code. Please note this job depends on the "Checkout" job.
+The purpose of this job is to test the code that has been placed into the artefact to make sure we can safely build the application using it. It will need to install Node.js, download the artefact, and test the code. Please note this job depends on the "Checkout" job to be successful.
 
 ```yaml
   # A: Unit tests
@@ -248,11 +282,15 @@ The purpose of this job is to test the code that has been placed into the artefa
 
 #### Build
 
-Once the tests are successful, this job will build the application to be deployed in your different environments. At the moment, we will only deploy the code on the **dev-app* environment. Please note we need to reinstall Node.js here. Indeed, as mentioned earlier, this job will be executed in a brand new environment, so Node.js is not yet installed here. Once this job is successful, it will create an artefact containing the build.
+Once the tests are successful, this job will build the application to be deployed in your different environments. Please note we need to reinstall Node.js here. Indeed, as mentioned earlier, this job will be executed in a brand new context, so Node.js is not yet installed here. Once this job is successful, it will create an artefact containing the build.
 
-```yaml
-  # A: Build dev-app
+```yaml  # A: Build all the environments
+  # Once the tests are successful, this job builds the 
+  ## application for all the environment
   Build:
+    strategy:
+      matrix:
+        environment: [ dev-app, test-app, app ]
     runs-on: ubuntu-latest
     needs: Test
     steps:
@@ -263,12 +301,12 @@ Once the tests are successful, this job will build the application to be deploye
       - name: Install Node.js
         uses: actions/setup-node@v2.2.0
       - run: npm install
-      - run: npm run build-dev-app
+      - run: npm run build-${{ matrix.environment }}
       - name: Artifact build
         uses: actions/upload-artifact@v2
         with:
-          name: build-dev-app
-          path: dist/dev-app
+          name: build-${{ matrix.environment }}
+          path: dist/${{ matrix.environment }}
 ```
 
 #### Deploy to dev-app
