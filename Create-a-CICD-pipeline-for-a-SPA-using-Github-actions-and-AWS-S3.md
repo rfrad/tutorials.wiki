@@ -32,7 +32,7 @@ We are mainly going to use [Github actions](https://github.com/features/actions)
 
 ## What are the costs?
 
-Actually, none! You should already be paying for the S3 buckets and the CloudFront distributions and if you are using a public repository, the Github pipelines are free up to [2000 minutes per month](https://github.com/pricing).
+Actually, none! You should already be paying for the S3 buckets and the CloudFront distributions and if you are using a public repository, the Github pipelines are free for up to [2000 minutes per month](https://github.com/pricing). Please note you will have to use a **public** repository to use environments in Github Actions, or to pay for a licence. At the time I am writing this tutorial [the price for a team account](https://github.com/pricing) is $4/user/month.
 
 -----
 # Play time now!
