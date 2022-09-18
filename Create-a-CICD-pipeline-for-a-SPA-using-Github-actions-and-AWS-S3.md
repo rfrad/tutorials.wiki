@@ -158,6 +158,9 @@ We are going to start building the following flow. Please note the entire pipeli
 ---------------------  ---------------------  ---------------------
 | A: Build dev-app  |  | A: Build test-app |  | A: Build app      |
 ---------------------  ---------------------  ---------------------
+
+A: Action
+T: Trigger
 ```
 
 Please note the indentation of the yaml code will be very important in the shared code. Make sure you respect it.
@@ -253,52 +256,48 @@ The continuous integration is now complete. The pipeline Now checks out the code
 
 The next step will be to deploy the archives to the relevant environments.
 
-______
-HERE
-
-_________
-
 ## Continuous deployment
 ### What we want to do
 
 Now The archives are built for each of the deployment environments, the next step is to deploy them to the relevant S3 bucket. 
 
+The idea is to implement the end of the pipeline:
 
-
-
-
-Now we have configured a basic workflow, let's add value to our project by building and deploying our code to our S3 bucket. To start with, we are going to build the following workflow:
 ```
-                       ---------------------
-                       | T: push on master |
-                       ---------------------
-                                 |
-                                 V
-                       ---------------------
-                       | A: Checkout code  |
-                       ---------------------
-                                 |
-                                 V
-                       ---------------------
-                       | A: Unit tests     |
-                       ---------------------
-                                 |
-                                 V 
-                       ---------------------
-                       | A: Build dev-app  |
-                       --------------------- 
-                                 |           
-                                 V              
-                       --------------------- 
-                       | A: Deploy to      |
-                       |    dev-app        |
-                       ---------------------   
+                =====================================
+                # CD pipeline for app.my-domain.org #
+                =====================================
+			
+---------------------  ---------------------  ---------------------
+| A: Build dev-app  |  | A: Build test-app |  | A: Build app      |
+---------------------  ---------------------  ---------------------
+          |                      |                      |          
+          V                      V                      V          
+---------------------  ---------------------  ---------------------
+| T: Automatic      |  | T: Manual         |  | T: Manual         |
+---------------------  ---------------------  ---------------------
+          |                      |                      |          
+          V                      V                      V          
+---------------------  ---------------------  ---------------------
+| A: Deploy to      |  | A: Deploy to      |  | A: Deploy to      |
+|    dev-app        |  |    test-app       |  |    app            |
+---------------------  ---------------------  ---------------------
 
 A: Action
 T: Trigger
 ```
 
-### Extract relevant AWS values
+The build steps have already been setup [earlier in this tutorial](#step-4-Build). This new section is about building the Deploy steps. 
+
+To do so, we will use Github environments. These offer the ability to store secret values related to specific resources. This tutorial is going to use them to store AWS credentials or AWS resources required for the deployment.
+
+The triggers mentioned in the above diagram are part of the environment setup. They will not appear in the yaml file but will be configured using tick-boxes in the Github environments. 
+
+______________
+CONTINUE HERE
+______________
+
+### Step 5: Extract relevant AWS values
 
 To do so, we will need the following information about our AWS environment:
 - The access key ID of our CICD user, having write-access to our S3 bucket.
@@ -335,7 +334,7 @@ Finally, the user credentials:
 
 You are now ready to go back to Github and create your development environment.
 
-### Create your development environment in Github
+### Step 6: Create your development environment in Github
 
 **Please be aware that creating a new environment in Github is only available for paid plans or public Github repositories.** You can also store your secret values without using the environment concept.
 
@@ -355,80 +354,7 @@ The following steps will have to be done for the three environments `dev-app`, `
     - **AWS_S3_BUCKET**: **static.dev-app._my-domain.org_**.
     - **AWS_CLOUDFRONT_DISTRIBUTION_ID**: **CLOUDFRONTID12**.
 
-### Update Your Github workflow
-
-To make it more user-friendly on the Github interface, we are going to create multiple jobs to see how the pipeline evolves. Please note each job runs in a brand new context. This is the reason why we will have to re-install Nodejs for each job needing it for example. 
-
-Please note the entire pipeline will be displayed at the end of this tutorial.
-
-#### Checkout
-
-This job is the very beginning of the workflow. It will check out the code and create an artefact from it. The following steps will be able to access the code from this artefact.
-```yaml
-  # Checkout
-  Checkout:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out code
-        uses: actions/checkout@v2
-      - name: Create an artefact from the code
-        uses: actions/upload-artifact@v2
-        with:
-          name: application_code
-          path: my-domain/*
-```
-
-#### Test
-
-The purpose of this job is to test the code that has been placed into the artefact to make sure we can safely build the application using it. It will need to install Node.js, download the artefact, and test the code. Please note this job depends on the "Checkout" job to be successful.
-
-```yaml
-  # A: Unit tests
-  Test:
-    runs-on: ubuntu-latest
-    needs: Checkout
-    steps:
-      - name: Download code
-        uses: actions/download-artifact@v2
-        with:
-          name: application_code
-      - name: Install Node.js
-        uses: actions/setup-node@v2.2.0
-      - run: npm install
-      - run: echo "Run tests"
-      - run: npm run test-cicd
-```
-
-#### Build
-
-Once the tests are successful, this job will build the application to be deployed in your different environments. Please note we need to reinstall Node.js here. Indeed, as mentioned earlier, this job will be executed in a brand new context, so Node.js is not yet installed here. Once this job is successful, it will create an artefact containing the build.
-
-```yaml  # A: Build all the environments
-  # Once the tests are successful, this job builds the 
-  ## application for all the environment
-  Build:
-    strategy:
-      matrix:
-        environment: [ dev-app, test-app, app ]
-    runs-on: ubuntu-latest
-    needs: Test
-    steps:
-      - name: Download code
-        uses: actions/download-artifact@v2
-        with:
-          name: application_code
-      - name: Install Node.js
-        uses: actions/setup-node@v2.2.0
-      - run: npm install
-      - run: npm run build-${{ matrix.environment }}
-      - name: Artifact build
-        uses: actions/upload-artifact@v2
-        with:
-          name: build-${{ matrix.environment }}
-          path: dist/${{ matrix.environment }}
-```
-
-#### Deploy to dev-app
+### Step 7: Deploy
 
 ```yaml
   # A: Deploy to dev-app
