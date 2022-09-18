@@ -106,7 +106,7 @@ The very first step is to create a Github workflow for your repository:
       ├ ...                          <------ A few other files such as .gitignore, README.md etc.
       └ my-domain/                   <------ The root of your SPA project.
     ```
-1. Create the first step of your workflow: checkout. Write  the following content in the file `test-and-deploy.yml`:
+1. Create the first step of your workflow: checkout. Write  the following content in the `test-and-deploy.yml` file:
     ```yaml
     name: Test, build code and deploy my-domain.org
     on: [push]
@@ -134,9 +134,119 @@ Congratulation, your very first workflow should run on Github. Let's see how it 
 
 Now we have configured a basic workflow, let's add value to our project by running all the unit tests and building the application for the 3 environments `dev-app`, `test-app` and `app`.
 
-### Step 1: Checkout code
+To make it more user-friendly on the Github interface, we are going to create multiple jobs to see how the pipeline evolves. Please note each job runs in a brand new context. This is the reason why we will have to re-install Nodejs for each job needing it for example and use artefacts to share data between steps.
 
-The purpose of this step is to
+We are going to start building the following flow. Please note the entire pipeline will be displayed at the end of this tutorial.
+
+```
+                =====================================
+                # CI pipeline for app.my-domain.org #
+                =====================================
+			   
+                       ---------------------
+                       | T: push on master |
+                       ---------------------
+                                 |
+                                 V
+                       ---------------------
+                       | A: Unit tests     |
+                       ---------------------
+                                 |
+          -----------------------------------------------
+          |                      |                      |
+          V                      V                      V
+---------------------  ---------------------  ---------------------
+| A: Build dev-app  |  | A: Build test-app |  | A: Build app      |
+---------------------  ---------------------  ---------------------
+```
+
+
+
+____________
+HERE
+____________
+
+
+
+### Step 1: Make sure `test-and-deploy.yml` is initialised
+
+The workflows will be triggered on `git push` events.
+```yaml
+name: Test, build code and deploy my-domain.org
+on: [push]
+jobs:
+```
+### Step 2: Checkout code
+
+This job is the very beginning of the workflow. It will check out the code and create an artefact from it. The following steps will be able to access the code from this artefact. Please make sure the path to access the artefact is updated with the name of [The root of your SPA project](#create-a-new-workflow-in-github) (check the project structure if need be).
+
+```yaml
+  # Checkout:
+  # The purpose of this job is to download the code and create an artefact 
+  # that can be reused by the next steps.
+  Checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v2
+      - name: Create an artefact from the code
+        uses: actions/upload-artifact@v2
+        with:
+          name: application_code
+          path: my-domain/* # Please update this based on the root of your SPA project
+```
+
+### Step 2: Test
+
+The purpose of this job is to unit test the code that has been placed into the artefact to make sure we can safely build the application using it. It will need to install Node.js, download the artefact built on checkout, and test the code. Please note this job depends on the "Checkout" job to be successful.
+
+```yaml
+  # A: Unit tests
+  # This job run the unit tests on the application.
+  Test:
+    runs-on: ubuntu-latest
+    needs: Checkout
+    steps:
+      - name: Download code
+        uses: actions/download-artifact@v2
+        with:
+          name: application_code
+      - name: Install Node.js
+        uses: actions/setup-node@v2.2.0
+      - run: npm install
+      - run: echo "Run tests"
+      - run: npm run test-cicd
+```
+
+#### Build
+
+Once the tests are successful, this job will build the application to be deployed in your different environments. Please note we need to reinstall Node.js here. Indeed, as mentioned earlier, this job will be executed in a brand new context, so Node.js is not yet installed here. Once this job is successful, it will create an artefact containing the build.
+
+```yaml  # A: Build all the environments
+  # Once the tests are successful, this job builds the 
+  ## application for all the environment
+  Build:
+    strategy:
+      matrix:
+        environment: [ dev-app, test-app, app ]
+    runs-on: ubuntu-latest
+    needs: Test
+    steps:
+      - name: Download code
+        uses: actions/download-artifact@v2
+        with:
+          name: application_code
+      - name: Install Node.js
+        uses: actions/setup-node@v2.2.0
+      - run: npm install
+      - run: npm run build-${{ matrix.environment }}
+      - name: Artifact build
+        uses: actions/upload-artifact@v2
+        with:
+          name: build-${{ matrix.environment }}
+          path: dist/${{ matrix.environment }}
+```
+
 
 
 
@@ -144,7 +254,7 @@ ____________
 
 CONTINUE HERE
 
-_____________-
+_____________
 
 
 
