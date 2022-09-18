@@ -160,17 +160,12 @@ We are going to start building the following flow. Please note the entire pipeli
 ---------------------  ---------------------  ---------------------
 ```
 
-
-
-____________
-HERE
-____________
-
-
+Please note the indentation of the yaml code will be very important in the shared code. Make sure you respect it.
 
 ### Step 1: Make sure `test-and-deploy.yml` is initialised
 
-The workflows will be triggered on `git push` events.
+The workflows will be triggered on `git push` events. In this version, every `git push`, regardless of the branch, will trigger the workflow. Github offer the ability [to filter on specific branches](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#using-filters) but this will not be implemented as part of this tutorial.
+
 ```yaml
 name: Test, build code and deploy my-domain.org
 on: [push]
@@ -188,15 +183,15 @@ This job is the very beginning of the workflow. It will check out the code and c
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v3
       - name: Create an artefact from the code
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v3
         with:
           name: application_code
           path: my-domain/* # Please update this based on the root of your SPA project
 ```
 
-### Step 2: Test
+### Step 3: Test
 
 The purpose of this job is to unit test the code that has been placed into the artefact to make sure we can safely build the application using it. It will need to install Node.js, download the artefact built on checkout, and test the code. Please note this job depends on the "Checkout" job to be successful.
 
@@ -205,56 +200,70 @@ The purpose of this job is to unit test the code that has been placed into the a
   # This job run the unit tests on the application.
   Test:
     runs-on: ubuntu-latest
-    needs: Checkout
+    needs: Checkout # Only test the code if the checkout passed
     steps:
       - name: Download code
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v3
         with:
           name: application_code
       - name: Install Node.js
-        uses: actions/setup-node@v2.2.0
+        uses: actions/setup-node@v3
       - run: npm install
       - run: echo "Run tests"
       - run: npm run test-cicd
 ```
 
-#### Build
+### Step 4: Build
 
-Once the tests are successful, this job will build the application to be deployed in your different environments. Please note we need to reinstall Node.js here. Indeed, as mentioned earlier, this job will be executed in a brand new context, so Node.js is not yet installed here. Once this job is successful, it will create an artefact containing the build.
+Once the tests are successful, this job will build the application to be deployed in your different environments. Please note we need to reinstall Node.js here. Once this job is successful, it will create an artefact for each of the 3 environments containing the relevant build.
 
-```yaml  # A: Build all the environments
+This job will run 3 times. Once for each environment. 
+
+```yaml
+  # A: Build all the environments
   # Once the tests are successful, this job builds the 
-  ## application for all the environment
+  # application for all the environment
   Build:
-    strategy:
+    strategy: # Run this job once for each of the env_to_build
       matrix:
-        environment: [ dev-app, test-app, app ]
+        env_to_build: [ dev-app, test-app, app ]
     runs-on: ubuntu-latest
-    needs: Test
+    needs: Test # Only run this step if the unit tests pass
     steps:
       - name: Download code
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v3
         with:
           name: application_code
       - name: Install Node.js
-        uses: actions/setup-node@v2.2.0
+        uses: actions/setup-node@v3
       - run: npm install
-      - run: npm run build-${{ matrix.environment }}
+      - run: npm run build-${{ matrix.env_to_build }}
       - name: Artifact build
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v3
         with:
-          name: build-${{ matrix.environment }}
-          path: dist/${{ matrix.environment }}
+          name: build-${{ matrix.env_to_build }}
+          path: dist/${{ matrix.env_to_build }}
 ```
 
+### What we have achieved so far
+
+The continuous integration is now complete. The pipeline Now checks out the code, tests it and builds the different archives for each of the environments. When checking the behaviour of the workflow on Github (In the repo > **Actions** tab > Click on the last commit > In the "matrix Build", click on "3 jobs complete"), the following workflow should be displayed:
+
+![image](https://user-images.githubusercontent.com/22445374/190896737-68469a4f-477b-46d6-8c0a-0e5dbe3479c0.png)
+
+The next step will be to deploy the archives to the relevant environments.
+
+______
+HERE
+
+_________
+
+## Continuous deployment
+### What we want to do
+
+Now The archives are built for each of the deployment environments, the next step is to deploy them to the relevant S3 bucket. 
 
 
-
-____________
-
-CONTINUE HERE
-
-_____________
 
 
 
