@@ -1,7 +1,3 @@
------
-# In progress
------
-
 ## Before we start
 
 This tutorial is for anyone who already has a SPA project and wants to deploy it to their S3 repository using Github Actions. 
@@ -388,17 +384,27 @@ It will run these steps for each of the 3 environments.
       - run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
       - run: echo "Deployment status - ${{ job.status }}."
 ```
-____________
-CONTINUE HERE
-____________
 
-## Review and deploy the code
+### Step 8: Check pipeline and deploy to test-app and app
 
-Now all your jobs can be put together:
+Your code can now be pushed: `git add .`, `git commit -m "Build and push to S3"`, `git push`.
+
+When you go to the Github **Actions** tab, and select the **Build and push to S3** workflow. You will see a very nice workflow:
+
+![image](https://user-images.githubusercontent.com/22445374/191004340-2b1d624d-9281-4cb1-af92-f967248e2af9.png)
+
+As you can see, the "Deploy (app)" and "Deploy (test-app)" are still "waiting for review". To do so, click on the **[Review deployments]** button, select which environments you want to _manually_ deploy, and click **[Approve and deploy]** button.
+
+Here you are! Your CICD pipeline is done!
+
+## tl;dr: I just care about the code
+
+Well... if you already know how to do everything, here are all your jobs put together:
+<details>
+  <summary><strong>test-and-deploy.yaml`</strong></summary>
 
 ```yaml
-name: Test, build code and deploy to dev-app
-# T: push on master
+name: Test, build code and deploy my-domain.org
 on: [push]
 jobs:
   # Checkout:
@@ -408,73 +414,74 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v3
       - name: Create an artefact from the code
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v3
         with:
           name: application_code
-          path: my-domain/*
-
+          path: my-domain/* # Please update this based on the root of your SPA project
   # A: Unit tests
-  # This job runs the unit tests on the application.
+  # This job run the unit tests on the application.
   Test:
     runs-on: ubuntu-latest
-    needs: Checkout
+    needs: Checkout # Only test the code if the checkout passed
     steps:
       - name: Download code
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v3
         with:
           name: application_code
       - name: Install Node.js
-        uses: actions/setup-node@v2.2.0
+        uses: actions/setup-node@v3
       - run: npm install
-      - run: echo "Run tests"
       - run: npm run test-cicd
-
-  # A: Build dev-app
+  # A: Build all the environments
   # Once the tests are successful, this job builds the 
-  # application for the dev-app environment
+  # application for all the environment
   Build:
+    strategy: # Run this job once for each of the env_to_build
+      matrix:
+        env_to_build: [ dev-app, test-app, app ]
     runs-on: ubuntu-latest
-    needs: Test
+    needs: Test # Only run this step if the unit tests pass
     steps:
       - name: Download code
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v3
         with:
           name: application_code
       - name: Install Node.js
-        uses: actions/setup-node@v2.2.0
+        uses: actions/setup-node@v3
       - run: npm install
-      - run: npm run build-dev-app
+      - run: npm run build-${{ matrix.env_to_build }}
       - name: Artifact build
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v3
         with:
-          name: build-dev-app
-          path: dist/dev-app
-
-  # A: Deploy to dev-app
-  # Once the build is successful, this job downloads 
+          name: build-${{ matrix.env_to_build }}
+          path: dist/${{ matrix.env_to_build }}
+  # A: Deploy to the different environments
+  # Once all the builds are successful, this job downloads 
   # the created artefact and deploys it to AWS. Once 
-  # the deployment is done, it will aso invalidate the 
+  # the deployment is done, it will also invalidate the 
   # CloudFront distribution to make sure changes are
   # propagated 
   Deploy:
+    strategy:
+      matrix:
+        env_to_deploy: [ dev-app, test-app, app ]
     runs-on: ubuntu-latest  
     needs: Build
-    environment: dev-app
+    environment: ${{ matrix.env_to_deploy}}
     steps:
       - name: Download code
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v3
         with:
-          name: build-dev-app
+          name: build-${{ matrix.env_to_deploy}}
           path: build-directory
-      - run: ls
-      - name: Setup AWS SAM CLI
+      - name: Setup AWS CLI
         uses: aws-actions/configure-aws-credentials@v1
         with:
-          aws-access-key-id: ${{ secrets. AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets. AWS_SECRET_ACCESS_KEY }}
-          aws-region: eu-west-1
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: eu-west-1 # Update this depending on the region used
       - run: echo "Deploy to S3."
       - run: aws s3 sync --delete --exact-timestamps build-directory s3://${{ secrets.AWS_S3_BUCKET }}
       - run: echo "Invalidate CloudFront distribution."
@@ -482,13 +489,9 @@ jobs:
       - run: echo "Deployment status - ${{ job.status }}."
 ```
 
-Your code can now be pushed: `git add .`, `git commit -m "Deploy to S3 on dev-app only"`, `git push`.
-
-You can now go back to the Github **Actions** tab, and select the **Deploy to S3 on dev-app only** workflow. You will see a very nice workflow:
-
-| Checkout | -> | Test | -> | Build | -> | Deploy |
+</details>
 
 -----
 ## What is next?
 
-/// You are now here ///. /// Next step is to go there ///.
+Now your application is building and is covered with continuous integration and continuous deployment. It is all on you to know what you want to do next. Enjoy coding your SPA!
