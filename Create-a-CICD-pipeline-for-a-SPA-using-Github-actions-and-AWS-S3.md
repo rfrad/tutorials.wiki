@@ -399,9 +399,9 @@ Here you are! Your CICD pipeline is done!
 
 ## tl;dr: I just care about the code
 
-Well... if you already know how to do everything, here are all your jobs put together:
+Well... if you already know how to do everything, here are all the jobs put together:
 <details>
-  <summary><strong>test-and-deploy.yaml`</strong></summary>
+  <summary><strong>test-and-deploy.yaml</strong></summary>
 
 ```yaml
 name: Test, build code and deploy my-domain.org
