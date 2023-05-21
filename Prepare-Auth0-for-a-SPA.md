@@ -27,7 +27,7 @@ In this tutorial, I am showing how to set up an account (a tenant) in Auth0 for 
 
 In Auth0, a tenant is kind of an account. It allows managing **users**, who will use **applications** to contact **APIs**.
 
-I would recommend creating one tenant per environment for your application. Auth0 offers the ability to create [rules](https://auth0.com/docs/customize/rules). They are bits of code that run each time a user logs in. These rules are tenant-specific and will be applied for each of the applications defined in the tenant. Therefore, having one tenant per environment allows making sure no rule needed in our development environment will impact a production environment.
+I would recommend creating one tenant per environment for your application. Auth0 offers the ability to create [actions](https://auth0.com/docs/customize/actions). They are bits of code that run each time a user logs in (or logs out, or registers etc). These actions are tenant-specific and will be applied for each of the applications defined in the tenant. Therefore, having one tenant per environment allows making sure no action needed in our development environment will impact a production environment.
 
 In this tutorial, I will show how to create one single tenant, including one application (my SPA). It will have to be replicated 3 times to configure one tenant per environment.
 
