@@ -33,10 +33,10 @@ In this tutorial, I will show how to create one single tenant, including one app
 
 Here are the naming convention I will follow for each of these tenants:
 
-|=============|--------------------------|---------------------------|----------------------|
-| Environment | dev-app                  | test-app                  | app                  |
-| Tenant      | dev-_my-domain_          | test-_my-domain_          | _my-domain_          |
-| Application | dev-app._my-domain.org_  | test-app._my-domain.org_  | app._my-domain.org_  |
+| **Environment** | dev-app                  | test-app                  | app                  |
+|-----------------| :---: | :---: | :---: |
+| **Tenant**      | dev-_my-domain_          | test-_my-domain_          | _my-domain_          |
+| **Application** | dev-app._my-domain.org_  | test-app._my-domain.org_  | app._my-domain.org_  |
 
 ## Create an account
 
@@ -48,9 +48,9 @@ On the top left menu, click on the current tenant name. A select menu will open.
 
 I will setup all my tenants in the EU and will name them as mentioned earlier:
 
-|=============|--------------------------|---------------------------|----------------------|
-| Environment | dev-app                  | test-app                  | app                  |
-| Tenant      | dev-_my-domain_          | test-_my-domain_          | _my-domain_          |
+| **Environment** | dev-app                  | test-app                  | app                  |
+|-----------------| :---: | :---: | :---: |
+| **Tenant**      | dev-_my-domain_          | test-_my-domain_          | _my-domain_          |
 
 Once multiple tenants have been created, it is possible to switch between tenants by clicking on the top left menu, then selecting [Switch tenant] and finally selecting the relevant tenant to load.
 
@@ -63,10 +63,10 @@ Once there, there should already be one application:
 
 I am going to create a new application for my SPA. To create it: click the [+ Create Application] button. Here is the naming convention I will follow:
 
-|=============|--------------------------|---------------------------|----------------------|
-| Environment | dev-app                  | test-app                  | app                  |
-| Tenant      | dev-_my-domain_          | test-_my-domain_          | _my-domain_          |
-| Application | dev-app._my-domain.org_  | test-app._my-domain.org_  | app._my-domain.org_  |
+| Environment     | dev-app                  | test-app                  | app                  |
+|-----------------| :---: | :---: | :---: |
+| **Tenant**      | dev-_my-domain_          | test-_my-domain_          | _my-domain_          |
+| **Application** | dev-app._my-domain.org_  | test-app._my-domain.org_  | app._my-domain.org_  |
 
 For this application, as I need this for my SPA, the application type will be a **Single Page Web Applications**.
 
@@ -74,17 +74,17 @@ Now the application is created, let's open it and configure the different key UR
 
 The following URLs can be added:
 
-|========================|--------------------------|---------------------------|-------------------------|
-| Environment            | dev-app                  | test-app                  | app                     |
-| Tenant                 | dev-_my-domain_          | test-_my-domain_          | _my-domain_             |
-| Application            | dev-app._my-domain.org_  | test-app._my-domain.org_  | app._my-domain.org_     |
-| Application logo       | <any url for the logo>   | <same as per dev-app>     | <same as per dev-app>   |
-| Application type       | Single Page Application  | Single Page Application   | Single Page Application |
-| Application Login URI  | https://dev-app._my-domain.org_  | https://test-app._my-domain.org_  | https://app._my-domain.org_  |
-| Allowed Callback URLs  | https://dev-app._my-domain.org_, http://localhost:4200 | https://test-app._my-domain.org_  | https://app._my-domain.org_  |
-| Allowed Logout URLs    | https://dev-app._my-domain.org_, http://localhost:4200 | https://test-app._my-domain.org_  | https://app._my-domain.org_  |
-| Allowed Web Origins    | https://dev-app._my-domain.org_, http://localhost:4200 | https://test-app._my-domain.org_  | https://app._my-domain.org_  |
-| Allowed Origins (CORS) | https://dev-app._my-domain.org_, http://localhost:4200 | https://test-app._my-domain.org_  | https://app._my-domain.org_  |
+| **Environment**            | dev-app                  | test-app                  | app                     |
+|-----------------| :---: | :---: | :---: |
+| **Tenant**                 | dev-_my-domain_          | test-_my-domain_          | _my-domain_             |
+| **Application**            | dev-app._my-domain.org_  | test-app._my-domain.org_  | app._my-domain.org_     |
+| **Application logo**       | <any url for the logo>   | <same as per dev-app>     | <same as per dev-app>   |
+| **Application type**       | Single Page Application  | Single Page Application   | Single Page Application |
+| **Application Login URI**  | https://dev-app._my-domain.org_  | https://test-app._my-domain.org_  | https://app._my-domain.org_  |
+| **Allowed Callback URLs**  | https://dev-app._my-domain.org_, http://localhost:4200 | https://test-app._my-domain.org_  | https://app._my-domain.org_  |
+| **Allowed Logout URLs**    | https://dev-app._my-domain.org_, http://localhost:4200 | https://test-app._my-domain.org_  | https://app._my-domain.org_  |
+| **Allowed Web Origins**    | https://dev-app._my-domain.org_, http://localhost:4200 | https://test-app._my-domain.org_  | https://app._my-domain.org_  |
+| **Allowed Origins (CORS)** | https://dev-app._my-domain.org_, http://localhost:4200 | https://test-app._my-domain.org_  | https://app._my-domain.org_  |
 
 Everything else can be left as default. At the bottom of the page, press [Save Changes].
 
