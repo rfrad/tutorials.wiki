@@ -84,7 +84,7 @@ The following URLs can be added:
 
 Everything else can be left as default. At the bottom of the page, press [Save Changes].
 
-Congrats! The application is created. Make sure you know how to find the `Client ID` of this application. It will be required to set up the login on the SPA.
+Congrats! The application is created. Make sure you know how to find the `Domain` and the `Client ID` of this application. It will be required to set up the login on the SPA.
 
 
 -----
