@@ -1,7 +1,3 @@
----
-# IN PROGRESS
----
-
 ## Before we start
 
 This tutorial is for anyone who wants to add a login system to their SPA without implementing the entire backend to manage users. Auth0 is a SaaS platform helping developers implement login within a few hours. In this tutorial, we will set up Auth0 tenants to get ready to implement a login system in our application.
@@ -25,13 +21,13 @@ In this tutorial, I am showing how to set up an account (a tenant) in Auth0 for 
 
 ## What we want to achieve
 
-In Auth0, a tenant is kind of an account. It allows managing **users**, who will use **applications** to contact **APIs**.
+In Auth0, a tenant is similar to an account. It allows managing **users**, who will use **applications** to contact **APIs**.
 
-I would recommend creating one tenant per environment for your application. Auth0 offers the ability to create [actions](https://auth0.com/docs/customize/actions). They are bits of code that run each time a user logs in (or logs out, or registers etc). These actions are tenant-specific and will be applied for each of the applications defined in the tenant. Therefore, having one tenant per environment allows making sure no action needed in our development environment will impact a production environment.
+I would recommend creating one tenant per environment for your application. Auth0 offers the ability to create [actions](https://auth0.com/docs/customize/actions). They are bits of code that run each time a user logs in (or logs out, or registers, etc). These actions are tenant-specific and will be applied for each of the applications defined in the tenant. Therefore, having one tenant per environment allows making sure no action needed in our development environment will impact a production environment.
 
 In this tutorial, I will show how to create one single tenant, including one application (my SPA). It will have to be replicated 3 times to configure one tenant per environment.
 
-Here are the naming convention I will follow for each of these tenants:
+Here is the naming convention I will follow for each of these tenants:
 
 | **Environment** | dev-app                  | test-app                  | app                  |
 |-----------------| :---: | :---: | :---: |
@@ -42,7 +38,7 @@ Here are the naming convention I will follow for each of these tenants:
 
 To create an Auth0 account, go to [https://auth0.com/](https://auth0.com/), then click the [Sign up] button. This will load a form to create your admin user. I personally used the [Continue with Google] button. This launches a series of questions. Once all are answered, a tenant (with a name similar to **dev-abcdefgh** has been created. I find this name way too complicated to remember. I will therefore create my 3 other tenants, set them up, then delete this automatically created account.
 
-## Create new tenant
+## Create a new tenant
 
 On the top left menu, click on the current tenant name. A select menu will open. From there, click [Create tenant]. A popup opens where the name of the tenant needs to be provided, and the region where it is located needs to be chosen.
 
@@ -87,6 +83,9 @@ The following URLs can be added:
 | **Allowed Origins (CORS)** | https://dev-app._my-domain.org_, http://localhost:4200 | https://test-app._my-domain.org_  | https://app._my-domain.org_  |
 
 Everything else can be left as default. At the bottom of the page, press [Save Changes].
+
+Congrats! The application is created. Make sure you know how to find the `Client ID` of this application. It will be required to set up the login on the SPA.
+
 
 -----
 ## What is next?
