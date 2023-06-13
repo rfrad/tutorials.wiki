@@ -58,7 +58,7 @@ api.my-domain.org/       <------ This is the main directory of the git project.
 ### Create our empty project
 
 - Create repository in github
-- Clone the repo locally: `git clone https://github.com/my-domain.org.git`
+- Clone the repo locally: `git clone https://github.com/api.my-domain.org.git`
 - Create the typescript folder: 
   - `cd api.my-domain.org`
   - `mkdir application`
