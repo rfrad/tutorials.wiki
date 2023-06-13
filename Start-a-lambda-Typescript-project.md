@@ -63,7 +63,7 @@ api.my-domain.org/       <------ This is the main directory of the git project.
   - `cd api.my-domain.org`
   - `mkdir application`
   - `cd application`
-  - `npm i typescript --save-dev`
+  - `npm i typescript ts-node --save-dev`
   - `npx tsc --init`
 
 ### Configure sources and output directories
